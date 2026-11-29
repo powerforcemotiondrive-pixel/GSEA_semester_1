@@ -75,6 +75,12 @@ Course administration (student lists, teacher assignments, weekly schedules, and
 - **`backup all` Trigger**: Whenever the user sends `backup all`, the assistant immediately runs `npm run backup:all` (or `node scripts/backup.js all`) to bundle dated archives across all seven active hubs (`GSEA_semester_1`, `GSEA_semester_2`, `GSEA_semester_3`, `GSEA_teachers`, `GSEA_Global`, `GSEA_aero_lexis`, and `GSEA_studio`) and confirms their file paths and sizes.
 - **Archive Convention**: Archives are named `GSEA_<Project>_backup_YYYY-MM-DD_HHhMM.zip` (e.g. `GSEA_Semester_1_backup_YYYY-MM-DD_HHhMM.zip`, `GSEA_Teachers_backup_...`, `GSEA_Global_backup_...`, `GSEA_Aero_Lexis_backup_...`, `GSEA_Studio_backup_...`), containing the full project source and compiled assets while omitting `node_modules`, `.git`, `dist`, and binary disk images/archives.
 
+### E2. Sandbox Safe-Testing Protocol (`sandbox` Trigger)
+- **`sandbox <idea>` Trigger**: Exploratory visual, colour, layout, and cross-hub navigation experiments must NEVER modify live hub production files, `index.html`, or SCORM/ISO/DMG packages.
+  - Visual, theme, and cross-hub navigation experiments are implemented strictly in `GSEA_Global/moodle-preview.html` (excluded from `imsmanifest.xml`) and pushed only to `GSEA_global` for safe live review at `https://powerforcemotiondrive-pixel.github.io/GSEA_global/moodle-preview.html`.
+  - Deep single-hub content or logic experiments are staged on a standalone preview file or local Git branch, leaving `main` untouched.
+- **Promotion Gate**: Only after explicit user review and approval (`PX` / *"apply to live"*) are approved changes ported into the real hub source files, rebuilt (`npm run package`), and pushed.
+
 ### F. Cross-Project Rule, Feature & Tooling Synchronization (Quad-Project Invariant)
 - **Mandatory Quad-Project Propagation**: Whenever an architectural rule, governance guideline, operational command (e.g. `backup1`–`backup3`, `backupt`, `backup all`), utility script, **shared platform feature, portfolio enhancement, or UI workflow improvement** is created or updated in any semester or the Teachers Hub, the assistant MUST automatically evaluate and synchronize that improvement across all four repositories (`GSEA_semester_1`, `GSEA_semester_2`, `GSEA_semester_3`, and `GSEA_teachers`) within the same session (omitting only content that is strictly semester-specific, such as module lesson topics).
 
