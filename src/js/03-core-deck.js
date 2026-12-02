@@ -2624,10 +2624,10 @@
           week: 46,
           start: new Date('2026-11-09T00:00:00'),
           cardIdx: 3,
-          agTitle: "Session 3 — Managing Mass Tourism & Fragile Sites",
-          agDesc: "Examine visitor caps, local heritage preservation, and sustainable mobility alternatives. Practice expressing polite disagreement.",
-          atTitle: "Session 3 — Airport Security & Safety Walkaround",
-          atDesc: "Compare airport security checkpoints with technical safety checks: pre-flight walkaround, gear pins, and maintenance logs."
+          agTitle: "Session 3 — Overtourism",
+          agDesc: "Examine mass tourism challenges, visitor caps for fragile sites, local heritage preservation, and ways to spread tourists to quieter areas.",
+          atTitle: "Session 3 — Ground Operations & Turnaround",
+          atDesc: "Analyze ground handling workflows, ramp safety, ground support equipment (GSE), baggage logistics, refueling, and gate turnaround optimization."
         },
         {
           modIdx: 0,
@@ -2645,9 +2645,9 @@
           start: new Date('2026-11-23T00:00:00'),
           cardIdx: 5,
           agTitle: "FE1 — Formative Evaluation Oral Tutorials",
-          agDesc: "Deliver your 30-minute pair presentations on ecotourism initiatives, visitor management strategies, and sustainable travel solutions.",
+          agDesc: "Deliver your 30-minute pair presentations on eco-friendly holiday itineraries or comparing two cities' tourism policies.",
           atTitle: "FE1 — Formative Evaluation Oral Tutorials",
-          atDesc: "Deliver your 30-minute pair presentations on EASA aerodrome operations, ground safety compliance, and operational incident cases."
+          atDesc: "Deliver your 30-minute pair presentations on a detailed technical airport profile, operational constraints, hot spots, and incident analysis."
         },
 
         // Module 2 (Weeks 49 – Week 3)
@@ -2657,9 +2657,9 @@
           start: new Date('2026-11-30T00:00:00'),
           cardIdx: 1,
           agTitle: "Session 1 — Extreme Weather & Atmospheric Hazards",
-          agDesc: "Analyze extreme weather events, climate resilience, and emergency response across international transport networks.",
-          atTitle: "Session 1 — Runway Friction & Contamination",
-          atDesc: "Investigate runway surface conditions, hydroplaning risks, SNOWTAM reporting, and braking action coefficient measurements."
+          agDesc: "Analyze severe weather events, atmospheric hazards, airport weather advisories, and travel disruptions across transport networks.",
+          atTitle: "Session 1 — Aerodynamics & Flight Principles",
+          atDesc: "Explore the four fundamental forces of flight, aircraft control axes (pitch, roll, yaw), wing airflow dynamics, angle of attack, and stall recovery."
         },
         {
           modIdx: 1,
@@ -2667,29 +2667,29 @@
           start: new Date('2026-12-07T00:00:00'),
           cardIdx: 2,
           agTitle: "Session 2 — Sustainable Cities & Low-Emission Mobility",
-          agDesc: "Explore urban clean energy transitions, micro-mobility solutions, and zero-emission transit networks.",
-          atTitle: "Session 2 — Winter Operations & De-icing Operations",
-          atDesc: "Master anti-icing/de-icing fluids, holdover times, apron snow removal logistics, and cold-weather aircraft turnarounds."
+          agDesc: "Explore 15-minute neighborhoods, sponge city design, clean urban mobility, and zero-emission transit networks.",
+          atTitle: "Session 2 — Aircraft Anatomy: Structure & Systems",
+          atDesc: "Examine the external airframe and internal layout of modern commercial aircraft, control surfaces, landing gear, and pre-flight walkaround checks."
         },
         {
           modIdx: 1,
           week: 1,
           start: new Date('2027-01-04T00:00:00'),
           cardIdx: 3,
-          agTitle: "Session 3 — Building Environmental Arguments",
-          agDesc: "Structure persuasive cases for environmental policy changes, carbon offset validation, and corporate sustainability.",
-          atTitle: "Session 3 — Wake Turbulence & Separation Standards",
-          atDesc: "Analyze aircraft wake vortex categories, ICAO separation minima, and runway capacity trade-offs in high-density hubs."
+          agTitle: "Session 3 — Building & Supporting Environmental Arguments",
+          agDesc: "Practice building and defending clear arguments with evidence and polite disagreement in environmental policy debates.",
+          atTitle: "Session 3 — Commercial Aircraft & Airlines",
+          atDesc: "Analyze commercial aircraft classifications (regional, narrowbody, widebody, freighter), Airbus vs. Boeing competition, and airline business models."
         },
         {
           modIdx: 1,
           week: 2,
           start: new Date('2027-01-11T00:00:00'),
           cardIdx: 4,
-          agTitle: "Session 4 — Biodiversity in Transport Hubs",
-          agDesc: "Examine ecological preservation, nature corridors, and habitat restoration inside modern airports and transit hubs.",
-          atTitle: "Session 4 — Wildlife Hazard Management & Bird Strikes",
-          atDesc: "Study aerodrome wildlife control techniques, bird strike reporting procedures, and habitat modification strategies."
+          agTitle: "Session 4 — Biodiversity in Urban Areas & Transport Hubs",
+          agDesc: "Examine urban tree canopies, constructed wetlands, wildlife corridors, and habitat restoration around airports and transit hubs.",
+          atTitle: "Session 4 — Significant Aviation Accidents & Aircraft Types",
+          atDesc: "Investigate landmark aviation accidents, analyzing aircraft types, mechanical and human contributing factors, and resulting safety improvements."
         },
         {
           modIdx: 1,
@@ -2697,9 +2697,9 @@
           start: new Date('2027-01-18T00:00:00'),
           cardIdx: 5,
           agTitle: "FE2 — Formative Evaluation Oral Tutorials",
-          agDesc: "Deliver your 30-minute pair presentations analyzing environmental sustainability cases and transport transition plans.",
+          agDesc: "Deliver your 30-minute pair presentations on a climate resilience masterplan for an airport or city of your choice.",
           atTitle: "FE2 — Formative Evaluation Oral Tutorials",
-          atDesc: "Deliver your 30-minute pair presentations on winter operations, runway contamination management, or wildlife hazard cases."
+          atDesc: "Deliver your 30-minute pair presentations on a technical profile of an aircraft or airline, covering specifications, operations, and safety."
         },
 
         // Module 3 (Weeks 4 – 8)
@@ -2709,9 +2709,9 @@
           start: new Date('2027-01-25T00:00:00'),
           cardIdx: 1,
           agTitle: "Session 1 — Everyday AI & Workplace Automation",
-          agDesc: "Discuss generative artificial intelligence, workforce displacement, and human-in-the-loop decision-making in the workplace.",
-          atTitle: "Session 1 — Runway Incursion Prevention & Surface Movement",
-          atDesc: "Examine hot spots, stop bars, surface movement radar (A-SMGCS), and standard aeronautical phraseology for runway crossings."
+          agDesc: "Discuss everyday AI tools, machine learning pipelines, predictive maintenance, and human-in-the-loop oversight in the workplace.",
+          atTitle: "Session 1 — Health & Human Factors in Aviation",
+          atDesc: "Explore in-flight medical emergencies, physiological challenges of flight, pilot and ATCO fatigue, Flight Time Limitations, and the IMSAFE checklist."
         },
         {
           modIdx: 2,
@@ -2719,29 +2719,29 @@
           start: new Date('2027-02-01T00:00:00'),
           cardIdx: 2,
           agTitle: "Session 2 — Future Mobility & Clean Energy Transport",
-          agDesc: "Explore electric vertical takeoff and landing (eVTOL) aircraft, urban air mobility, and hydrogen propulsion concepts.",
-          atTitle: "Session 2 — Precision Approach & Instrument Landing Systems",
-          atDesc: "Break down ILS Category I/II/III minima, decision height, RVR requirements, and satellite-based augmentation systems (SBAS)."
+          agDesc: "Explore hydrogen aircraft propulsion, battery-electric commuter flight, and urban air mobility (eVTOL) vertiports.",
+          atTitle: "Session 2 — Meteorology & Severe Weather in Aviation",
+          atDesc: "Examine microbursts, low-level windshear, convective turbulence, icing, volcanic ash, low-visibility procedures, and landmark weather case studies."
         },
         {
           modIdx: 2,
           week: 6,
           start: new Date('2027-02-08T00:00:00'),
           cardIdx: 3,
-          agTitle: "Session 3 — Technology Ethics & Automated Decisions",
-          agDesc: "Evaluate ethical dilemmas in autonomous systems, algorithmic bias, data privacy, and regulatory oversight frameworks.",
-          atTitle: "Session 3 — RNAV & PBN Specification in En-Route Operations",
-          atDesc: "Study Area Navigation (RNAV), Performance-Based Navigation (PBN), and Continuous Descent Approaches (CDA) in busy airspace."
+          agTitle: "Session 3 — Technology Ethics & Automated Decisions in AI",
+          agDesc: "Debate algorithmic bias, explainable AI, digital surveillance vs. civil liberties, and EU AI Act compliance.",
+          atTitle: "Session 3 — Aviation Safety vs. Security: Airport & Aircraft Checks",
+          atDesc: "Distinguish Aviation Safety from Aviation Security across terminal screening, hold baggage checks, pre-flight walkarounds, and maintenance checks."
         },
         {
           modIdx: 2,
           week: 7,
           start: new Date('2027-02-15T00:00:00'),
           cardIdx: 4,
-          agTitle: "Session 4 — Biometrics & Digital IDs",
-          agDesc: "Analyze facial recognition borders, digital identity wallets, passenger privacy concerns, and cybersecurity vulnerabilities.",
-          atTitle: "Session 4 — Future Air Traffic Management & Trajectory-Based Ops",
-          atDesc: "Explore Single European Sky ATM Research (SESAR), 4D trajectory-based operations, and remote tower automation."
+          agTitle: "Session 4 — Biometrics, Digital IDs & Passenger Journey",
+          agDesc: "Examine contactless e-gates, IATA One ID, cybersecurity vulnerabilities, and biometric privacy across international borders.",
+          atTitle: "Session 4 — Global Semester Review & 3-Team Quiz",
+          atDesc: "Conclude Semester 1 with a competitive 3-team Aviation Grand Prix Quiz reviewing Aerodromes, Aircraft Systems, Human Factors, Meteorology, and Safety."
         },
         {
           modIdx: 2,
@@ -2749,9 +2749,9 @@
           start: new Date('2027-02-22T00:00:00'),
           cardIdx: 5,
           agTitle: "FE3 — Formative Evaluation Oral Tutorials",
-          agDesc: "Deliver your final 30-minute pair presentations presenting technological case studies and strategic regulatory recommendations.",
+          agDesc: "Deliver your final 30-minute pair presentations evaluating an emerging aviation or non-aviation technology.",
           atTitle: "FE3 — Formative Evaluation Oral Tutorials",
-          atDesc: "Deliver your final 30-minute pair presentations presenting advanced ATM case studies and operational safety recommendations."
+          atDesc: "Deliver your final 30-minute pair presentations on airport operations, human factors, meteorology, and safety/security case studies."
         }
       ];
 
