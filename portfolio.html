@@ -888,8 +888,8 @@
       // 7. Re-render checklist and history for the active track
       renderChecklist();
       renderHistoryLogs();
-      updateSessionAvailability();
       restoreDraft();
+      updateSessionAvailability();
 
       // 8. Update Fixed Flight-Deck Footer Track Branding
       const footerBadge = document.getElementById("footer-track-badge");
@@ -983,8 +983,8 @@
       currentLoadedLogs = [];
       renderChecklist();
       renderHistoryLogs();
-      updateSessionAvailability();
       restoreDraft();
+      updateSessionAvailability();
     }
 
     function signOut() {
@@ -1746,10 +1746,10 @@
     // ============================================================================
 
     function getModuleKey(str) {
-      const s = String(str || "").toLowerCase();
-      if (s.includes("1") || s.includes("travel") || s.includes("aerodrome")) return "Module 1";
-      if (s.includes("2") || s.includes("weather") || s.includes("aircraft") || s.includes("aerodynamics")) return "Module 2";
-      if (s.includes("3") || s.includes("technology") || s.includes("tech") || s.includes("safety") || s.includes("security")) return "Module 3";
+      const s = String(str || "").trim().toLowerCase();
+      if (/\b(?:module\s*|m)1\b/.test(s) || s === "1" || s.includes("travel") || s.includes("aerodrome")) return "Module 1";
+      if (/\b(?:module\s*|m)2\b/.test(s) || s === "2" || s.includes("weather") || s.includes("aircraft") || s.includes("aerodynamics")) return "Module 2";
+      if (/\b(?:module\s*|m)3\b/.test(s) || s === "3" || s.includes("technology") || s.includes("tech") || s.includes("safety") || s.includes("security")) return "Module 3";
       return str;
     }
 
@@ -1764,15 +1764,15 @@
     }
 
     function getFormModuleValue(mod) {
-      const m = String(mod || "").toLowerCase();
+      const m = String(mod || "").trim().toLowerCase();
       if (currentTrack === "ag") {
-        if (m.includes("1") || m.includes("travel")) return "Travel, Transport and Leisure";
-        if (m.includes("2") || m.includes("weather")) return "Weather and the Environment";
-        if (m.includes("3") || m.includes("tech")) return "New Technology";
+        if (/\b(?:module\s*|m)1\b/.test(m) || m === "1" || m.includes("travel")) return "Travel, Transport and Leisure";
+        if (/\b(?:module\s*|m)2\b/.test(m) || m === "2" || m.includes("weather")) return "Weather and the Environment";
+        if (/\b(?:module\s*|m)3\b/.test(m) || m === "3" || m.includes("tech")) return "New Technology";
       } else {
-        if (m.includes("1") || m.includes("aerodrome")) return "Aerodrome";
-        if (m.includes("2") || m.includes("aircraft") || m.includes("aerodynamics")) return "Aircraft and Aerodynamics";
-        if (m.includes("3") || m.includes("safety") || m.includes("security")) return "Safety and Security";
+        if (/\b(?:module\s*|m)1\b/.test(m) || m === "1" || m.includes("aerodrome")) return "Aerodrome";
+        if (/\b(?:module\s*|m)2\b/.test(m) || m === "2" || m.includes("aircraft") || m.includes("aerodynamics")) return "Aircraft and Aerodynamics";
+        if (/\b(?:module\s*|m)3\b/.test(m) || m === "3" || m.includes("safety") || m.includes("security")) return "Safety and Security";
       }
       return mod;
     }
