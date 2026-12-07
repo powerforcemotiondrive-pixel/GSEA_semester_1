@@ -2,20 +2,26 @@
 # ENAC GSEA English Learning Platform — Cryptographic SHA-256 Manifest
 # Author & Pedagogical Architect: Phil PARRIS (Département LH / LAN)
 # © 2026 Phil PARRIS. All Rights Reserved.
-# Generated: 2026-12-02T21:04:16.795Z
+# Generated: 2026-12-07T09:20:13.788Z
 # ============================================================================
 
-e20e3e5588d4197e1091e6994d124610be9cbfe301121385e0e0ff789183b27f  imsmanifest.xml
+9d8d55ce542f3b7699f3445ac504bea9a2269b7012718342498b8bd1a1558e68  imsmanifest.xml
 b459db82399757b7463f4f502b8f64fd4f5521e4d624d517083c6feb8f810703  COPYRIGHT.md
-46fd1480425db2156fce882bebef77307f4b061ceca6a8545a2eca1a9bb2ec59  index.html
-469ac542d6fa1b76b2a8967af3bf9f17a6aca235085786c3acf69907e8128376  admin.html
+8531c4d94b2d81cc250400fdf0e682e253f5762ddfe3c4946d03466a9af95ac6  index.html
+3abbc0903cca683c731b7b4ed202d80b0dd366744bea75313df27f5ce2f7bc58  admin.html
 438013b62da4a37d3227a380723251ae389ee216022e88641b7374183afcfa01  presentation.html
-970292d55436bd62c18c4be2c6ed00ee89d01a804848b5b44e3186358a735978  portfolio.html
-93414830a71d1cb256196bf3bfde0a845a3a563520b07112247290d75c75b9aa  immersion.html
-170f9f7350a637d5d35946e6ac4db67362d07c73ab68ce860368eedd0139e2e9  output.css
+7fd2fb91c4c4876266f456f09acd8aeaadf72dd577c74acce4e7abdbb8201d12  portfolio.html
+445553d2fe5f015f14623d33d4a7b70a8b173edc9a6ce4cb209702be3eb4803d  immersion.html
+e4b8b13264a79935081df6b290ee6848bda7b61494dbc5fe4752cc13553f60a6  output.css
 b03656c6891691799931b9092e3b663451f8e10a855bafc5542f2b4984fca65a  data/course-data.js
-f08825d3b1e4f620c1c4c3ffd6d3eca86b5390b9d490c36d90bc5af29e2991fd  data/portfolio-latest.csv
 1a479e3856c7563964b8faca653da9b49578d3f6fdc10cd4a1ff59dbf1953bef  data/portfolio-summary-s1.json
+08949f728dc52d528e69b1667d15c89a5686a4ee9a296ff90983985f99c380f7  fonts/ibm-plex-mono-latin-400-normal.woff2
+01d285447409c8a588692162439a038b8cbd7871309ee20267b0d2d91c6e8e22  fonts/ibm-plex-mono-latin-500-normal.woff2
+0d1f0b8d0722224e32e9f28261bdc86c79115be73444ae5eceb73976a1bcdf83  fonts/ibm-plex-mono-latin-600-normal.woff2
+3b646991d30055a93a4ecc499713d4347953a74a947ecab435ab72070cbdab0e  fonts/ibm-plex-sans-latin-400-normal.woff2
+0717336fb31fcdcde4b8deb3675bb4a0f7f6d484864afcd6751ac29975962203  fonts/ibm-plex-sans-latin-500-normal.woff2
+8960851d691c054ed38e259bdcf1a6190d157b4203ed5bb32c632a863fb8ec2f  fonts/ibm-plex-sans-latin-600-normal.woff2
+42e7b0c143c19df9d99fd896e76b48f846edf0902d200bc29796b34d12c33aa7  fonts/ibm-plex-sans-latin-700-normal.woff2
 bfac1fbaa7fb337e34eed50c87e7a9a449c5be80112aeed6c2ae0254e0724881  images/aas_m1card1.jpg
 f52e89458efa94b0699a10d97147f8a9b99d46395b563ef0f9210a5f2de99fd3  images/aas_m1card2.jpg
 e0334c57519ecb7b3677770af7648e2b89d60539902763194f701ce3b0de0f1c  images/aas_m1card3.jpg
@@ -52,6 +58,7 @@ c8b4a150c4ecff8b290cdbafba7dc6a4e7f84bb2f9ee48992bf6a5e883a0614d  images/ag_m3ca
 91f2f78530f0852f67370c68026c73a520243d9831ac65bb42e61d4aec0a1dd4  images/ddrs_ag_mod2.jpg
 729e744bbc7bae400722477dd92faf50af3216b2e2ba4dcf9aef51d0b56735cb  images/ddrs_ag_mod3.jpg
 53052cf828d43ecdc2d87dae624d7cf8f068cac83c7f60d38be82f803e290cf9  images/enac_logo_white.png
+5d79967df86da2a1590f716612e30f494049b40adfb9b43019b375b644bef0d0  images/enac_rf_logo.png
 9aeef869b02d3b9e5a57c9ad0fec384c4749110a075b69b434a72b132c66f277  images/fe_aas_mod1.jpg
 5fd3f0c9363dbad60d3b3ca10e01e29022c2c9b76d0764ecea7846199dabcc48  images/fe_aas_mod2.jpg
 397b1b7733621795c3d8b6a347021495fa9dffa965c8fd21d00326a44ea86ab8  images/fe_progress_check.jpg

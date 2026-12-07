@@ -1,0 +1,181 @@
+================================================================================
+ENAC GSEA SEMESTER 1 — TECHNICAL ENGLISH (AT / LV121E)
+FORMATIVE EVALUATION TUTORIALS GUIDE (FE1, FE2, FE3)
+================================================================================
+
+1. OVERVIEW & SCHEDULE
+--------------------------------------------------------------------------------
+- Course:         GSEA Semester 1 Technical English (LV121E)
+- Promotion:      GSEA26A — Group A (10 students) & Group B (9 students)
+- Teachers:       Tracy NEILL (Group A) & Ally HEWETT (Group B)
+- Day & Window:   Wednesdays, 13h15 – 15h15 (2 hours total)
+- Tutorial Dates:
+    * FE1 (Module 1): Wednesday 25 November (Week 48)
+    * FE2 (Module 2): Wednesday 20 January  (Week 03)
+    * FE3 (Module 3): Wednesday 24 February (Week 08)
+
+Each evaluation day is divided into 4 consecutive 30-minute tutorial slots:
+    * Slot 1: 13h15 – 13h45
+    * Slot 2: 13h45 – 14h15
+    * Slot 3: 14h15 – 14h45
+    * Slot 4: 14h45 – 15h15
+
+Pairings & Rotations:
+- Groups do NOT have fixed pairs or trios.
+- Group A (10 students) rotates across 2 pairs + 2 trios per FE.
+- Group B (9 students) rotates across 3 pairs + 1 trio per FE.
+- Students rotate between partners and early/late timeslots across FE1, FE2,
+  and FE3 (see the "FE Tutorial Rotas" tab in Course Admin for exact slots).
+
+
+2. ESSENTIAL STUDENT RULES
+--------------------------------------------------------------------------------
+- Punctuality:    Arrive at least 5 minutes before your scheduled 30-min slot.
+- Speaking Split: Divide presentation time equally (50/50, ~5–6 min per student).
+- No Reading:     Do NOT read from scripts or full-sentence slides. Speak
+                  spontaneously using visual aids (charts, diagrams, key terms).
+- Portfolio:      Bring your updated Learning Portfolio (logged vocabulary and
+                  post-session reflections) to every tutorial.
+- Grading:        Each Formative Evaluation is graded out of 20 points.
+
+
+3. 30-MINUTE TUTORIAL TIMING BREAKDOWN
+--------------------------------------------------------------------------------
+
+A) FE1 (Module 1) & FE2 (Module 2) — 30-Minute Structure
+--------------------------------------------------------
+- 00–02 min  | Stage 1: Welcome & Setup
+               Connect laptop/visual aids; teacher confirms topic choice and
+               division of roles.
+
+- 02–14 min  | Stage 2: Technical Presentation (10–12 min)
+               Deliver collaborative briefing with visual aids. Equal 50/50
+               speaking time (~6 min each). No reading.
+
+- 14–20 min  | Stage 3: Teacher Q&A (6 min)
+               Spontaneous questions testing technical comprehension, risk
+               assessment, operational trade-offs, and safety analysis.
+
+- 20–26 min  | Stage 4: Portfolio Check & Self-Critique (6 min)
+               Present personal vocabulary learning log for the module and
+               conduct an autonomous self-critique of strong and weak points.
+
+- 26–30 min  | Stage 5: Feedback & Targets (4 min)
+               Receive examiner feedback on fluency, pronunciation, grammar
+               control, and technical vocabulary, plus future targets (/20).
+
+
+B) FE3 (Module 3) — 30-Minute Structure
+---------------------------------------
+- 00–02 min  | Stage 1: Welcome & Setup
+               Connect laptop/tablet to display; teacher confirms current event
+               selection and spokesperson roles.
+
+- 02–14 min  | Stage 2: Spoken Press Briefing (10–12 min)
+               Deliver structured press briefing analyzing the chosen current
+               event: facts, causal analysis, operational impact, and mitigation
+               measures (5–6 min each).
+
+- 14–22 min  | Stage 3: Press Q&A Defense (8 min)
+               Spontaneous questions from the teacher acting as investigative
+               journalists. Defend decisions and technical nuances calmly.
+
+- 22–26 min  | Stage 4: Portfolio & TOEIC Audit (4 min)
+               Review personal Vocabulary Log (Module 3 aeronautical terms),
+               TOEIC exercise completion, and self-study progress.
+
+- 26–30 min  | Stage 5: Detailed Feedback (4 min)
+               Immediate teacher feedback on pronunciation, technical vocabulary,
+               fluency, and provisional grade out of 20.
+
+
+4. WHAT STUDENTS HAVE TO DO (TASKS & MANDATORY DIMENSIONS)
+--------------------------------------------------------------------------------
+
+FE1 — TECHNICAL AIRPORT PROFILE & OPERATIONAL ANALYSIS (Week 48)
+----------------------------------------------------------------
+Task: In pairs (or assigned trio), choose any commercial or civil aerodrome
+worldwide (e.g., Toulouse-Blagnac, London Heathrow, Chicago O'Hare, Madeira
+Funchal, St. Maarten, Tokyo Haneda, Gibraltar, Courchevel) and deliver a
+10–12 minute operational briefing covering all 4 dimensions:
+
+  1. Technical Details & Physical Infrastructure:
+     Runways (magnetic designators, lengths, pavement, ALS/PAPI lighting),
+     movement areas (taxiways, holding points, CAT I/II/III stop bars),
+     apron & stands (contact gates, remote stands, GSE lanes), and NAV
+     facilities (tower line-of-sight, A-SMGCS surface radar, ILS).
+
+  2. Key Information, Traffic & Constraints:
+     Airport classification, annual passenger/cargo volumes, peak-hour
+     movements, slot allocation / turnaround time (TAT) / CTOT compliance,
+     and environmental procedures (NADP noise abatement, night curfews).
+
+  3. Aerodrome Hot Spots & Operational Hazards:
+     Published hot spots (complex intersections, tower blind spots), apron
+     servicing/GSE conflicts & FOD, adverse weather (crosswinds, LVP/RVR,
+     de-icing), and wildlife/obstacle management (OLS).
+
+  4. Notable Incidents, Accidents & Safety Lessons:
+     At least one historical surface occurrence (runway incursion, landing
+     overrun, apron collision), causal chain analysis, and procedural or
+     physical safety upgrades introduced afterwards.
+
+
+FE2 — AIRCRAFT OR AIRLINE COMPREHENSIVE PROFILE (Week 03)
+---------------------------------------------------------
+Task: In pairs (or assigned trio), choose EITHER a commercial/civil aircraft
+(e.g., Airbus A350, Concorde, Boeing 747, ATR 72, Embraer E195-E2) OR an
+airline (e.g., Air France, Emirates, Ryanair, Singapore Airlines, Delta,
+Lufthansa) and deliver a 10–12 minute briefing covering all 4 dimensions:
+
+  1. Technical Information & Specifications:
+     - If Aircraft: Aerodynamic design, wingspan, MTOW, engine variants,
+       avionics, seating configuration, and range.
+     - If Airline: Fleet composition, aircraft models, engine selections,
+       average fleet age, and cabin interior standards.
+
+  2. Key Figures & Operational Metrics:
+     - If Aircraft: Production figures, orders/backlog, fuel burn per seat,
+       launch customers, cruise speed, and ceiling.
+     - If Airline: Annual passengers carried, load factors, revenue, hub
+       operations, and route network breadth.
+
+  3. Historical Moments & Milestones:
+     - If Aircraft: Maiden flight, certification challenges, entry into
+       service, and speed/endurance records.
+     - If Airline: Founding history, pioneer routes, deregulation growth,
+       and alliance membership.
+
+  4. Safety Record, Incidents & Upgrades:
+     - If Aircraft: Hull loss record, notable safe emergency landings,
+       airworthiness directives, and design fixes.
+     - If Airline: Safety culture evolution, notable incidents handled
+       successfully, modern SMS protocols, and crew training.
+
+
+FE3 — AVIATION CURRENT EVENTS & PRESS BRIEFING (Week 08)
+--------------------------------------------------------
+Task: In pairs (or assigned trio), roleplay as Aviation Authority or Airline
+Spokespersons delivering a formal 10–12 minute Press Briefing on a major
+recent aviation current event.
+
+Select 1 Case Study Domain:
+  - Domain 1: Severe Weather & Climate Disruptions (e.g., clear-air turbulence
+              injuries, freezing fog hub grounding, volcanic ash closures)
+  - Domain 2: In-Flight Medical Emergencies & Human Factors (e.g., medical
+              diversion, hypoxia/decompression, CRM & MedLink response)
+  - Domain 3: Airport Security Breaches & Airworthiness Directives (e.g.,
+              perimeter/contraband incident, biometric screening, EASA/FAA
+              emergency grounding or maintenance directive)
+
+Address all 4 Mandatory Press Briefing Dimensions:
+  1. Situation Overview:   Core facts (airline, flight, route, aircraft, time),
+                           measured public statement, initial passenger/ops impact.
+  2. Causal Analysis:      Technical/environmental & human factors root causes,
+                           explicit Safety (Annex 19) vs. Security (Annex 17)
+                           distinction.
+  3. Immediate Response:   Flight crew actions (checklists, PAN-PAN/MAYDAY),
+                           ATC/ARFF/medical coordination, and passenger care.
+  4. Long-Term Measures:   Cooperation with BEA/NTSB/EASA investigations, fleet/
+                           procedural fixes, and Just Culture commitment.
+================================================================================

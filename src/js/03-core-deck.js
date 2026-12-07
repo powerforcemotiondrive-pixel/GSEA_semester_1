@@ -4,8 +4,10 @@
       window.addEventListener('beforeunload', () => ScormAPI.finish());
       window.addEventListener('pagehide', () => ScormAPI.finish());
       window.addEventListener('unload', () => ScormAPI.finish());
-      document.getElementById('prev-btn').addEventListener('click', () => stepDeck(-1));
-      document.getElementById('next-btn').addEventListener('click', () => stepDeck(1));
+      const prevBtnEl = document.getElementById('prev-btn');
+      if (prevBtnEl) prevBtnEl.addEventListener('click', () => stepDeck(-1));
+      const nextBtnEl = document.getElementById('next-btn');
+      if (nextBtnEl) nextBtnEl.addEventListener('click', () => stepDeck(1));
 
 
       // Modal Drawer Close triggers
@@ -300,7 +302,11 @@
       }
       const mainTitle = document.getElementById('deck-main-title');
       if (mainTitle) {
-        mainTitle.textContent = currentProgram === 'aas' ? 'GSEA SEMESTER 1 AT (LV121E)' : 'GSEA SEMESTER 1 AG (LV101E)';
+        mainTitle.textContent = currentProgram === 'aas' ? 'GSEA Semester 1 AT' : 'GSEA Semester 1 AG';
+      }
+      const courseCodeEl = document.getElementById('deck-course-code');
+      if (courseCodeEl) {
+        courseCodeEl.textContent = currentProgram === 'aas' ? 'LV121E' : 'LV101E';
       }
       const footerTrack = document.getElementById('footer-curriculum-track');
       if (footerTrack) {
@@ -327,37 +333,41 @@
       aasBtn.setAttribute('aria-selected', !isAg ? 'true' : 'false');
 
       if (isAg) {
-        agBtn.style.backgroundColor = currentTheme.accent;
-        agBtn.style.borderColor = currentTheme.accentDark;
+        agBtn.style.backgroundColor = 'transparent';
+        agBtn.style.borderColor = 'transparent';
+        agBtn.style.borderBottomColor = currentTheme.accent;
         agBtn.style.color = '#ffffff';
-        agBtn.style.boxShadow = '0 1px 3px rgba(0, 0, 0, 0.2)';
-        agBtn.className = "px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-md text-[11px] sm:text-xs font-bold transition-all cursor-pointer flex items-center gap-1 border shadow-xs hover:-translate-y-[1px] active:translate-y-0";
-        agBtn.onmouseenter = () => { agBtn.style.backgroundColor = currentTheme.accentDark; };
-        agBtn.onmouseleave = () => { agBtn.style.backgroundColor = currentTheme.accent; };
+        agBtn.style.boxShadow = 'none';
+        agBtn.className = "px-1 py-1 rounded-none text-xs font-mono font-semibold transition-colors cursor-pointer flex items-center gap-1.5 border-b-2";
+        agBtn.onmouseenter = null;
+        agBtn.onmouseleave = null;
 
         aasBtn.style.backgroundColor = 'transparent';
         aasBtn.style.borderColor = 'transparent';
-        aasBtn.style.color = 'rgba(255, 255, 255, 0.75)';
+        aasBtn.style.borderBottomColor = 'transparent';
+        aasBtn.style.color = '';
         aasBtn.style.boxShadow = 'none';
-        aasBtn.className = "px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-md text-[11px] sm:text-xs font-semibold transition-all cursor-pointer flex items-center gap-1 opacity-75 hover:opacity-100 hover:text-white border hover:-translate-y-[1px] active:translate-y-0";
-        aasBtn.onmouseenter = () => { aasBtn.style.backgroundColor = 'rgba(255, 255, 255, 0.15)'; aasBtn.style.color = '#ffffff'; };
-        aasBtn.onmouseleave = () => { aasBtn.style.backgroundColor = 'transparent'; aasBtn.style.color = 'rgba(255, 255, 255, 0.75)'; };
+        aasBtn.className = "px-1 py-1 rounded-none text-xs font-mono font-medium transition-colors cursor-pointer flex items-center gap-1.5 border-b-2 border-transparent text-slate-400 hover:text-white";
+        aasBtn.onmouseenter = null;
+        aasBtn.onmouseleave = null;
       } else {
-        aasBtn.style.backgroundColor = currentTheme.accent;
-        aasBtn.style.borderColor = currentTheme.accentDark;
+        aasBtn.style.backgroundColor = 'transparent';
+        aasBtn.style.borderColor = 'transparent';
+        aasBtn.style.borderBottomColor = currentTheme.accent;
         aasBtn.style.color = '#ffffff';
-        aasBtn.style.boxShadow = '0 1px 3px rgba(0, 0, 0, 0.2)';
-        aasBtn.className = "px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-md text-[11px] sm:text-xs font-bold transition-all cursor-pointer flex items-center gap-1 border shadow-xs hover:-translate-y-[1px] active:translate-y-0";
-        aasBtn.onmouseenter = () => { aasBtn.style.backgroundColor = currentTheme.accentDark; };
-        aasBtn.onmouseleave = () => { aasBtn.style.backgroundColor = currentTheme.accent; };
+        aasBtn.style.boxShadow = 'none';
+        aasBtn.className = "px-1 py-1 rounded-none text-xs font-mono font-semibold transition-colors cursor-pointer flex items-center gap-1.5 border-b-2";
+        aasBtn.onmouseenter = null;
+        aasBtn.onmouseleave = null;
 
         agBtn.style.backgroundColor = 'transparent';
         agBtn.style.borderColor = 'transparent';
-        agBtn.style.color = 'rgba(255, 255, 255, 0.75)';
+        agBtn.style.borderBottomColor = 'transparent';
+        agBtn.style.color = '';
         agBtn.style.boxShadow = 'none';
-        agBtn.className = "px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-md text-[11px] sm:text-xs font-semibold transition-all cursor-pointer flex items-center gap-1 opacity-75 hover:opacity-100 hover:text-white border hover:-translate-y-[1px] active:translate-y-0";
-        agBtn.onmouseenter = () => { agBtn.style.backgroundColor = 'rgba(255, 255, 255, 0.15)'; agBtn.style.color = '#ffffff'; };
-        agBtn.onmouseleave = () => { agBtn.style.backgroundColor = 'transparent'; agBtn.style.color = 'rgba(255, 255, 255, 0.75)'; };
+        agBtn.className = "px-1 py-1 rounded-none text-xs font-mono font-medium transition-colors cursor-pointer flex items-center gap-1.5 border-b-2 border-transparent text-slate-400 hover:text-white";
+        agBtn.onmouseenter = null;
+        agBtn.onmouseleave = null;
       }
 
       // Synchronize Course Deck Portfolio launch button with active track
@@ -366,7 +376,7 @@
         deckPortBtn.setAttribute('data-track', currentProgram);
         const dot = document.getElementById('deck-port-dot');
         const label = document.getElementById('deck-port-label');
-        if (dot) dot.className = isAg ? "w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" : "w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse";
+        if (dot) dot.className = isAg ? "w-1.5 h-1.5 rounded-none bg-emerald-400" : "w-1.5 h-1.5 rounded-none bg-blue-400";
         if (label) label.innerText = isAg ? "AG Portfolio" : "AT Portfolio";
       }
       if (typeof syncPortfolioDrawerTrack === 'function') {
@@ -464,33 +474,19 @@
         btn.setAttribute('title', `Module 0${idx + 1}: ${mod.subtitle || mod.name}`);
 
         if (isSelected) {
-          // Sharp elevated active module tab (MOD 1 / MOD 2 / MOD 3)
-          btn.style.backgroundColor = currentTheme.accent;
-          btn.style.borderColor = currentTheme.accentDark;
-          btn.style.color = '#ffffff';
-          btn.style.boxShadow = '0 1px 3px rgba(0, 0, 0, 0.2)';
-          btn.className = "flex items-center justify-center px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md text-[11px] sm:text-xs font-black tracking-wide transition-all border cursor-pointer select-none shadow-xs hover:-translate-y-[1px] active:translate-y-0 text-white";
-          btn.onmouseenter = () => {
-            btn.style.backgroundColor = currentTheme.accentDark;
-          };
-          btn.onmouseleave = () => {
-            btn.style.backgroundColor = currentTheme.accent;
-          };
-        } else {
-          // Sleek dark cockpit segmented tab (MOD 1 / MOD 2 / MOD 3)
           btn.style.backgroundColor = 'transparent';
           btn.style.borderColor = 'transparent';
-          btn.style.color = 'rgba(255, 255, 255, 0.72)';
+          btn.style.borderBottomColor = currentTheme.accent;
+          btn.style.color = '#ffffff';
           btn.style.boxShadow = 'none';
-          btn.className = "flex items-center justify-center px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md text-[11px] sm:text-xs font-semibold tracking-wide transition-all border border-transparent cursor-pointer select-none text-white/70 hover:text-white hover:bg-white/10 hover:-translate-y-[1px] active:translate-y-0";
-          btn.onmouseenter = () => {
-            btn.style.backgroundColor = 'rgba(255, 255, 255, 0.15)';
-            btn.style.color = '#ffffff';
-          };
-          btn.onmouseleave = () => {
-            btn.style.backgroundColor = 'transparent';
-            btn.style.color = 'rgba(255, 255, 255, 0.72)';
-          };
+          btn.className = "flex items-center justify-center px-1 py-1 rounded-none text-xs font-mono tabular-nums font-semibold tracking-wide transition-colors border-b-2 cursor-pointer select-none text-white";
+        } else {
+          btn.style.backgroundColor = 'transparent';
+          btn.style.borderColor = 'transparent';
+          btn.style.borderBottomColor = 'transparent';
+          btn.style.color = '';
+          btn.style.boxShadow = 'none';
+          btn.className = "flex items-center justify-center px-1 py-1 rounded-none text-xs font-mono tabular-nums font-medium tracking-wide transition-colors border-b-2 border-transparent cursor-pointer select-none text-slate-400 hover:text-white";
         }
 
         btn.innerHTML = `<span class="font-mono font-bold text-[10.5px] sm:text-xs tracking-tight">MOD ${idx + 1}</span>`;
@@ -552,13 +548,16 @@
       // Header Main Title & Subheader
       const mainTitle = document.getElementById('deck-main-title');
       if (mainTitle) {
-        mainTitle.textContent = currentProgram === 'aas' ? 'GSEA SEMESTER 1 AT (LV121E)' : 'GSEA SEMESTER 1 AG (LV101E)';
+        mainTitle.textContent = currentProgram === 'aas' ? 'GSEA Semester 1 AT' : 'GSEA Semester 1 AG';
+      }
+      const courseCodeEl = document.getElementById('deck-course-code');
+      if (courseCodeEl) {
+        courseCodeEl.textContent = currentProgram === 'aas' ? 'LV121E' : 'LV101E';
       }
 
       const subtitle = document.getElementById('deck-subtitle');
       if (subtitle) {
-        subtitle.textContent = `${mod.name} - ${mod.subtitle}`;
-        subtitle.style.color = mod.highlight;
+        subtitle.textContent = `${mod.name} • ${mod.subtitle}`;
       }
 
       // Counter badge
@@ -585,34 +584,6 @@
         nextBtn.onmouseleave = () => { if (!nextBtn.disabled) nextBtn.style.backgroundColor = mod.accent; };
       }
 
-      // Skills Footer Area with module color harmony & Audio Pronunciation
-      const skillsEl = document.getElementById('card-skills');
-      if (skillsEl) {
-        skillsEl.style.setProperty('--skills-color', mod.primaryDark);
-        skillsEl.style.setProperty('--skills-accent', mod.accent);
-        skillsEl.innerHTML = `
-          <div class="flex items-center justify-between pb-1.5 mb-2 border-b border-slate-200/70 select-none">
-            <div class="flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-wider text-slate-500">
-              <svg width="13" height="13" class="shrink-0 transition-colors" style="color: var(--skills-accent);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
-              <span class="transition-colors font-extrabold" style="color: var(--skills-color);">Continuous Assessment Criteria</span>
-            </div>
-            <span class="text-[9.5px] font-mono text-slate-400 font-medium hidden sm:inline">Click to explore criteria</span>
-          </div>
-          <div class="grid grid-cols-2 sm:grid-cols-5 gap-y-2 gap-x-2.5">
-            <div class="skill-tile flex flex-col p-1.5 rounded-lg border border-transparent transition-all cursor-pointer select-none group hover:bg-white hover:border-slate-300 hover:shadow-2xs" role="button" tabindex="0" onclick="showCriteriaModal('Fluency')" title="Click to view criteria guide"><span class="skill-word text-[11.5px] font-extrabold uppercase tracking-wide">Fluency</span><span class="text-[9.5px] text-slate-400 font-mono mt-0.5 group-hover:text-slate-600 transition-colors">/ˈfluː.ən.si/</span></div>
-            <div class="skill-tile flex flex-col p-1.5 rounded-lg border border-transparent transition-all cursor-pointer select-none group hover:bg-white hover:border-slate-300 hover:shadow-2xs" role="button" tabindex="0" onclick="showCriteriaModal('Grammar')" title="Click to view criteria guide"><span class="skill-word text-[11.5px] font-extrabold uppercase tracking-wide">Grammar</span><span class="text-[9.5px] text-slate-400 font-mono mt-0.5 group-hover:text-slate-600 transition-colors">/ˈɡræm.ər/</span></div>
-            <div class="skill-tile flex flex-col p-1.5 rounded-lg border border-transparent transition-all cursor-pointer select-none group hover:bg-white hover:border-slate-300 hover:shadow-2xs" role="button" tabindex="0" onclick="showCriteriaModal('Vocabulary')" title="Click to view criteria guide"><span class="skill-word text-[11.5px] font-extrabold uppercase tracking-wide">Vocabulary</span><span class="text-[9.5px] text-slate-400 font-mono mt-0.5 group-hover:text-slate-600 transition-colors">/vəˈkæb.jʊ.lər.i/</span></div>
-            <div class="skill-tile flex flex-col p-1.5 rounded-lg border border-transparent transition-all cursor-pointer select-none group hover:bg-white hover:border-slate-300 hover:shadow-2xs" role="button" tabindex="0" onclick="showCriteriaModal('Pronunciation')" title="Click to view criteria guide"><span class="skill-word text-[11.5px] font-extrabold uppercase tracking-wide">Pronunciation</span><span class="text-[9.5px] text-slate-400 font-mono mt-0.5 group-hover:text-slate-600 transition-colors">/prəˌnʌn.siˈeɪ.shən/</span></div>
-            <div class="skill-tile flex flex-col p-1.5 rounded-lg border border-transparent transition-all cursor-pointer select-none group hover:bg-white hover:border-slate-300 hover:shadow-2xs" role="button" tabindex="0" onclick="showCriteriaModal('Comprehension')" title="Click to view criteria guide"><span class="skill-word text-[11.5px] font-extrabold uppercase tracking-wide">Comprehension</span><span class="text-[9.5px] text-slate-400 font-mono mt-0.5 group-hover:text-slate-600 transition-colors">/ˌkɒm.prɪˈhen.ʃən/</span></div>
-            <div class="skill-tile flex flex-col p-1.5 rounded-lg border border-transparent transition-all cursor-pointer select-none group hover:bg-white hover:border-slate-300 hover:shadow-2xs" role="button" tabindex="0" onclick="showCriteriaModal('Discussion')" title="Click to view criteria guide"><span class="skill-word text-[11.5px] font-extrabold uppercase tracking-wide">Discussion</span><span class="text-[9.5px] text-slate-400 font-mono mt-0.5 group-hover:text-slate-600 transition-colors">/dɪˈskʌʃ.ən/</span></div>
-            <div class="skill-tile flex flex-col p-1.5 rounded-lg border border-transparent transition-all cursor-pointer select-none group hover:bg-white hover:border-slate-300 hover:shadow-2xs" role="button" tabindex="0" onclick="showCriteriaModal('Correction')" title="Click to view criteria guide"><span class="skill-word text-[11.5px] font-extrabold uppercase tracking-wide">Correction</span><span class="text-[9.5px] text-slate-400 font-mono mt-0.5 group-hover:text-slate-600 transition-colors">/kəˈrek.ʃən/</span></div>
-            <div class="skill-tile flex flex-col p-1.5 rounded-lg border border-transparent transition-all cursor-pointer select-none group hover:bg-white hover:border-slate-300 hover:shadow-2xs" role="button" tabindex="0" onclick="showCriteriaModal('Interaction')" title="Click to view criteria guide"><span class="skill-word text-[11.5px] font-extrabold uppercase tracking-wide">Interaction</span><span class="text-[9.5px] text-slate-400 font-mono mt-0.5 group-hover:text-slate-600 transition-colors">/ˌɪn.təˈræk.ʃən/</span></div>
-            <div class="skill-tile flex flex-col p-1.5 rounded-lg border border-transparent transition-all cursor-pointer select-none group hover:bg-white hover:border-slate-300 hover:shadow-2xs" role="button" tabindex="0" onclick="showCriteriaModal('Assessment')" title="Click to view criteria guide"><span class="skill-word text-[11.5px] font-extrabold uppercase tracking-wide">Assessment</span><span class="text-[9.5px] text-slate-400 font-mono mt-0.5 group-hover:text-slate-600 transition-colors">/əˈses.mənt/</span></div>
-            <div class="skill-tile flex flex-col p-1.5 rounded-lg border border-transparent transition-all cursor-pointer select-none group hover:bg-white hover:border-slate-300 hover:shadow-2xs" role="button" tabindex="0" onclick="showCriteriaModal('Portfolio')" title="Click to view criteria guide"><span class="skill-word text-[11.5px] font-extrabold uppercase tracking-wide">Portfolio</span><span class="text-[9.5px] text-slate-400 font-mono mt-0.5 group-hover:text-slate-600 transition-colors">/pɔːtˈfəʊ.li.əʊ/</span></div>
-          </div>
-        `;
-      }
-
       // Flight deck ribbon matching theme
       const ribbon = document.getElementById('flight-deck-ribbon');
       if (ribbon) {
@@ -620,51 +591,9 @@
         ribbon.style.borderColor = mod.primaryDarker;
       }
 
-      // Dynamic GSEA 26A Flight Deck HUD Callsign Badge Theme
-      const promoBadge = document.getElementById('promo-callsign-badge');
-      const promoDot = document.getElementById('promo-badge-dot');
-      const promoText = document.getElementById('promo-badge-text');
-      if (promoBadge && promoDot) {
-        promoDot.style.backgroundColor = mod.accent;
-        promoDot.style.boxShadow = `0 0 8px ${mod.accent}`;
-        promoBadge.style.borderColor = `${mod.accent}55`;
-        promoBadge.style.boxShadow = `0 0 14px ${mod.accent}25, inset 0 1px 0 rgba(255, 255, 255, 0.12)`;
-        if (promoText) {
-          promoText.style.color = '#ffffff';
-        }
-        promoBadge.onmouseenter = () => {
-          promoBadge.style.borderColor = mod.accent;
-          promoBadge.style.boxShadow = `0 0 18px ${mod.accent}60, inset 0 1px 0 rgba(255, 255, 255, 0.25)`;
-        };
-        promoBadge.onmouseleave = () => {
-          promoBadge.style.borderColor = `${mod.accent}55`;
-          promoBadge.style.boxShadow = `0 0 14px ${mod.accent}25, inset 0 1px 0 rgba(255, 255, 255, 0.12)`;
-        };
-      }
-
-      // Dynamic Canvas Backdrop and Floating Card Shadow based on active Module
-      const agCanvasThemes = {
-        1: { bg: '#fffaf5', bgClass: 'bg-canvas-mod1', shadowClass: 'shadow-card-mod1' },
-        2: { bg: '#f0fdf4', bgClass: 'bg-canvas-mod3', shadowClass: 'shadow-card-mod3' },
-        3: { bg: '#f1f5f9', bgClass: 'bg-canvas-mod2', shadowClass: 'shadow-card-mod2' }
-      };
-      const aasCanvasThemes = {
-        1: { bg: '#f1f5f9', bgClass: 'bg-canvas-mod2', shadowClass: 'shadow-card-mod1' },
-        2: { bg: '#edf4fa', bgClass: 'bg-canvas-mod2', shadowClass: 'shadow-card-mod2' },
-        3: { bg: '#edf5f4', bgClass: 'bg-canvas-mod3', shadowClass: 'shadow-card-mod3' }
-      };
-
-      const canvasThemes = currentProgram === 'aas' ? aasCanvasThemes : agCanvasThemes;
-      const cTheme = canvasThemes[mod.id] || canvasThemes[1];
-      document.body.style.backgroundColor = cTheme.bg;
+      // Clean Neutral Canvas Backdrop
+      document.body.style.backgroundColor = '#f1f5f9';
       document.body.classList.remove('bg-canvas-mod1', 'bg-canvas-mod2', 'bg-canvas-mod3');
-      document.body.classList.add(cTheme.bgClass);
-
-      const deckCanvas = document.querySelector('.moodle-deck-canvas');
-      if (deckCanvas) {
-        deckCanvas.classList.remove('shadow-card-mod1', 'shadow-card-mod2', 'shadow-card-mod3');
-        deckCanvas.classList.add(cTheme.shadowClass);
-      }
     }
 
     function buildMenu() {
@@ -677,24 +606,24 @@
         // Divider before Core Lessons (right after Noticeboard)
         if (page.sessionNum === 1) {
           const divider = document.createElement('div');
-          divider.className = "pt-2 pb-1 px-1 flex items-center gap-1.5 text-[9px] font-mono font-bold uppercase tracking-widest text-slate-400 select-none";
-          divider.innerHTML = `
-            <span class="h-px bg-slate-200/90 flex-1"></span>
-            <span>Core Lessons</span>
-            <span class="h-px bg-slate-200/90 flex-1"></span>
-          `;
+          divider.className = "px-3 pt-2.5 pb-1 mt-1 border-t border-slate-200/80 text-[10px] font-mono uppercase tracking-wider text-slate-400 select-none";
+          divider.textContent = "Core Lessons";
           menuEl.appendChild(divider);
         }
 
         // Divider before Admin & Guides (right after Session 5 FE)
         if (page.sessionNum === 6) {
           const divider = document.createElement('div');
-          divider.className = "pt-2.5 pb-1 px-1 flex items-center gap-1.5 text-[9px] font-mono font-bold uppercase tracking-widest text-slate-400 select-none";
-          divider.innerHTML = `
-            <span class="h-px bg-slate-200/90 flex-1"></span>
-            <span>Admin &amp; Guides</span>
-            <span class="h-px bg-slate-200/90 flex-1"></span>
-          `;
+          divider.className = "px-3 pt-2.5 pb-1 mt-1 border-t border-slate-200/80 text-[10px] font-mono uppercase tracking-wider text-slate-400 select-none";
+          divider.textContent = "Admin & Guides";
+          menuEl.appendChild(divider);
+        }
+
+        // Divider before Portfolio
+        if (page.isPortfolio) {
+          const divider = document.createElement('div');
+          divider.className = "px-3 pt-2.5 pb-1 mt-1 border-t border-slate-200/80 text-[10px] font-mono uppercase tracking-wider text-slate-400 select-none";
+          divider.textContent = "Portfolio";
           menuEl.appendChild(divider);
         }
 
@@ -703,31 +632,24 @@
         item.setAttribute('data-card-idx', idx);
 
         const badgeNum = page.isNoticeboard ? '00' : (page.sessionNum < 10 ? `0${page.sessionNum}` : `${page.sessionNum}`);
+        const menuTitle = page.title.replace(/^Session\s+\d+\s*[-–:]\s*/i, '');
 
         if (page.isMuted) {
           item.setAttribute('aria-label', `${page.title} (Muted)`);
           item.setAttribute('disabled', 'true');
-          item.className = "flight-strip-card w-full text-left px-2.5 py-2 rounded-lg text-xs font-medium flex items-center justify-between border border-slate-200/60 bg-slate-100/60 text-slate-400 cursor-not-allowed opacity-60 select-none";
+          item.className = "flight-strip-card w-full text-left px-3 py-1.5 rounded-none flex items-baseline justify-between gap-2 text-[13px] border-l-2 border-transparent text-slate-400 cursor-not-allowed opacity-60 select-none";
           item.innerHTML = `
-            <div class="flex items-center gap-2 min-w-0 pr-1 pointer-events-none">
-              <span class="flight-strip-badge font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-200 text-slate-400 border border-slate-300/50">${badgeNum}</span>
-              <span class="flight-strip-title truncate text-xs text-slate-400 font-medium pointer-events-none">${page.title}</span>
+            <div class="flex items-baseline gap-2.5 min-w-0 pointer-events-none">
+              <span class="flight-strip-badge font-mono text-[11px] tabular-nums shrink-0 text-slate-400">${badgeNum}</span>
+              <span class="flight-strip-title truncate text-slate-400 pointer-events-none">${menuTitle}</span>
             </div>
-            <span class="text-[9px] font-mono uppercase tracking-wider font-semibold px-1.5 py-0.5 rounded bg-slate-200 text-slate-500 border border-slate-300/60 shrink-0">Muted</span>
+            <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 shrink-0">Muted</span>
           `;
         } else {
           item.setAttribute('aria-label', `Navigate to ${page.title}`);
-          const rightHtml = `<svg class="flight-strip-chevron w-3.5 h-3.5 shrink-0 opacity-40 transition-all pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>`;
-
-          const leftIcon = '';
-
           item.innerHTML = `
-            <div class="flex items-center gap-2 min-w-0 pr-1 pointer-events-none">
-              <span class="flight-strip-badge font-mono text-[10px] font-bold px-1.5 py-0.5 rounded transition-all">${badgeNum}</span>
-              ${leftIcon}
-              <span class="flight-strip-title truncate text-xs transition-all pointer-events-none">${page.title}</span>
-            </div>
-            ${rightHtml}
+            <span class="flight-strip-badge font-mono text-[11px] tabular-nums shrink-0">${badgeNum}</span>
+            <span class="flight-strip-title truncate pointer-events-none">${menuTitle}</span>
           `;
           item.addEventListener('click', () => renderCard(idx));
         }
@@ -749,75 +671,38 @@
         const isActive = idx === activeIdx;
         const badge = item.querySelector('.flight-strip-badge');
         const title = item.querySelector('.flight-strip-title');
-        const chevron = item.querySelector('.flight-strip-chevron');
 
         if (isActive) {
-          item.className = "flight-strip-card group w-full text-left px-2.5 py-2 rounded-lg text-xs font-semibold transition-all flex items-center justify-between border cursor-pointer shadow-2xs";
-          if (page && (page.isNoticeboard || page.sessionNum <= 5)) {
-            item.style.backgroundColor = '#ffffff';
-            item.style.borderColor = '#cbd5e1';
-          } else {
-            item.style.backgroundColor = '#e2e8f0';
-            item.style.borderColor = '#94a3b8';
-          }
-          item.style.borderLeft = `3px solid ${mod.accent}`;
+          item.className = "flight-strip-card group w-full text-left px-3 py-1.5 rounded-none flex items-baseline gap-2.5 text-[13px] transition-colors cursor-pointer bg-white text-slate-900 font-semibold border-l-2";
+          item.style.backgroundColor = '';
+          item.style.borderColor = '';
+          item.style.borderLeftColor = mod.accent;
           if (title) {
-            title.style.color = '#0f172a';
-            title.className = "flight-strip-title truncate text-xs font-bold text-slate-900 transition-all pointer-events-none";
+            title.style.color = '';
+            title.className = "flight-strip-title truncate text-slate-900 font-semibold pointer-events-none";
           }
           if (badge) {
-            badge.style.backgroundColor = '#ffffff';
+            badge.style.backgroundColor = '';
+            badge.style.border = '';
             badge.style.color = mod.accent;
-            badge.style.border = (page && (page.isNoticeboard || page.sessionNum <= 5)) ? '1px solid #cbd5e1' : '1px solid #94a3b8';
-            badge.style.fontWeight = '800';
-          }
-          if (chevron) {
-            chevron.style.color = mod.accent;
-            chevron.style.opacity = '0.9';
-            chevron.style.transform = 'none';
+            badge.style.fontWeight = '600';
+            badge.className = "flight-strip-badge font-mono text-[11px] tabular-nums shrink-0 font-semibold";
           }
         } else {
-          item.style.borderLeft = '';
-          if (page && (page.isNoticeboard || page.sessionNum <= 5)) {
-            // Noticeboard & Sessions 01 to 05: Core Units (Clean White / Slate Border)
-            item.className = "flight-strip-card group w-full text-left px-2.5 py-2 rounded-lg text-xs font-semibold transition-all flex items-center justify-between border border-slate-200/90 bg-white hover:bg-slate-50 hover:border-slate-300 text-slate-800 hover:text-slate-900 hover:shadow-2xs hover:translate-x-[3px] cursor-pointer";
-            item.style.backgroundColor = '#ffffff';
-            item.style.borderColor = '#e2e8f0';
-            if (title) {
-              title.style.color = '#1e293b';
-              title.className = "flight-strip-title truncate text-xs font-semibold text-slate-800 group-hover:text-slate-900 transition-all pointer-events-none";
-            }
-            if (badge) {
-              badge.style.backgroundColor = '#f1f5f9';
-              badge.style.color = '#475569';
-              badge.style.border = '1px solid #e2e8f0';
-              badge.style.fontWeight = '700';
-            }
-            if (chevron) {
-              chevron.style.color = '#64748b';
-              chevron.style.opacity = '0.35';
-              chevron.style.transform = 'none';
-            }
-          } else {
-            // Cards 06 to 08/09: Administrative & Reference Guides (Grounded Slate-200 / Touch Darker)
-            item.className = "flight-strip-card group w-full text-left px-2.5 py-2 rounded-lg text-xs font-semibold transition-all flex items-center justify-between border border-slate-300/80 bg-slate-200/70 hover:bg-slate-200 hover:border-slate-400/80 text-slate-700 hover:text-slate-900 hover:shadow-2xs hover:translate-x-[3px] cursor-pointer";
-            item.style.backgroundColor = '#e2e8f0';
-            item.style.borderColor = '#cbd5e1';
-            if (title) {
-              title.style.color = '#334155';
-              title.className = "flight-strip-title truncate text-xs font-medium text-slate-700 group-hover:text-slate-900 transition-all pointer-events-none";
-            }
-            if (badge) {
-              badge.style.backgroundColor = '#cbd5e1';
-              badge.style.color = '#1e293b';
-              badge.style.border = '1px solid #94a3b8';
-              badge.style.fontWeight = '700';
-            }
-            if (chevron) {
-              chevron.style.color = '#64748b';
-              chevron.style.opacity = '0.35';
-              chevron.style.transform = 'none';
-            }
+          item.className = "flight-strip-card group w-full text-left px-3 py-1.5 rounded-none flex items-baseline gap-2.5 text-[13px] transition-colors cursor-pointer border-l-2 border-transparent text-slate-700 hover:bg-slate-200/70 hover:text-slate-900";
+          item.style.backgroundColor = '';
+          item.style.borderColor = '';
+          item.style.borderLeftColor = '';
+          if (title) {
+            title.style.color = '';
+            title.className = "flight-strip-title truncate text-slate-700 group-hover:text-slate-900 font-normal pointer-events-none";
+          }
+          if (badge) {
+            badge.style.backgroundColor = '';
+            badge.style.border = '';
+            badge.style.color = '';
+            badge.style.fontWeight = '';
+            badge.className = "flight-strip-badge font-mono text-[11px] tabular-nums shrink-0 text-slate-400 font-normal";
           }
         }
       });
@@ -846,14 +731,14 @@
           `;
 
           const calloutsHtml = `
-            <div class="p-3.5 bg-white border border-slate-200/90 rounded-xl flex items-start gap-2.5 shadow-2xs h-full">
-              <span class="text-[10px] font-mono font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-slate-200 text-slate-700 shrink-0 mt-0.5">Key Areas</span>
+            <div class="p-3.5 bg-white border border-slate-200 rounded-none flex items-start gap-2.5 h-full">
+              <span class="text-[10px] font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-200 text-slate-700 shrink-0 mt-0.5">Key Areas</span>
               <p class="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
                 ${areasText}
               </p>
             </div>
-            <div class="p-3.5 bg-emerald-50/70 border border-emerald-200/80 rounded-xl flex items-start gap-2.5 shadow-2xs h-full">
-              <span class="text-[10px] font-mono font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-200/90 text-emerald-900 shrink-0 mt-0.5">Framework</span>
+            <div class="p-3.5 bg-emerald-50/70 border border-emerald-200/80 rounded-none flex items-start gap-2.5 h-full">
+              <span class="text-[10px] font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded-none bg-emerald-200/90 text-emerald-900 shrink-0 mt-0.5">Framework</span>
               <p class="text-xs sm:text-sm text-emerald-950 font-medium leading-relaxed">
                 ${whyText}
               </p>
@@ -892,8 +777,8 @@
         if (overviewText) {
           const focusLabel = (page && page.isImmersion) ? 'Academic Goals' : 'Focus';
           calloutsHtml += `
-            <div class="p-3.5 bg-white border border-slate-200/90 rounded-xl flex items-start gap-2.5 shadow-2xs h-full">
-              <span class="inline-flex items-center text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-700 shrink-0 mt-0.5">${focusLabel}</span>
+            <div class="p-3.5 bg-white border border-slate-200 rounded-none flex items-start gap-2.5 h-full">
+              <span class="inline-flex items-center text-[10px] font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 border border-slate-200 text-slate-700 shrink-0 mt-0.5">${focusLabel}</span>
               <p class="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
                 ${overviewText}
               </p>
@@ -902,10 +787,10 @@
         }
 
         if (milestoneText) {
-          const badgeText = cardIdx === 4 ? 'FE Target' : (cardIdx === 6 || (page && page.isAdmin) ? 'Admin Action' : (page && page.isImmersion ? 'Homestay' : (page && page.isObjectives ? 'Syllabus' : 'FE Tip')));
+          const badgeText = (page && page.isPortfolio) ? 'Portfolio Habit' : (cardIdx === 4 ? 'FE Target' : (cardIdx === 6 || (page && page.isAdmin) ? 'Admin Action' : (page && page.isImmersion ? 'Homestay' : (page && page.isObjectives ? 'Syllabus' : 'FE Tip'))));
           calloutsHtml += `
-            <div class="p-3.5 bg-white border border-slate-200/90 rounded-xl flex items-start gap-2.5 shadow-2xs h-full">
-              <span class="inline-flex items-center text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-100 border border-amber-300/60 text-amber-900 shrink-0 mt-0.5">${badgeText}</span>
+            <div class="p-3.5 bg-white border border-slate-200 rounded-none flex items-start gap-2.5 h-full">
+              <span class="inline-flex items-center text-[10px] font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded-none bg-sky-50 border border-sky-200 text-[#0284c7] shrink-0 mt-0.5">${badgeText}</span>
               <p class="text-xs sm:text-sm text-slate-700 leading-relaxed font-normal">
                 ${milestoneText}
               </p>
@@ -944,6 +829,19 @@
       currentIndex = idx;
       const page = pages[currentIndex];
 
+      // Close any open inline workspace (resource or portfolio) when navigating via sidebar
+      const resModal = document.getElementById('deck-resource-modal');
+      if (resModal && !resModal.classList.contains('hidden')) {
+        resModal.classList.add('hidden');
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      }
+      const portModal = document.getElementById('deck-portfolio-modal');
+      if (portModal && !portModal.classList.contains('hidden')) {
+        portModal.classList.add('hidden');
+      }
+      const contentPanel = document.querySelector('.content-panel');
+      if (contentPanel) contentPanel.scrollTop = 0;
+
       const noticeboardView = document.getElementById('deck-noticeboard-view');
       const cardView = document.getElementById('deck-card-view');
 
@@ -968,7 +866,7 @@
         // Update card tag pill (Option A Balanced Horizontal Grid)
         const tagPill = document.getElementById('card-tag-pill');
         if (tagPill) {
-          let tagText = page.tag || (page.isAdmin ? "Administration" : (page.sessionNum === 5 ? "Formative Evaluation" : (page.sessionNum === 6 ? "DDRS Sustainability" : (page.isObjectives ? "Curriculum" : (page.isImmersion ? "Immersion" : `Session 0${page.sessionNum}`)))));
+          let tagText = page.tag || (page.isPortfolio ? "Learning Portfolio" : (page.isAdmin ? "Administration" : (page.sessionNum === 5 ? "Formative Evaluation" : (page.sessionNum === 6 ? "DDRS Sustainability" : (page.isObjectives ? "Curriculum" : (page.isImmersion ? "Immersion" : `Session 0${page.sessionNum}`))))));
           tagPill.textContent = tagText;
           const pillAccent = mod.accent || mod.primary;
           const pillText = mod.accentDark || mod.primary;
@@ -1017,7 +915,7 @@
         const createThemedCTA = (label, tabKey, fallbackHref) => {
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = "inline-flex items-center gap-2 text-white px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-lg text-xs font-bold tracking-wide shadow-xs transition-all duration-150 cursor-pointer select-none border border-black/10 hover:shadow-md hover:-translate-y-[1px] active:translate-y-0";
+          btn.className = "inline-flex items-center gap-2 text-white px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-none text-xs font-semibold tracking-wide transition-colors duration-150 cursor-pointer select-none border border-black/10";
           const ctaBg = mod.accent || mod.primary;
           const ctaHover = mod.accentDark || mod.primaryDark;
           btn.style.backgroundColor = ctaBg;
@@ -1030,7 +928,22 @@
           return btn;
         };
 
-        if (page.isImmersion) {
+        if (page.isPortfolio) {
+          const portBtn = document.createElement('button');
+          portBtn.type = 'button';
+          portBtn.className = "inline-flex items-center gap-2 text-white px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-none text-xs font-semibold tracking-wide transition-colors duration-150 cursor-pointer select-none border border-black/10";
+          const ctaBg = mod.accent || mod.primary;
+          const ctaHover = mod.accentDark || mod.primaryDark;
+          portBtn.style.backgroundColor = ctaBg;
+          portBtn.onmouseenter = () => portBtn.style.backgroundColor = ctaHover;
+          portBtn.onmouseleave = () => portBtn.style.backgroundColor = ctaBg;
+          const portLabel = currentProgram === 'aas' ? 'Open AT Portfolio' : 'Open AG Portfolio';
+          portBtn.innerHTML = `<span>${portLabel}</span> <span class="font-bold text-sm leading-none" aria-hidden="true">⇥</span>`;
+          portBtn.addEventListener('click', () => {
+            openPortfolioDrawer(currentProgram);
+          });
+          actionContainer.appendChild(portBtn);
+        } else if (page.isImmersion) {
           actionContainer.appendChild(createThemedCTA("Open Immersion Guide", "immersion_overview", "immersion.html"));
         } else if (page.isObjectives || page.title === "Semester Objectives" || page.title === "Student Guide & Objectives") {
           actionContainer.appendChild(createThemedCTA("Open Student Guide", "student_guide", ""));
@@ -1044,33 +957,20 @@
           // Sessions 1 to 4: In-deck modal workspace hub (single themed CTA to open resources drawer)
           actionContainer.appendChild(createThemedCTA("Open Resources", "content", ""));
 
-          // Secondary CTA: Session Overview & Speaking Task Pop-Up (matching module theme color)
-          const overviewBtn = document.createElement('button');
-          overviewBtn.type = 'button';
-          overviewBtn.className = "inline-flex items-center gap-2 text-white px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-lg text-xs font-bold tracking-wide shadow-xs transition-all duration-150 cursor-pointer select-none border border-black/10 hover:shadow-md hover:-translate-y-[1px] active:translate-y-0";
-          const ctaBg = mod.accent || mod.primary;
-          const ctaHover = mod.accentDark || mod.primaryDark;
-          overviewBtn.style.backgroundColor = ctaBg;
-          overviewBtn.onmouseenter = () => overviewBtn.style.backgroundColor = ctaHover;
-          overviewBtn.onmouseleave = () => overviewBtn.style.backgroundColor = ctaBg;
-          overviewBtn.innerHTML = `<span>Overview &amp; Speaking Task</span> <span class="font-bold text-sm leading-none" aria-hidden="true">⇥</span>`;
-          overviewBtn.title = "Open Session Overview, 10 Useful Words & Group Speaking Task";
-          overviewBtn.addEventListener('click', () => {
-            openSessionOverviewModal(mod.id, sNumber);
-          });
-          actionContainer.appendChild(overviewBtn);
         }
       }
 
       const accessiblePages = pages.filter(p => !p.isMuted);
       const isNextDisabled = (currentIndex === pages.length - 1) || (pages[currentIndex + 1] && pages[currentIndex + 1].isMuted);
 
+      const counterBadgeEl = document.getElementById('counter-badge');
+      const footerStatusEl = document.getElementById('footer-status');
       if (page.isNoticeboard) {
-        document.getElementById('counter-badge').textContent = `Noticeboard`;
-        document.getElementById('footer-status').textContent = `Active: Student Noticeboard • GSEA 26A`;
+        if (counterBadgeEl) counterBadgeEl.textContent = `Noticeboard`;
+        if (footerStatusEl) footerStatusEl.textContent = `Active: Student Noticeboard • GSEA 26A`;
       } else {
-        document.getElementById('counter-badge').textContent = `${page.sessionNum} of ${accessiblePages.length - 1}`;
-        document.getElementById('footer-status').textContent = `Active: ${mod.name} - ${page.title}`;
+        if (counterBadgeEl) counterBadgeEl.textContent = `${page.sessionNum} of ${accessiblePages.length - 1}`;
+        if (footerStatusEl) footerStatusEl.textContent = `Active: ${mod.name} - ${page.title}`;
       }
 
       const deckTitleEl = document.getElementById('deck-title');
@@ -1078,8 +978,10 @@
         deckTitleEl.textContent = page.title;
       }
 
-      document.getElementById('prev-btn').disabled = (currentIndex === 0);
-      document.getElementById('next-btn').disabled = isNextDisabled;
+      const prevBtnEl = document.getElementById('prev-btn');
+      if (prevBtnEl) prevBtnEl.disabled = (currentIndex === 0);
+      const nextBtnEl = document.getElementById('next-btn');
+      if (nextBtnEl) nextBtnEl.disabled = isNextDisabled;
 
       updateMenu(currentIndex);
       try {
@@ -1321,16 +1223,16 @@
       if (bodyEl) {
         bodyEl.innerHTML = `
           <!-- Section 1: Plain English Definition -->
-          <div class="p-3.5 rounded-xl bg-white border border-slate-200/90 shadow-2xs">
+          <div class="p-3.5 rounded-none bg-white border border-slate-200/90">
             <div class="flex items-center gap-2 mb-1.5 text-slate-900 font-bold text-xs uppercase tracking-wider">
-              <span class="w-2 h-2 rounded-full" style="background-color: ${mod.accent};"></span>
+              <span class="w-2 h-2 rounded-none" style="background-color: ${mod.accent};"></span>
               <span>Plain B2 Definition</span>
             </div>
             <p class="text-xs sm:text-[13px] leading-relaxed text-slate-700">${data.definition}</p>
           </div>
 
           <!-- Section 2: Why It Matters in Aviation & Professional English -->
-          <div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-100 shadow-2xs">
+          <div class="p-3.5 rounded-none bg-sky-50/70 border border-sky-100">
             <div class="flex items-center gap-2 mb-1.5 text-sky-950 font-bold text-xs uppercase tracking-wider">
               <svg class="w-3.5 h-3.5 text-sky-600 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
               <span>Why It Matters in Civil Aviation Operations</span>
@@ -1339,7 +1241,7 @@
           </div>
 
           <!-- Section 3: TOEIC Speaking & Listening Impact -->
-          <div class="p-3.5 rounded-xl bg-white border border-slate-200/90 shadow-2xs">
+          <div class="p-3.5 rounded-none bg-white border border-slate-200/90">
             <div class="flex items-center gap-2 mb-1.5 text-amber-950 font-bold text-xs uppercase tracking-wider">
               <svg class="w-3.5 h-3.5 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
               <span>TOEIC Benchmark &amp; Exam Strategy</span>
@@ -1348,7 +1250,7 @@
           </div>
 
           <!-- Section 4: Practical Spoken Strategy / Phrase -->
-          <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-100 shadow-2xs">
+          <div class="p-3.5 rounded-none bg-emerald-50/70 border border-emerald-100">
             <div class="flex items-center gap-2 mb-1.5 text-emerald-950 font-bold text-xs uppercase tracking-wider">
               <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
               <span>Useful Spoken Pattern for Class</span>
@@ -1460,7 +1362,7 @@
 
       // 1. Note to Students & Teachers (Permanent Instruction)
       const noteHTML = `
-        <div class="p-3.5 sm:p-4 rounded-xl bg-amber-50/90 border border-amber-200 text-amber-950 text-xs sm:text-[13px] leading-relaxed shadow-2xs space-y-2">
+        <div class="p-3.5 sm:p-4 rounded-none bg-amber-50/90 border border-amber-200 text-amber-950 text-xs sm:text-[13px] leading-relaxed space-y-2">
           <div class="flex items-center gap-2 font-bold text-amber-900 uppercase tracking-wider text-[11px]">
             <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
@@ -1496,14 +1398,14 @@
       }
 
       const keyTermsHTML = terms.map((t, idx) => `
-        <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200/80 hover:bg-slate-100/80 transition-colors flex flex-col justify-between">
+        <div class="p-2.5 rounded-none bg-slate-50 border border-slate-200/80 hover:bg-slate-100/80 transition-colors flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-1 mb-1">
               <div class="flex items-center gap-1.5 min-w-0">
                 <span class="text-[10px] font-mono font-bold text-slate-400">#${idx + 1}</span>
                 <span class="font-bold text-xs text-slate-900 truncate">${t.term}</span>
               </div>
-              <button type="button" onclick="speakWord('${t.term.replace(/'/g, "\\'")}')" class="p-1 rounded text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors cursor-pointer shrink-0" title="Listen to pronunciation">
+              <button type="button" onclick="speakWord('${t.term.replace(/'/g, "\\'")}')" class="p-1 rounded-none text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors cursor-pointer shrink-0" title="Listen to pronunciation">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
               </button>
             </div>
@@ -1560,10 +1462,10 @@
       }
 
       const statementsHTML = rawStatements.map((item, idx) => `
-        <div class="p-3.5 rounded-xl bg-white border border-emerald-200/90 shadow-2xs space-y-1.5">
+        <div class="p-3.5 rounded-none bg-white border border-emerald-200/90 space-y-1.5">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded-md bg-emerald-700 text-white font-bold text-[10px] uppercase tracking-wider">${item.group || `Group ${idx + 1}`} Statement</span>
+              <span class="px-2 py-0.5 rounded-none bg-emerald-700 text-white font-bold text-[10px] uppercase tracking-wider">${item.group || `Group ${idx + 1}`} Statement</span>
               <span class="text-[11px] font-semibold text-slate-500">Discuss &amp; defend your position</span>
             </div>
           </div>
@@ -1574,7 +1476,7 @@
       `).join('');
 
       const phrasesHTML = (task.usefulPhrases || []).map(ph => `
-        <span class="inline-block px-2.5 py-1 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-900 font-medium text-[11px]">${ph}</span>
+        <span class="inline-block px-2.5 py-1 rounded-none bg-emerald-50 border border-emerald-200 text-emerald-900 font-medium text-[11px]">${ph}</span>
       `).join('');
 
       return `
@@ -1582,16 +1484,16 @@
         ${noteHTML}
 
         <!-- Section 1: About This Session -->
-        <div class="p-4 rounded-xl bg-white border border-slate-200/90 shadow-2xs">
+        <div class="p-4 rounded-none bg-white border border-slate-200/90">
           <div class="flex items-center gap-2 mb-2 text-slate-900 font-bold text-xs uppercase tracking-wider">
-            <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${accent};"></span>
+            <span class="w-2.5 h-2.5 rounded-none" style="background-color: ${accent};"></span>
             <span>About This Session</span>
           </div>
           <p class="text-slate-700 leading-relaxed text-xs sm:text-[13px]">${intro}</p>
         </div>
 
         <!-- Section 2: Why This Subject Matters -->
-        <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-100 shadow-2xs">
+        <div class="p-4 rounded-none bg-sky-50/70 border border-sky-100">
           <div class="flex items-center gap-2 mb-2 text-sky-950 font-bold text-xs uppercase tracking-wider">
             <svg class="w-4 h-4 text-sky-600 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
             <span>Why This Subject Matters</span>
@@ -1600,10 +1502,10 @@
         </div>
 
         <!-- Section 3: 10 Useful Words -->
-        <div class="p-4 rounded-xl bg-white border border-slate-200/90 shadow-2xs space-y-3">
+        <div class="p-4 rounded-none bg-white border border-slate-200/90 space-y-3">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2 text-slate-900 font-bold text-xs uppercase tracking-wider">
-              <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${accent};"></span>
+              <span class="w-2.5 h-2.5 rounded-none" style="background-color: ${accent};"></span>
               <span>10 Useful Words for This Session</span>
             </div>
             <span class="text-[11px] font-mono text-slate-400">Click speaker to listen</span>
@@ -1614,16 +1516,16 @@
         </div>
 
         <!-- Section 4: ADDITIONAL SPEAKING ACTIVITY -->
-        <div class="p-4 sm:p-5 rounded-xl bg-emerald-50/80 border border-emerald-200 shadow-2xs space-y-4">
+        <div class="p-4 sm:p-5 rounded-none bg-emerald-50/80 border border-emerald-200 space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-emerald-200/80 pb-3">
             <div>
-              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-700 text-white font-black text-[10px] uppercase tracking-wider mb-1">
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-none bg-emerald-700 text-white font-bold text-[10px] uppercase tracking-wider mb-1">
                 <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
                 <span>ADDITIONAL SPEAKING ACTIVITY</span>
               </div>
               <h4 class="text-sm font-bold text-emerald-950">3-Group Spoken Discussion &amp; Presentation</h4>
             </div>
-            <span class="inline-flex items-center text-[11px] font-semibold text-emerald-800 bg-white px-2.5 py-1 rounded-md border border-emerald-200 shrink-0">
+            <span class="inline-flex items-center text-[11px] font-semibold text-emerald-800 bg-white px-2.5 py-1 rounded-none border border-emerald-200 shrink-0">
               Optional Practice • Groups of 3
             </span>
           </div>
@@ -1632,7 +1534,7 @@
             This additional speaking activity provides extra spoken English practice. Divide the class into <strong>3 groups</strong> (or working trios). Each group is assigned one statement below to discuss together, give reasons and examples, and prepare a short 2-minute spoken summary using today's vocabulary.
           </p>
 
-          <div class="p-2.5 rounded-lg bg-white/90 border border-emerald-200/80 text-[11.5px] text-emerald-900 flex items-start gap-2">
+          <div class="p-2.5 rounded-none bg-white/90 border border-emerald-200/80 text-[11.5px] text-emerald-900 flex items-start gap-2">
             <svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             <span><strong>Research Tip:</strong> Open the <strong>Additional Materials</strong> tab in the resource drawer for supporting articles, data, and background reading.</span>
           </div>
@@ -1651,7 +1553,7 @@
             </div>
           </div>
 
-          <div class="p-3 rounded-lg bg-white border border-emerald-200/90 shadow-2xs space-y-1.5">
+          <div class="p-3 rounded-none bg-white border border-emerald-200/90 space-y-1.5">
             <div class="text-[11px] font-bold uppercase tracking-wider text-slate-800">Useful Speaking Phrases for Your 2-Minute Presentation</div>
             <div class="flex flex-wrap gap-1.5">
               ${phrasesHTML}
@@ -1724,27 +1626,15 @@
       modalState.toeicSelected = null;
       modalState.standaloneUrl = standaloneUrl || '#';
 
-      // Close portfolio drawer if open
+      // Hide portfolio workspace if open
       const portModal = document.getElementById('deck-portfolio-modal');
       if (portModal && !portModal.classList.contains('hidden')) {
-        closePortfolioDrawer();
+        portModal.classList.add('hidden');
       }
 
       const modalEl = document.getElementById('deck-resource-modal');
-      const backdropEl = document.getElementById('resource-modal-backdrop');
-      const drawerEl = document.getElementById('deck-modal-drawer');
-      const headerEl = document.getElementById('modal-header');
       const tagEl = document.getElementById('modal-tag');
       const ddrsTabBtn = document.getElementById('modal-tab-ddrs');
-
-      const theme = (modulesData && modulesData[modalState.modNum - 1]) || (modulesData && modulesData[0]) || { primary: '#1e293b', primaryDark: '#0f172a', accent: '#d97706' };
-      headerEl.style.backgroundColor = theme.primary;
-      headerEl.style.borderColor = theme.primaryDark;
-      if (tagEl && theme.accent) {
-        tagEl.style.borderColor = theme.accent + "55";
-        tagEl.style.backgroundColor = theme.accent + "22";
-        tagEl.style.color = "#ffffff";
-      }
 
       const progConfig = PROGRAMS_CONFIG[modalState.program] || PROGRAMS_CONFIG.ag;
       const isObjectivesSession = tabKey === 'student_guide' || tabKey.startsWith('sem_obj_') || tabKey === 'portfolio_summary' || (modalState.sessionNum === 8 && tabKey === 'fe_prep') || modalState.tab === 'student_guide' || modalState.tab.startsWith('sem_obj_') || modalState.tab === 'portfolio_summary' || (modalState.sessionNum === 8 && modalState.tab === 'fe_prep');
@@ -1766,7 +1656,6 @@
       const adminRotaTab = document.getElementById('modal-tab-admin-rota');
       const adminPresentationTab = document.getElementById('modal-tab-admin-presentation');
       const adminSyllabusTab = document.getElementById('modal-tab-admin-syllabus');
-      const adminRefonteTab = document.getElementById('modal-tab-admin-refonte');
       const adminFeedbackTab = document.getElementById('modal-tab-admin-feedback');
       const immersionOverviewTab = document.getElementById('modal-tab-immersion-overview');
       const immersionCitiesTab = document.getElementById('modal-tab-immersion-cities');
@@ -1783,8 +1672,6 @@
         if (adminRotaTab) adminRotaTab.classList.add('hidden');
         if (adminPresentationTab) adminPresentationTab.classList.add('hidden');
         if (adminSyllabusTab) adminSyllabusTab.classList.add('hidden');
-        if (adminRefonteTab) adminRefonteTab.classList.add('hidden');
-        if (adminRefonteTab) adminRefonteTab.classList.add('hidden');
         if (adminFeedbackTab) adminFeedbackTab.classList.add('hidden');
         if (ddrsTabBtn) ddrsTabBtn.classList.add('hidden');
         if (feGuidelinesTab) feGuidelinesTab.classList.add('hidden');
@@ -1818,8 +1705,6 @@
         if (adminRotaTab) adminRotaTab.classList.add('hidden');
         if (adminPresentationTab) adminPresentationTab.classList.add('hidden');
         if (adminSyllabusTab) adminSyllabusTab.classList.add('hidden');
-        if (adminRefonteTab) adminRefonteTab.classList.add('hidden');
-        if (adminRefonteTab) adminRefonteTab.classList.add('hidden');
         if (adminFeedbackTab) adminFeedbackTab.classList.add('hidden');
         standardTabs.forEach(t => t.classList.add('hidden'));
 
@@ -1846,7 +1731,6 @@
         if (adminRotaTab) adminRotaTab.classList.remove('hidden');
         if (adminPresentationTab) adminPresentationTab.classList.add('hidden'); // Replaced by GSEA 2027 Refonte
         if (adminSyllabusTab) adminSyllabusTab.classList.remove('hidden');
-        if (adminRefonteTab) adminRefonteTab.classList.remove('hidden');
         if (adminFeedbackTab) adminFeedbackTab.classList.add('hidden');
 
         tagEl.textContent = "GSEA26A • Course Admin";
@@ -1862,8 +1746,6 @@
         if (adminRotaTab) adminRotaTab.classList.add('hidden');
         if (adminPresentationTab) adminPresentationTab.classList.add('hidden');
         if (adminSyllabusTab) adminSyllabusTab.classList.add('hidden');
-        if (adminRefonteTab) adminRefonteTab.classList.add('hidden');
-        if (adminRefonteTab) adminRefonteTab.classList.add('hidden');
         if (adminFeedbackTab) adminFeedbackTab.classList.add('hidden');
         if (ddrsTabBtn) ddrsTabBtn.classList.add('hidden');
         standardTabs.forEach(t => t.classList.add('hidden'));
@@ -1909,8 +1791,6 @@
         if (adminRotaTab) adminRotaTab.classList.add('hidden');
         if (adminPresentationTab) adminPresentationTab.classList.add('hidden');
         if (adminSyllabusTab) adminSyllabusTab.classList.add('hidden');
-        if (adminRefonteTab) adminRefonteTab.classList.add('hidden');
-        if (adminRefonteTab) adminRefonteTab.classList.add('hidden');
         if (adminFeedbackTab) adminFeedbackTab.classList.add('hidden');
         if (ddrsTabBtn) ddrsTabBtn.classList.add('hidden');
         if (feGuidelinesTab) feGuidelinesTab.classList.add('hidden');
@@ -1923,15 +1803,6 @@
 
         standardTabs.forEach(t => t.classList.remove('hidden'));
 
-        const toeicGuideTab = document.getElementById('modal-tab-toeic-guide');
-        if (toeicGuideTab) {
-          if (modalState.program === 'ag') {
-            toeicGuideTab.classList.remove('hidden');
-          } else {
-            toeicGuideTab.classList.add('hidden');
-          }
-        }
-
         if (tabContent) tabContent.classList.remove('hidden');
         if (modalState.tab === 'objectives' || modalState.tab === 'plan' || modalState.tab === 'plan_obj') {
           modalState.tab = 'content';
@@ -1940,31 +1811,39 @@
         tagEl.textContent = `${progConfig.code} Module ${modalState.modNum} • Session ${modalState.sessionNum}`;
       }
 
-      modalEl.classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-      void modalEl.offsetWidth; // trigger reflow
-      backdropEl.classList.remove('opacity-0');
-      backdropEl.classList.add('opacity-100');
-      drawerEl.classList.remove('translate-x-full');
+      const noticeboardView = document.getElementById('deck-noticeboard-view');
+      const cardView = document.getElementById('deck-card-view');
+      if (noticeboardView) noticeboardView.classList.add('hidden');
+      if (cardView) cardView.classList.add('hidden');
+      if (modalEl) modalEl.classList.remove('hidden');
+
+      const contentPanel = document.querySelector('.content-panel');
+      if (contentPanel) contentPanel.scrollTop = 0;
 
       switchModalTab(modalState.tab);
     }
 
     function closeModalDrawer() {
       const modalEl = document.getElementById('deck-resource-modal');
-      const backdropEl = document.getElementById('resource-modal-backdrop');
-      const drawerEl = document.getElementById('deck-modal-drawer');
       if (!modalEl || modalEl.classList.contains('hidden')) return;
 
-      backdropEl.classList.remove('opacity-100');
-      backdropEl.classList.add('opacity-0');
-      drawerEl.classList.add('translate-x-full');
-      document.body.style.overflow = '';
+      modalEl.classList.add('hidden');
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
 
-      setTimeout(() => {
-        modalEl.classList.add('hidden');
-        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      }, 300);
+      const mod = modulesData[currentModuleIndex];
+      const page = mod && mod.pages && mod.pages[currentIndex];
+      const noticeboardView = document.getElementById('deck-noticeboard-view');
+      const cardView = document.getElementById('deck-card-view');
+      if (page && page.isNoticeboard) {
+        if (noticeboardView) noticeboardView.classList.remove('hidden');
+        if (cardView) cardView.classList.add('hidden');
+      } else {
+        if (cardView) cardView.classList.remove('hidden');
+        if (noticeboardView) noticeboardView.classList.add('hidden');
+      }
+
+      const contentPanel = document.querySelector('.content-panel');
+      if (contentPanel) contentPanel.scrollTop = 0;
     }
 
     function toggleDeckFullScreen() {
@@ -2027,70 +1906,44 @@
     window.syncPortfolioDrawerHeader = function(trackKey) {
       const activeTrack = trackKey || 'ag';
       const isAg = (activeTrack === 'ag');
-      const iconBox = document.getElementById('portfolio-drawer-icon');
-      const iconAg = document.getElementById('portfolio-drawer-icon-ag');
-      const iconAas = document.getElementById('portfolio-drawer-icon-aas');
       const titleEl = document.getElementById('portfolio-drawer-title');
       const subtitleEl = document.getElementById('portfolio-drawer-subtitle');
       const drawerBtnAg = document.getElementById('drawer-tab-btn-ag');
       const drawerBtnAas = document.getElementById('drawer-tab-btn-aas');
 
-      const drawerFooterBadge = document.getElementById('drawer-footer-track-badge');
-      const drawerFooterTitle = document.getElementById('drawer-footer-course-title');
-      const drawerFooterVersion = document.getElementById('drawer-footer-version-badge');
-
       if (isAg) {
-        if (iconBox) iconBox.className = "w-8 h-8 rounded-lg flex items-center justify-center shrink-0 text-white bg-emerald-600 shadow-xs";
-        if (iconAg) iconAg.classList.remove("hidden");
-        if (iconAas) iconAas.classList.add("hidden");
-        if (titleEl) titleEl.innerText = "GSEA SEMESTER 1 AG";
-        if (subtitleEl) subtitleEl.innerText = "General English (LV101E) • Formative Learning Portfolio & Self-Evaluation Log";
-        if (drawerBtnAg) drawerBtnAg.className = "px-2 py-1 rounded text-[11px] font-black transition-all cursor-pointer text-white bg-emerald-600 shadow-xs";
-        if (drawerBtnAas) drawerBtnAas.className = "px-2 py-1 rounded text-[11px] font-semibold transition-all cursor-pointer text-white/70 hover:text-white hover:bg-white/10";
-        if (drawerFooterBadge) {
-          drawerFooterBadge.innerText = "AG • LV101E";
-          drawerFooterBadge.className = "px-2 py-0.5 rounded text-[10px] font-mono font-bold text-white bg-emerald-600 shadow-xs shrink-0";
-        }
-        if (drawerFooterTitle) drawerFooterTitle.innerText = "GSEA Semester 1 General English (AG)";
-        if (drawerFooterVersion) drawerFooterVersion.className = "font-mono text-emerald-400 font-bold bg-black/40 px-2 py-0.5 rounded border border-white/10 text-[10px] sm:text-xs";
+        if (titleEl) titleEl.innerText = "GSEA Semester 1 AG";
+        if (subtitleEl) subtitleEl.innerText = "General English (LV101E)";
+        if (drawerBtnAg) drawerBtnAg.className = "pb-1 border-b-2 border-[#009FE3] text-xs font-mono font-semibold text-slate-900 transition-colors cursor-pointer";
+        if (drawerBtnAas) drawerBtnAas.className = "pb-1 border-b-2 border-transparent text-xs font-mono font-medium text-slate-500 hover:text-slate-900 transition-colors cursor-pointer";
       } else {
-        if (iconBox) iconBox.className = "w-8 h-8 rounded-lg flex items-center justify-center shrink-0 text-white bg-blue-600 shadow-xs";
-        if (iconAg) iconAg.classList.add("hidden");
-        if (iconAas) iconAas.classList.remove("hidden");
-        if (titleEl) titleEl.innerText = "GSEA SEMESTER 1 AT";
-        if (subtitleEl) subtitleEl.innerText = "Technical English (LV121E) • Formative Learning Portfolio & Technical Operations Log";
-        if (drawerBtnAg) drawerBtnAg.className = "px-2 py-1 rounded text-[11px] font-semibold transition-all cursor-pointer text-white/70 hover:text-white hover:bg-white/10";
-        if (drawerBtnAas) drawerBtnAas.className = "px-2 py-1 rounded text-[11px] font-black transition-all cursor-pointer text-white bg-blue-600 shadow-xs";
-        if (drawerFooterBadge) {
-          drawerFooterBadge.innerText = "AT • LV121E";
-          drawerFooterBadge.className = "px-2 py-0.5 rounded text-[10px] font-mono font-bold text-white bg-blue-600 shadow-xs shrink-0";
-        }
-        if (drawerFooterTitle) drawerFooterTitle.innerText = "GSEA Semester 1 Technical English (AT)";
-        if (drawerFooterVersion) drawerFooterVersion.className = "font-mono text-blue-400 font-bold bg-black/40 px-2 py-0.5 rounded border border-white/10 text-[10px] sm:text-xs";
+        if (titleEl) titleEl.innerText = "GSEA Semester 1 AT";
+        if (subtitleEl) subtitleEl.innerText = "Technical English (LV121E)";
+        if (drawerBtnAg) drawerBtnAg.className = "pb-1 border-b-2 border-transparent text-xs font-mono font-medium text-slate-500 hover:text-slate-900 transition-colors cursor-pointer";
+        if (drawerBtnAas) drawerBtnAas.className = "pb-1 border-b-2 border-[#009FE3] text-xs font-mono font-semibold text-slate-900 transition-colors cursor-pointer";
       }
     };
 
     window.openPortfolioDrawer = function(trackKey) {
       const activeTrack = trackKey || currentProgram || 'ag';
-      const targetUrl = `portfolio.html?track=${activeTrack}&_v=1.2.0`;
+      const targetUrl = `portfolio.html?track=${activeTrack}&_v=2.0.1`;
 
       const modalEl = document.getElementById('deck-portfolio-modal');
-      const backdropEl = document.getElementById('portfolio-modal-backdrop');
-      const drawerEl = document.getElementById('deck-portfolio-drawer');
       const iframeEl = document.getElementById('portfolio-drawer-iframe');
+      if (!modalEl || !iframeEl) return;
 
-      if (!modalEl || !drawerEl || !iframeEl) return;
-
-      // Close session resource modal if open
+      // Hide resource workspace & card/noticeboard views
       const resModal = document.getElementById('deck-resource-modal');
       if (resModal && !resModal.classList.contains('hidden')) {
-        closeModalDrawer();
+        resModal.classList.add('hidden');
       }
+      const noticeboardView = document.getElementById('deck-noticeboard-view');
+      const cardView = document.getElementById('deck-card-view');
+      if (noticeboardView) noticeboardView.classList.add('hidden');
+      if (cardView) cardView.classList.add('hidden');
 
-      // Update Header branding
       window.syncPortfolioDrawerHeader(activeTrack);
 
-      // Sync iframe content
       const loadedTrack = iframeEl.getAttribute('data-loaded-track');
       if (loadedTrack !== activeTrack || iframeEl.src === 'about:blank' || !iframeEl.src) {
         iframeEl.src = targetUrl;
@@ -2100,34 +1953,32 @@
           if (iframeEl.contentWindow && typeof iframeEl.contentWindow.switchTrack === 'function') {
             iframeEl.contentWindow.switchTrack(activeTrack, false);
           }
-        } catch (e) {
-          // ignore cross-frame errors
-        }
+        } catch (e) {}
       }
 
       modalEl.classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-      void modalEl.offsetWidth; // trigger reflow
-
-      backdropEl.classList.remove('opacity-0');
-      backdropEl.classList.add('opacity-100');
-      drawerEl.classList.remove('translate-x-full');
+      const contentPanel = document.querySelector('.content-panel');
+      if (contentPanel) contentPanel.scrollTop = 0;
     };
 
     window.closePortfolioDrawer = function() {
       const modalEl = document.getElementById('deck-portfolio-modal');
-      const backdropEl = document.getElementById('portfolio-modal-backdrop');
-      const drawerEl = document.getElementById('deck-portfolio-drawer');
       if (!modalEl || modalEl.classList.contains('hidden')) return;
 
-      backdropEl.classList.remove('opacity-100');
-      backdropEl.classList.add('opacity-0');
-      drawerEl.classList.add('translate-x-full');
-      document.body.style.overflow = '';
-
-      setTimeout(() => {
-        modalEl.classList.add('hidden');
-      }, 300);
+      modalEl.classList.add('hidden');
+      const mod = modulesData[currentModuleIndex];
+      const page = mod && mod.pages && mod.pages[currentIndex];
+      const noticeboardView = document.getElementById('deck-noticeboard-view');
+      const cardView = document.getElementById('deck-card-view');
+      if (page && page.isNoticeboard) {
+        if (noticeboardView) noticeboardView.classList.remove('hidden');
+        if (cardView) cardView.classList.add('hidden');
+      } else {
+        if (cardView) cardView.classList.remove('hidden');
+        if (noticeboardView) noticeboardView.classList.add('hidden');
+      }
+      const contentPanel = document.querySelector('.content-panel');
+      if (contentPanel) contentPanel.scrollTop = 0;
     };
 
     window.setDrawerTrack = function(trackKey) {
@@ -2155,25 +2006,28 @@
     function switchModalTab(tabKey) {
       modalState.tab = tabKey;
       const theme = modulesData[modalState.modNum - 1] || {};
-      const activeColor = theme.accent || '#d97706';
+      const activeColor = theme.accent || '#009FE3';
       const tabBtns = document.querySelectorAll('.modal-tab-btn');
       tabBtns.forEach(btn => {
         const isSelected = btn.getAttribute('data-tab') === tabKey;
+        btn.style.backgroundColor = 'transparent';
         if (isSelected) {
-          btn.style.backgroundColor = activeColor;
-          btn.classList.add('text-white', 'shadow-xs', 'font-bold');
-          btn.classList.remove('text-slate-200', 'text-white/80', 'hover:bg-white/10', 'bg-white/25');
+          btn.style.borderBottomColor = activeColor;
+          btn.classList.add('text-slate-900', 'font-semibold');
+          btn.classList.remove('text-slate-500', 'hover:text-slate-900', 'font-medium', 'border-transparent');
           if (btn.scrollIntoView) {
             btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
           }
         } else {
-          btn.style.backgroundColor = 'transparent';
-          btn.classList.remove('text-white', 'shadow-xs', 'font-bold', 'bg-white/25');
-          btn.classList.add('text-slate-200', 'hover:bg-white/10');
+          btn.style.borderBottomColor = 'transparent';
+          btn.classList.remove('text-slate-900', 'font-semibold');
+          btn.classList.add('text-slate-500', 'hover:text-slate-900', 'font-medium', 'border-transparent');
         }
       });
 
       renderModalBody();
+      const contentPanel = document.querySelector('.content-panel');
+      if (contentPanel) contentPanel.scrollTop = 0;
     }
 
     function getActiveModalCourseData() {
@@ -2224,14 +2078,14 @@
         const obj = sessionData.objectives || { items: [], summary: '' };
         bodyEl.innerHTML = `
           <div class="space-y-4">
-            <div class="p-4 bg-white border border-slate-200 rounded-xl shadow-xs">
+            <div class="p-4 bg-white border border-slate-200 rounded-none">
               <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Session Objectives Overview</span>
               <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mt-1">${obj.summary || 'Key competencies targeted in this session.'}</p>
             </div>
             <div class="space-y-2.5">
               ${(obj.items || []).map(item => `
-                <div class="flex items-start gap-3 p-3.5 bg-white border border-slate-200 rounded-xl shadow-xs hover:border-slate-300 transition-all">
-                  <span class="text-white text-xs font-black px-2.5 py-1 rounded-md shrink-0 shadow-xs" style="background-color: ${theme.primary};">${item.num}</span>
+                <div class="flex items-start gap-3 p-3.5 bg-white border border-slate-200 rounded-none hover:border-slate-300 transition-all">
+                  <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none shrink-0" style="background-color: ${theme.primary};">${item.num}</span>
                   <div>
                     <h4 class="text-xs sm:text-sm font-bold text-slate-800">${item.title}</h4>
                     <p class="text-[11px] sm:text-xs text-slate-600 leading-relaxed mt-0.5">${item.description || item.desc || ''}</p>
@@ -2245,17 +2099,17 @@
         const plan = sessionData.lessonPlan || { items: [], summary: '' };
         bodyEl.innerHTML = `
           <div class="space-y-4">
-            <div class="p-4 bg-white border border-slate-200 rounded-xl shadow-xs">
+            <div class="p-4 bg-white border border-slate-200 rounded-none">
               <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Session Progression &amp; Learning Steps</span>
               <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mt-1">${plan.summary || 'Structured sequence of learning stages. Pacing and depth are adapted by the teacher to class dynamics.'}</p>
             </div>
             <div class="space-y-2.5">
               ${(plan.items || []).map((item, idx) => `
-                <div class="grid grid-cols-[68px_1fr] items-center gap-3 p-3 bg-white border border-slate-200 rounded-xl shadow-xs">
-                  <span class="text-white text-xs font-black py-1 rounded-md text-center shrink-0 shadow-xs" style="background-color: ${theme.primary};">${item.part || item.step || ('Part ' + (idx + 1))}</span>
+                <div class="grid grid-cols-[68px_1fr] items-center gap-3 p-3 bg-white border border-slate-200 rounded-none">
+                  <span class="text-white text-xs font-bold py-1 rounded-none text-center shrink-0" style="background-color: ${theme.primary};">${item.part || item.step || ('Part ' + (idx + 1))}</span>
                   <div>
                     <div class="flex items-center gap-1.5">
-                      <span class="text-xs font-black" style="color: ${theme.accent};">${idx + 1}.</span>
+                      <span class="text-xs font-bold" style="color: ${theme.accent};">${idx + 1}.</span>
                       <h4 class="text-xs sm:text-sm font-bold text-slate-800">${item.title}</h4>
                     </div>
                     <p class="text-[11px] sm:text-xs text-slate-600 leading-relaxed mt-0.5">${item.description || item.desc || ''}</p>
@@ -2271,8 +2125,8 @@
         renderRevisionTab(sessionData, theme);
       } else if (modalState.tab === 'materials') {
         renderMaterialsTab(sessionData, theme);
-      } else if (modalState.tab === 'notepad') {
-        renderNotepadTab(sessionData, theme);
+      } else if (modalState.tab === 'criteria') {
+        renderAssessmentCriteriaTab(theme);
       } else if (modalState.tab === 'toeic_guide') {
         renderToeicGuideTab(theme);
       } else if (modalState.tab === 'toeic') {
@@ -2294,6 +2148,58 @@
       }, 20);
     }
 
+    function renderAssessmentCriteriaTab(theme) {
+      const bodyEl = document.getElementById('modal-body');
+      if (!bodyEl) return;
+      const items = Object.values(CRITERIA_DATA || {});
+      bodyEl.innerHTML = `
+        <div class="space-y-5">
+          <div class="bg-white border border-slate-200 border-t-2 border-t-[#009FE3] rounded-none px-3 py-4 sm:p-5 space-y-1">
+            <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#009FE3]">Continuous Assessment Criteria &bull; 10 Core Dimensions</span>
+            <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900">How Your Spoken English Is Assessed</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Click any criterion below to expand its plain-English definition, aviation context, and practical speaking strategy, or listen to the pronunciation.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${items.map((c, idx) => `
+              <details class="group bg-white border border-slate-200 rounded-none overflow-hidden">
+                <summary class="p-3.5 sm:p-4 cursor-pointer select-none flex items-center justify-between gap-3 hover:bg-slate-50 transition-colors list-none">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="font-mono text-[11px] font-semibold text-[#009FE3] tabular-nums">${String(idx + 1).padStart(2, '0')}</span>
+                      <span class="text-sm font-bold uppercase tracking-wide text-slate-900">${c.word}</span>
+                      <span class="font-mono text-xs text-slate-500">${c.ipa}</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-0.5 truncate">${c.category}</p>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" onclick="event.preventDefault(); event.stopPropagation(); speakWord('${c.word}')" class="px-2 py-1 rounded-none text-[11px] font-mono font-semibold text-[#0284c7] bg-sky-50 hover:bg-sky-100 border border-sky-200 transition-colors cursor-pointer" title="Listen to pronunciation">
+                      Listen
+                    </button>
+                    <svg class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                  </div>
+                </summary>
+                <div class="px-3.5 sm:px-4 pb-4 pt-3 border-t border-slate-100 bg-slate-50/50 space-y-2.5 text-xs text-slate-700 leading-relaxed">
+                  <div>
+                    <span class="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500 block mb-0.5">What It Means</span>
+                    <p>${c.definition}</p>
+                  </div>
+                  <div>
+                    <span class="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500 block mb-0.5">Aviation Context</span>
+                    <p>${c.aviation}</p>
+                  </div>
+                  <div class="p-2.5 bg-sky-50 border border-sky-200 border-l-2 border-l-[#009FE3] rounded-none text-slate-800">
+                    <span class="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#0284c7] block mb-0.5">Speaking Tip</span>
+                    <p>${c.strategy}</p>
+                  </div>
+                </div>
+              </details>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
     function renderLessonPlanObjectivesTab(sessionData, theme) {
       const bodyEl = document.getElementById('modal-body');
       if (!bodyEl) return;
@@ -2303,17 +2209,17 @@
       bodyEl.innerHTML = `
         <div class="space-y-6">
           <!-- Session Header / Summary Card -->
-          <div class="p-4 sm:p-5 bg-white border border-slate-200 rounded-xl shadow-xs">
+          <div class="p-4 sm:p-5 bg-white border border-slate-200 rounded-none">
             <div class="flex items-center justify-between gap-3 mb-2">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold text-white uppercase tracking-wider shadow-xs" style="background-color: ${theme.primary};">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-none text-[11px] font-bold text-white uppercase tracking-wider" style="background-color: ${theme.primary};">
                 2-Hour Session Plan &amp; Learning Targets
               </span>
-              <button onclick="switchModalTab('content')" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold text-white shadow-xs hover:shadow-md transition-all cursor-pointer" style="background-color: ${theme.accent};">
+              <button onclick="switchModalTab('content')" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-none text-xs font-bold text-white transition-all cursor-pointer" style="background-color: ${theme.accent};">
                 <span>View Lesson Content</span>
                 <span aria-hidden="true">&rarr;</span>
               </button>
             </div>
-            <h3 class="text-base sm:text-lg font-black text-slate-800">${obj.title || 'Ground Operations & Turnaround'}</h3>
+            <h3 class="text-base sm:text-lg font-bold text-slate-800">${obj.title || 'Ground Operations & Turnaround'}</h3>
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mt-1.5">${obj.summary || ''}</p>
           </div>
 
@@ -2325,8 +2231,8 @@
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
               ${(obj.items || []).map(item => `
-                <div class="flex items-start gap-3 p-3.5 bg-white border border-slate-200 rounded-xl shadow-xs hover:border-slate-300 transition-all">
-                  <span class="text-white text-xs font-black px-2.5 py-1 rounded-md shrink-0 shadow-xs" style="background-color: ${theme.primary};">${item.num}</span>
+                <div class="flex items-start gap-3 p-3.5 bg-white border border-slate-200 rounded-none hover:border-slate-300 transition-all">
+                  <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none shrink-0" style="background-color: ${theme.primary};">${item.num}</span>
                   <div>
                     <h5 class="text-xs sm:text-sm font-bold text-slate-800">${item.title}</h5>
                     <p class="text-[11px] sm:text-xs text-slate-600 leading-relaxed mt-1">${item.description}</p>
@@ -2344,11 +2250,11 @@
             </div>
             <div class="space-y-2.5">
               ${(plan.items || []).map((item, idx) => `
-                <div class="grid grid-cols-[68px_1fr] items-center gap-3 p-3.5 bg-white border border-slate-200 rounded-xl shadow-xs">
-                  <span class="text-white text-xs font-black py-1.5 rounded-md text-center shrink-0 shadow-xs" style="background-color: ${theme.primary};">${item.part || item.step || ('Part ' + (idx + 1))}</span>
+                <div class="grid grid-cols-[68px_1fr] items-center gap-3 p-3.5 bg-white border border-slate-200 rounded-none">
+                  <span class="text-white text-xs font-bold py-1.5 rounded-none text-center shrink-0" style="background-color: ${theme.primary};">${item.part || item.step || ('Part ' + (idx + 1))}</span>
                   <div>
                     <div class="flex items-center gap-1.5">
-                      <span class="text-xs font-black" style="color: ${theme.accent};">${idx + 1}.</span>
+                      <span class="text-xs font-bold" style="color: ${theme.accent};">${idx + 1}.</span>
                       <h5 class="text-xs sm:text-sm font-bold text-slate-800">${item.title}</h5>
                     </div>
                     <p class="text-[11px] sm:text-xs text-slate-600 leading-relaxed mt-1">${item.description}</p>
@@ -2359,12 +2265,12 @@
           </div>
 
           <!-- Bottom Action Switcher -->
-          <div class="p-4 bg-slate-100 rounded-xl border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="p-4 bg-slate-100 rounded-none border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
             <div>
               <p class="text-xs font-bold text-slate-700">Ready to proceed to classroom activities?</p>
               <p class="text-[11px] text-slate-500">${modalState.sessionNum === 1 ? 'Access the aviation news warm-up, speed-dating survey, modals practice, and EU261 role-play.' : (modalState.sessionNum === 2 ? 'Access the terminal flow map, spatial prepositions practice, apron access role-play, and guidance workshop.' : (modalState.sessionNum === 4 ? 'Access the aviation roles overview, roles & responsibilities practice, day-in-the-life simulations, and career dilemma debate.' : 'Access the interactive vehicle cards, turnaround clock, and role-play simulations.'))}</p>
             </div>
-            <button onclick="switchModalTab('content')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs font-bold text-white shadow-xs hover:shadow-md transition-all cursor-pointer" style="background-color: ${theme.primary};">
+            <button onclick="switchModalTab('content')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 rounded-none text-xs font-bold text-white transition-all cursor-pointer" style="background-color: ${theme.primary};">
               <span>Open Lesson Content</span>
               <span aria-hidden="true">&rarr;</span>
             </button>
@@ -2385,7 +2291,7 @@
       if (!modal) {
         modal = document.createElement("div");
         modal.id = "gsea-article-reader-modal";
-        modal.className = "fixed inset-0 z-[200] bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto";
+        modal.className = "fixed inset-0 z-[200] bg-slate-950/85 flex items-center justify-center p-3 sm:p-4 overflow-y-auto";
         modal.onclick = function(e) {
           if (e.target === modal) window.closeArticleReader();
         };
@@ -2422,7 +2328,7 @@
       let takeawaysHTML = "";
       if (a.takeaways && a.takeaways.length > 0) {
         takeawaysHTML = `
-          <div class="p-3.5 bg-slate-900 text-white rounded-xl space-y-1.5 my-4">
+          <div class="p-3.5 bg-slate-900 text-white rounded-none space-y-1.5 my-4">
             <span class="text-[10px] font-bold uppercase tracking-wider text-sky-400">KEY OPERATIONAL TAKEAWAYS</span>
             <ul class="space-y-1 text-xs text-slate-200">
               ${a.takeaways.map(t => `<li class="flex items-start gap-1.5"><span class="text-sky-400 font-bold">&bull;</span><span>${t}</span></li>`).join("")}
@@ -2434,35 +2340,35 @@
       let vocabHTML = "";
       if (a.vocab && a.vocab.length > 0) {
         vocabHTML = `
-          <div class="p-3 bg-emerald-50 border border-emerald-200 rounded-xl space-y-1.5 my-4">
+          <div class="p-3 bg-emerald-50 border border-emerald-200 rounded-none space-y-1.5 my-4">
             <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-900">Spoken Technical Vocabulary in Context</span>
             <div class="flex flex-wrap gap-1.5">
-              ${a.vocab.map(v => `<span class="px-2 py-0.5 rounded bg-white border border-emerald-300 text-emerald-950 font-bold text-[11px]">${v}</span>`).join("")}
+              ${a.vocab.map(v => `<span class="px-2 py-0.5 rounded-none bg-white border border-emerald-300 text-emerald-950 font-bold text-[11px]">${v}</span>`).join("")}
             </div>
           </div>
         `;
       }
 
       modal.innerHTML = `
-        <div class="relative w-full max-w-2xl max-h-[92vh] bg-white border border-slate-300 rounded-2xl shadow-2xl overflow-hidden flex flex-col my-auto" onclick="event.stopPropagation()">
+        <div class="relative w-full max-w-2xl max-h-[92vh] bg-white border border-slate-300 rounded-none overflow-hidden flex flex-col my-auto" onclick="event.stopPropagation()">
           
           <!-- Top Header Bar -->
           <div class="px-4 py-3 bg-slate-900 border-b border-slate-800 text-white flex items-center justify-between gap-3 shrink-0">
             <div class="flex items-center gap-2 min-w-0">
-              <span class="px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider bg-sky-500 text-white shrink-0">${topic}</span>
+              <span class="px-2 py-0.5 rounded-none text-[10px] font-bold uppercase tracking-wider bg-sky-500 text-white shrink-0">${topic}</span>
               <span class="text-[11px] font-semibold text-slate-300 truncate">${sourceTag}</span>
               <span class="text-slate-500 text-xs">&bull;</span>
               <span class="text-[11px] font-medium text-slate-400 shrink-0">${readTime}</span>
             </div>
-            <button type="button" onclick="window.closeArticleReader()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer shrink-0 text-base font-bold" title="Close reader">&times;</button>
+            <button type="button" onclick="window.closeArticleReader()" class="p-1.5 rounded-none text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer shrink-0 text-base font-bold" title="Close reader">&times;</button>
           </div>
 
           <!-- Scrollable Body Content -->
           <div class="p-4 sm:p-6 overflow-y-auto space-y-3">
-            <h2 class="text-base sm:text-xl font-black text-slate-900 leading-snug">${heading}</h2>
+            <h2 class="text-base sm:text-xl font-bold text-slate-900 leading-snug">${heading}</h2>
             
             ${(snippet && hasContent) ? `
-              <div class="p-3 rounded-xl bg-slate-50 text-slate-600 text-xs sm:text-[13px] italic leading-relaxed">
+              <div class="p-3 rounded-none bg-slate-50 text-slate-600 text-xs sm:text-[13px] italic leading-relaxed">
                 ${snippet}
               </div>
             ` : ""}
@@ -2480,7 +2386,7 @@
             <a href="${url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-slate-900 underline transition-colors">
               <span>View Official Regulatory Source ↗</span>
             </a>
-            <button type="button" onclick="window.closeArticleReader()" class="px-4 py-1.5 rounded-lg text-xs font-bold text-white bg-slate-900 hover:bg-black transition-all cursor-pointer shadow-xs">
+            <button type="button" onclick="window.closeArticleReader()" class="px-4 py-1.5 rounded-none text-xs font-bold text-white bg-slate-900 hover:bg-black transition-all cursor-pointer">
               Close Reader
             </button>
           </div>
@@ -2497,7 +2403,7 @@
       if (!modal) {
         modal = document.createElement("div");
         modal.id = "gsea-article-reader-modal";
-        modal.className = "fixed inset-0 z-[200] bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto";
+        modal.className = "fixed inset-0 z-[200] bg-slate-950/85 flex items-center justify-center p-3 sm:p-4 overflow-y-auto";
         modal.onclick = function(e) {
           if (e.target === modal) window.closeArticleReader();
         };
@@ -2525,7 +2431,7 @@
       let takeawaysHTML = "";
       if (a.takeaways && a.takeaways.length > 0) {
         takeawaysHTML = `
-          <div class="p-3.5 bg-slate-900 text-white rounded-xl space-y-1.5 my-4">
+          <div class="p-3.5 bg-slate-900 text-white rounded-none space-y-1.5 my-4">
             <span class="text-[10px] font-bold uppercase tracking-wider text-sky-400">KEY OPERATIONAL TAKEAWAYS</span>
             <ul class="space-y-1 text-xs text-slate-200">
               ${a.takeaways.map(t => `<li class="flex items-start gap-1.5"><span class="text-sky-400 font-bold">&bull;</span><span>${t}</span></li>`).join("")}
@@ -2537,38 +2443,38 @@
       let vocabHTML = "";
       if (a.vocab && a.vocab.length > 0) {
         vocabHTML = `
-          <div class="p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl space-y-2 my-4">
+          <div class="p-3.5 bg-emerald-50 border border-emerald-200 rounded-none space-y-2 my-4">
             <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-900">Spoken Technical Vocabulary in Context</span>
             <div class="space-y-2">
               ${a.vocab.map(v => typeof v === 'object' ? `
-                <div class="p-2 rounded-lg bg-white border border-emerald-200/80 text-xs">
+                <div class="p-2 rounded-none bg-white border border-emerald-200/80 text-xs">
                   <div class="flex items-center gap-2">
                     <span class="font-bold text-emerald-950">${v.word}</span>
                     <span class="font-mono text-[10.5px] text-slate-500">${v.ipa || ''}</span>
                   </div>
                   <p class="text-[11.5px] text-slate-600 mt-0.5">${v.def || ''}</p>
                 </div>
-              ` : `<span class="px-2 py-0.5 rounded bg-white border border-emerald-300 text-emerald-950 font-bold text-[11px] inline-block mr-1">${v}</span>`).join("")}
+              ` : `<span class="px-2 py-0.5 rounded-none bg-white border border-emerald-300 text-emerald-950 font-bold text-[11px] inline-block mr-1">${v}</span>`).join("")}
             </div>
           </div>
         `;
       }
 
       modal.innerHTML = `
-        <div class="relative w-full max-w-2xl max-h-[92vh] bg-white border border-slate-300 rounded-2xl shadow-2xl overflow-hidden flex flex-col my-auto" onclick="event.stopPropagation()">
+        <div class="relative w-full max-w-2xl max-h-[92vh] bg-white border border-slate-300 rounded-none overflow-hidden flex flex-col my-auto" onclick="event.stopPropagation()">
           <div class="px-4 py-3 bg-slate-900 border-b border-slate-800 text-white flex items-center justify-between gap-3 shrink-0">
             <div class="flex items-center gap-2 min-w-0">
-              <span class="px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider bg-sky-500 text-white shrink-0">${topic}</span>
+              <span class="px-2 py-0.5 rounded-none text-[10px] font-bold uppercase tracking-wider bg-sky-500 text-white shrink-0">${topic}</span>
               <span class="text-[11px] font-semibold text-slate-300 truncate">${sourceTag}</span>
               <span class="text-slate-500 text-xs">&bull;</span>
               <span class="text-[11px] font-medium text-slate-400 shrink-0">${readTime}</span>
             </div>
-            <button type="button" onclick="window.closeArticleReader()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer shrink-0 text-base font-bold" title="Close reader">&times;</button>
+            <button type="button" onclick="window.closeArticleReader()" class="p-1.5 rounded-none text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer shrink-0 text-base font-bold" title="Close reader">&times;</button>
           </div>
           <div class="p-4 sm:p-6 overflow-y-auto space-y-3">
-            <h2 class="text-base sm:text-xl font-black text-slate-900 leading-snug">${heading}</h2>
+            <h2 class="text-base sm:text-xl font-bold text-slate-900 leading-snug">${heading}</h2>
             ${(snippet && hasContent) ? `
-              <div class="p-3 rounded-xl bg-slate-50 text-slate-600 text-xs sm:text-[13px] italic leading-relaxed">
+              <div class="p-3 rounded-none bg-slate-50 text-slate-600 text-xs sm:text-[13px] italic leading-relaxed">
                 ${snippet}
               </div>
             ` : ""}
@@ -2582,7 +2488,7 @@
             <a href="${url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-sky-700 hover:text-sky-900 underline transition-colors">
               <span>View Source on BBC ↗</span>
             </a>
-            <button type="button" onclick="window.closeArticleReader()" class="px-4 py-1.5 rounded-lg text-xs font-bold text-white bg-slate-900 hover:bg-black transition-all cursor-pointer shadow-xs">
+            <button type="button" onclick="window.closeArticleReader()" class="px-4 py-1.5 rounded-none text-xs font-bold text-white bg-slate-900 hover:bg-black transition-all cursor-pointer">
               Close Reader
             </button>
           </div>
@@ -2807,14 +2713,14 @@
 
       noticeboardEl.innerHTML = `
         <!-- 1. Arrival Banner (Dynamic Cinematic Track Hero Banner) -->
-        <div class="relative overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-900 shadow-sm">
-          <div class="relative w-full h-48 sm:h-60 md:h-64">
+        <div class="relative overflow-hidden rounded-none border border-slate-200 bg-slate-900">
+          <div class="relative w-full h-36 sm:h-44 md:h-48">
             <img src="${heroImage}" alt="Semester 1 Noticeboard" class="w-full h-full object-cover object-center select-none" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex flex-col justify-end p-4 sm:p-6 space-y-1 sm:space-y-1.5">
-              <span class="text-[10.5px] sm:text-[11px] font-mono font-bold text-amber-300 uppercase tracking-wider">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex flex-col justify-end p-4 sm:p-5 space-y-1">
+              <span class="text-[10.5px] sm:text-[11px] font-mono font-semibold text-[#38bdf8] uppercase tracking-wider">
                 ${heroBadge}
               </span>
-              <h2 class="text-xl sm:text-2xl md:text-3xl font-black text-white leading-tight tracking-tight">
+              <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-white leading-tight tracking-tight">
                 Student Noticeboard
               </h2>
               <p class="text-xs sm:text-sm text-slate-200 font-normal leading-relaxed max-w-2xl">
@@ -2825,20 +2731,20 @@
         </div>
 
         <!-- 1b. Semester 1 Overview & Student Success Strategy -->
-        <div class="rounded-2xl border ${isAg ? 'border-amber-200/90 bg-gradient-to-br from-amber-50/80 via-white to-orange-50/40' : 'border-sky-200/90 bg-gradient-to-br from-sky-50/80 via-white to-indigo-50/40'} p-4 sm:p-5 shadow-2xs space-y-3.5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b ${isAg ? 'border-amber-100' : 'border-sky-100'}">
+        <div class="rounded-none border border-slate-200 bg-white p-4 sm:p-5 space-y-3.5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200">
             <div class="flex items-start sm:items-center">
               <div>
                 <div class="flex items-center gap-2">
-                  <span class="text-[10px] font-mono font-extrabold uppercase tracking-wider ${isAg ? 'text-amber-800 bg-amber-100/80 border-amber-200' : 'text-sky-800 bg-sky-100/80 border-sky-200'} border px-2 py-0.5 rounded">Course Roadmap</span>
+                  <span class="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#0284c7] bg-sky-50 border-sky-200 border px-2 py-0.5 rounded-none">Course Roadmap</span>
                   <span class="text-[11px] font-mono text-slate-400 hidden sm:inline">${isAg ? 'LV101E General English' : 'LV121E Technical English'}</span>
                 </div>
-                <h3 class="text-sm sm:text-base font-extrabold text-slate-900 leading-tight mt-0.5">
+                <h3 class="text-sm sm:text-base font-bold tracking-tight text-slate-900 leading-tight mt-0.5">
                   ${isAg ? 'Semester 1 General English: What to Expect &amp; How to Succeed' : 'Semester 1 Technical English: What to Expect &amp; How to Succeed'}
                 </h3>
               </div>
             </div>
-            <button type="button" onclick="window.openSemester1OverviewModal()" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl ${isAg ? 'bg-amber-600 hover:bg-amber-700 active:bg-amber-800' : 'bg-sky-600 hover:bg-sky-700 active:bg-sky-800'} text-white text-xs font-bold shadow-xs hover:shadow transition-all cursor-pointer self-start sm:self-auto shrink-0">
+            <button type="button" onclick="window.openSemester1OverviewModal()" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-none bg-[#009FE3] hover:bg-[#0284c7] active:bg-[#0369a1] text-white text-xs font-semibold transition-colors cursor-pointer self-start sm:self-auto shrink-0">
               <span>Open Full Guide &amp; Tips</span>
               <span class="text-xs">➔</span>
             </button>
@@ -2851,25 +2757,25 @@
             }
           </p>
 
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t ${isAg ? 'border-amber-100/80' : 'border-sky-100/80'} text-[11px]">
-            <div class="p-2.5 rounded-lg bg-white border border-slate-200/80 shadow-2xs">
-              <div class="text-[9.5px] font-mono font-bold uppercase tracking-wider text-slate-500 mb-0.5">${isAg ? 'Track Focus' : 'Core Domain'}</div>
-              <div class="font-bold text-slate-900 leading-tight">${isAg ? 'Spoken Fluency' : 'Aerodrome Ops'}</div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-slate-200 text-[11px]">
+            <div class="p-2.5 rounded-none bg-slate-50/60 border border-slate-200">
+              <div class="text-[9.5px] font-mono font-semibold uppercase tracking-wider text-slate-500 mb-0.5">${isAg ? 'Track Focus' : 'Core Domain'}</div>
+              <div class="font-semibold text-slate-900 leading-tight">${isAg ? 'Spoken Fluency' : 'Aerodrome Ops'}</div>
               <div class="text-[10.5px] text-slate-500 mt-0.5">${isAg ? 'Conversation &amp; debate' : 'Airside flows &amp; ramp'}</div>
             </div>
-            <div class="p-2.5 rounded-lg bg-white border border-slate-200/80 shadow-2xs">
-              <div class="text-[9.5px] font-mono font-bold uppercase tracking-wider text-slate-500 mb-0.5">${isAg ? 'Themes' : 'Technical Scope'}</div>
-              <div class="font-bold text-slate-900 leading-tight">${isAg ? 'Global Issues' : 'Aircraft Systems'}</div>
+            <div class="p-2.5 rounded-none bg-slate-50/60 border border-slate-200">
+              <div class="text-[9.5px] font-mono font-semibold uppercase tracking-wider text-slate-500 mb-0.5">${isAg ? 'Themes' : 'Technical Scope'}</div>
+              <div class="font-semibold text-slate-900 leading-tight">${isAg ? 'Global Issues' : 'Aircraft Systems'}</div>
               <div class="text-[10.5px] text-slate-500 mt-0.5">${isAg ? 'Travel, climate &amp; AI' : 'Anatomy &amp; flight forces'}</div>
             </div>
-            <div class="p-2.5 rounded-lg bg-white border border-slate-200/80 shadow-2xs">
-              <div class="text-[9.5px] font-mono font-bold uppercase tracking-wider text-slate-500 mb-0.5">Independent Study</div>
-              <div class="font-bold text-slate-900 leading-tight">Portfolio Practice</div>
+            <div class="p-2.5 rounded-none bg-slate-50/60 border border-slate-200">
+              <div class="text-[9.5px] font-mono font-semibold uppercase tracking-wider text-slate-500 mb-0.5">Independent Study</div>
+              <div class="font-semibold text-slate-900 leading-tight">Portfolio Practice</div>
               <div class="text-[10.5px] text-slate-500 mt-0.5">Continuous reflections</div>
             </div>
-            <div class="p-2.5 rounded-lg bg-white border border-slate-200/80 shadow-2xs">
-              <div class="text-[9.5px] font-mono font-bold uppercase tracking-wider text-slate-500 mb-0.5">Assessment</div>
-              <div class="font-bold text-slate-900 leading-tight">Formative Evals</div>
+            <div class="p-2.5 rounded-none bg-slate-50/60 border border-slate-200">
+              <div class="text-[9.5px] font-mono font-semibold uppercase tracking-wider text-slate-500 mb-0.5">Assessment</div>
+              <div class="font-semibold text-slate-900 leading-tight">Formative Evals</div>
               <div class="text-[10.5px] text-slate-500 mt-0.5">Session 5 FEs &amp; TOEIC</div>
             </div>
           </div>
@@ -2878,38 +2784,38 @@
         <!-- 2. Mobile-First Quick Launchers Bar (Cockpit Action Cards) -->
         <div class="space-y-2">
           <div class="flex items-center justify-between px-1">
-            <span class="text-[10.5px] font-mono font-bold uppercase tracking-wider text-slate-500">QUICK NAVIGATION</span>
+            <span class="text-[10.5px] font-mono font-semibold uppercase tracking-wider text-slate-500">QUICK NAVIGATION</span>
             <span class="text-[10px] font-mono text-slate-400 hidden sm:inline">1-Click Direct Access</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
             <!-- Button 1: Jump to Active Lesson -->
-            <button type="button" onclick="switchModule(${activeModIdx}, ${activeSessionIdx})" class="group flex items-center justify-between px-3.5 py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200/90 hover:border-slate-300 shadow-2xs hover:shadow-xs transition-all cursor-pointer text-left">
+            <button type="button" onclick="switchModule(${activeModIdx}, ${activeSessionIdx})" class="group flex items-center justify-between px-3.5 py-3 rounded-none bg-white hover:bg-slate-50 border border-slate-200 hover:border-slate-300 transition-colors cursor-pointer text-left">
               <div class="min-w-0">
-                <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-900 border border-amber-300/60 font-mono w-fit">ACTIVE LESSON</div>
-                <div class="text-xs sm:text-[13px] font-bold text-slate-900 truncate mt-0.5">Jump to Today's Lesson</div>
+                <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[10px] font-semibold uppercase tracking-wider bg-sky-50 text-[#0284c7] border border-sky-200 font-mono w-fit">ACTIVE LESSON</div>
+                <div class="text-xs sm:text-[13px] font-semibold text-slate-900 truncate mt-0.5">Jump to Today's Lesson</div>
                 <div class="text-[10.5px] font-mono text-slate-500 truncate mt-0.5">Week ${activeInfo.weekNum} &bull; ${activeSessionName}</div>
               </div>
-              <span class="text-amber-500 group-hover:translate-x-1 transition-transform font-bold text-sm ml-2 shrink-0">&rarr;</span>
+              <span class="text-[#009FE3] font-bold text-sm ml-2 shrink-0">&rarr;</span>
             </button>
 
             <!-- Button 2: Weekly Calendar -->
-            <button type="button" onclick="openModalDrawer('admin_calendar', 1, 7)" class="group flex items-center justify-between px-3.5 py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200/90 hover:border-slate-300 shadow-2xs hover:shadow-xs transition-all cursor-pointer text-left">
+            <button type="button" onclick="openModalDrawer('admin_calendar', 1, 7)" class="group flex items-center justify-between px-3.5 py-3 rounded-none bg-white hover:bg-slate-50 border border-slate-200 hover:border-slate-300 transition-colors cursor-pointer text-left">
               <div class="min-w-0">
-                <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-700 border border-slate-200 font-mono w-fit">SCHEDULE</div>
-                <div class="text-xs sm:text-[13px] font-bold text-slate-900 truncate mt-0.5">Weekly Calendar</div>
+                <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[10px] font-semibold uppercase tracking-wider bg-slate-100 text-slate-700 border border-slate-200 font-mono w-fit">SCHEDULE</div>
+                <div class="text-xs sm:text-[13px] font-semibold text-slate-900 truncate mt-0.5">Weekly Calendar</div>
                 <div class="text-[10.5px] font-mono text-slate-500 truncate mt-0.5">Dates, rooms &amp; rotas</div>
               </div>
-              <span class="text-slate-400 group-hover:translate-x-1 transition-transform font-bold text-sm ml-2 shrink-0">&rarr;</span>
+              <span class="text-slate-400 font-bold text-sm ml-2 shrink-0">&rarr;</span>
             </button>
 
             <!-- Button 3: Portfolio Summary -->
-            <button type="button" onclick="openModalDrawer('portfolio_summary', 1, 8)" class="group flex items-center justify-between px-3.5 py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200/90 hover:border-slate-300 shadow-2xs hover:shadow-xs transition-all cursor-pointer text-left">
+            <button type="button" onclick="openModalDrawer('portfolio_summary', 1, 8)" class="group flex items-center justify-between px-3.5 py-3 rounded-none bg-white hover:bg-slate-50 border border-slate-200 hover:border-slate-300 transition-colors cursor-pointer text-left">
               <div class="min-w-0">
-                <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-700 border border-slate-200 font-mono w-fit">COHORT INSIGHTS</div>
-                <div class="text-xs sm:text-[13px] font-bold text-slate-900 truncate mt-0.5">Portfolio Summary</div>
+                <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[10px] font-semibold uppercase tracking-wider bg-slate-100 text-slate-700 border border-slate-200 font-mono w-fit">COHORT INSIGHTS</div>
+                <div class="text-xs sm:text-[13px] font-semibold text-slate-900 truncate mt-0.5">Portfolio Summary</div>
                 <div class="text-[10.5px] font-mono text-slate-500 truncate mt-0.5">Buzzwords &amp; grammar traps</div>
               </div>
-              <span class="text-slate-400 group-hover:translate-x-1 transition-transform font-bold text-sm ml-2 shrink-0">&rarr;</span>
+              <span class="text-slate-400 font-bold text-sm ml-2 shrink-0">&rarr;</span>
             </button>
           </div>
         </div>
@@ -2923,20 +2829,20 @@
         <div class="space-y-2.5">
           <div class="flex items-center justify-between px-1">
             <div class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full ${isAg ? 'bg-amber-500' : 'bg-sky-500'}"></span>
-              <span class="text-xs font-black uppercase tracking-wider text-slate-800 font-mono">This Week's Course Announcements</span>
+              <span class="w-2 h-2 rounded-none bg-[#009FE3]"></span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-800 font-mono">This Week's Course Announcements</span>
             </div>
-            <span class="text-[10.5px] font-mono font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded border border-slate-200/60">Week ${activeInfo.weekNum} • Module ${activeInfo.modIdx + 1} Focus</span>
+            <span class="text-[10.5px] font-mono font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-none border border-slate-200">Week ${activeInfo.weekNum} • Module ${activeInfo.modIdx + 1} Focus</span>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
             <!-- Announcement 1: Wednesday AT -->
-            <div class="p-4 rounded-xl border border-slate-200/90 bg-white shadow-2xs space-y-1.5">
+            <div class="p-4 rounded-none border border-slate-200 bg-white space-y-1.5">
               <div class="flex items-center justify-between">
-                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-700 border border-slate-200 font-mono">WEDNESDAY &bull; AT</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[10px] font-semibold uppercase tracking-wider bg-slate-100 text-slate-700 border border-slate-200 font-mono">WEDNESDAY &bull; AT</span>
                 <span class="text-[10.5px] font-mono text-slate-500 font-medium">13:15 – 15:15</span>
               </div>
-              <h3 class="text-xs sm:text-sm font-bold text-slate-900">
+              <h3 class="text-xs sm:text-sm font-bold tracking-tight text-slate-900">
                 ${activeInfo.atTitle}
               </h3>
               <p class="text-[11.5px] sm:text-xs text-slate-600 leading-relaxed font-normal">
@@ -2945,12 +2851,12 @@
             </div>
 
             <!-- Announcement 2: Friday AG -->
-            <div class="p-4 rounded-xl border border-slate-200/90 bg-white shadow-2xs space-y-1.5">
+            <div class="p-4 rounded-none border border-slate-200 bg-white space-y-1.5">
               <div class="flex items-center justify-between">
-                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-700 border border-slate-200 font-mono">FRIDAY &bull; AG</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[10px] font-semibold uppercase tracking-wider bg-slate-100 text-slate-700 border border-slate-200 font-mono">FRIDAY &bull; AG</span>
                 <span class="text-[10.5px] font-mono text-slate-500 font-medium">08:00 – 10:00</span>
               </div>
-              <h3 class="text-xs sm:text-sm font-bold text-slate-900">
+              <h3 class="text-xs sm:text-sm font-bold tracking-tight text-slate-900">
                 ${activeInfo.agTitle}
               </h3>
               <p class="text-[11.5px] sm:text-xs text-slate-600 leading-relaxed font-normal">
@@ -2959,12 +2865,12 @@
             </div>
 
             <!-- Announcement 3: Portfolio Reminder -->
-            <div class="p-4 rounded-xl border border-slate-200/90 bg-white shadow-2xs space-y-1.5">
+            <div class="p-4 rounded-none border border-slate-200 bg-white space-y-1.5">
               <div class="flex items-center justify-between">
-                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-700 border border-slate-200 font-mono">CONTINUOUS HABIT</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[10px] font-semibold uppercase tracking-wider bg-slate-100 text-slate-700 border border-slate-200 font-mono">CONTINUOUS HABIT</span>
                 <span class="text-[10.5px] font-mono text-slate-500 font-medium">Self-Study</span>
               </div>
-              <h3 class="text-xs sm:text-sm font-bold text-slate-900">
+              <h3 class="text-xs sm:text-sm font-bold tracking-tight text-slate-900">
                 Update Your Portfolio
               </h3>
               <p class="text-[11.5px] sm:text-xs text-slate-600 leading-relaxed font-normal">
@@ -2973,12 +2879,12 @@
             </div>
 
             <!-- Announcement 4: Formative Evaluation (FE) Countdown or Active State -->
-            <div class="p-4 rounded-xl border border-slate-200/90 bg-white shadow-2xs space-y-1.5">
+            <div class="p-4 rounded-none border border-slate-200 bg-white space-y-1.5">
               <div class="flex items-center justify-between">
-                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${activeInfo.isFe ?"bg-amber-100 text-amber-900 border border-amber-300/60" : "bg-slate-100 text-slate-700 border border-slate-200"} font-mono">${activeInfo.isFe ? "ACTIVE EVALUATION" : "UPCOMING EVALUATION"}</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[10px] font-semibold uppercase tracking-wider ${activeInfo.isFe ?"bg-sky-50 text-[#0284c7] border border-sky-200" : "bg-slate-100 text-slate-700 border border-slate-200"} font-mono">${activeInfo.isFe ? "ACTIVE EVALUATION" : "UPCOMING EVALUATION"}</span>
                 <span class="text-[10.5px] font-mono text-slate-500 font-medium">Week ${activeInfo.feWeek}</span>
               </div>
-              <h3 class="text-xs sm:text-sm font-bold text-slate-900">
+              <h3 class="text-xs sm:text-sm font-bold tracking-tight text-slate-900">
                 ${activeInfo.isFe ? `Formative Evaluation ${activeInfo.feNum} (FE${activeInfo.feNum}) in Progress` : `Formative Evaluation ${activeInfo.feNum} (FE${activeInfo.feNum}) Countdown`}
               </h3>
               <p class="text-[11.5px] sm:text-xs text-slate-600 leading-relaxed font-normal">
@@ -2991,46 +2897,46 @@
         <!-- 4. Weekly Study & Culture (Reading & Listening Practice) -->
         <div class="space-y-2.5">
           <div class="flex items-center justify-between px-1">
-            <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-500">WEEKLY STUDY &amp; CULTURE</span>
+            <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-500">WEEKLY STUDY &amp; CULTURE</span>
             <span class="text-[10px] font-mono text-slate-400 hidden sm:inline">Authentic Spoken Practice</span>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
             <!-- Card 1: Aeronautical & Passenger Culture (AT/AG) -->
-            <div class="p-4 rounded-xl border border-slate-200/90 bg-white shadow-2xs flex flex-col justify-between space-y-3">
+            <div class="p-4 rounded-none border border-slate-200 bg-white flex flex-col justify-between space-y-3">
               <div class="space-y-2">
                 <div class="flex items-center justify-between">
-                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-700 border border-slate-200 font-mono">PASSENGER CULTURE &amp; CABIN ETIQUETTE (AT/AG)</span>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[10px] font-semibold uppercase tracking-wider bg-slate-100 text-slate-700 border border-slate-200 font-mono">PASSENGER CULTURE &amp; CABIN ETIQUETTE (AT/AG)</span>
                   <span class="text-[10px] font-mono text-slate-400 font-semibold">BBC Travel &bull; 4 min read</span>
                 </div>
-                <h4 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug">
+                <h4 class="text-xs sm:text-sm font-bold tracking-tight text-slate-900 leading-snug">
                   "Why Does Plane Clapping Make People So Angry? Experts Explain"
                 </h4>
                 <p class="text-[11.5px] sm:text-xs text-slate-600 leading-relaxed font-normal">
                   Cabin etiquette, collective relief, and why spontaneous landing applause sparks passionate debate between relieved vacationers and irritable frequent flyers.
                 </p>
               </div>
-              <button type="button" onclick="openPlaneClappingNoticeboardArticle()" class="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shadow-2xs transition-all cursor-pointer font-mono uppercase tracking-wider text-[11px]">
+              <button type="button" onclick="openPlaneClappingNoticeboardArticle()" class="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-none bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs transition-colors cursor-pointer font-mono uppercase tracking-wider text-[11px]">
                 <span>Read Feature Article</span>
                 <span>&rarr;</span>
               </button>
             </div>
 
             <!-- Card 2: General Culture & Film (AG) -->
-            <div class="p-4 rounded-xl border border-slate-200/90 bg-white shadow-2xs flex flex-col justify-between space-y-3">
+            <div class="p-4 rounded-none border border-slate-200 bg-white flex flex-col justify-between space-y-3">
               <div class="space-y-2">
                 <div class="flex items-center justify-between">
-                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-700 border border-slate-200 font-mono">GENERAL CULTURE &amp; CINEMA (AG)</span>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[10px] font-semibold uppercase tracking-wider bg-slate-100 text-slate-700 border border-slate-200 font-mono">GENERAL CULTURE &amp; CINEMA (AG)</span>
                   <span class="text-[10px] font-mono text-slate-400 font-semibold">BBC News Live &bull; 3 min read</span>
                 </div>
-                <h4 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug">
+                <h4 class="text-xs sm:text-sm font-bold tracking-tight text-slate-900 leading-snug">
                   "BBC News Live: Robert Pattinson Confirmed as New James Bond (007)"
                 </h4>
                 <p class="text-[11.5px] sm:text-xs text-slate-600 leading-relaxed font-normal">
                   Eon Productions and Amazon MGM officially announce Robert Pattinson as the 7th James Bond, directed by Denis Villeneuve with a screenplay by Steven Knight.
                 </p>
               </div>
-              <button type="button" onclick="openJamesBondNoticeboardArticle()" class="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shadow-2xs transition-all cursor-pointer font-mono uppercase tracking-wider text-[11px]">
+              <button type="button" onclick="openJamesBondNoticeboardArticle()" class="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-none bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs transition-colors cursor-pointer font-mono uppercase tracking-wider text-[11px]">
                 <span>Read Live Coverage</span>
                 <span>&rarr;</span>
               </button>
@@ -3039,27 +2945,27 @@
         </div>
 
         <!-- 5. Course Administration & Teaching Team Directory -->
-        <div class="p-4 sm:p-5 rounded-xl border border-slate-200/80 bg-white shadow-2xs space-y-3 text-xs text-slate-700">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 pb-2.5">
+        <div class="p-4 sm:p-5 rounded-none border border-slate-200 bg-white space-y-3 text-xs text-slate-700">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2.5">
             <div class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-              <span class="font-bold text-slate-900 uppercase tracking-wide text-[11px]">Teaching Team &amp; Course Administration</span>
+              <span class="w-2 h-2 rounded-none bg-[#009FE3]"></span>
+              <span class="font-semibold text-slate-900 uppercase tracking-wide text-[11px]">Teaching Team &amp; Course Administration</span>
             </div>
             <span class="text-[10.5px] font-mono text-slate-500">ENAC Département LH/LAN</span>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-[11.5px] sm:text-xs">
             <!-- Box 1: Course Coordinator -->
-            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200/70 space-y-1">
-              <div class="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500">Course Coordinator</div>
+            <div class="p-3 rounded-none bg-slate-50 border border-slate-200 space-y-1">
+              <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500">Course Coordinator</div>
               <div class="font-bold text-slate-900 text-sm">Phil PARRIS</div>
               <div class="text-slate-600 font-mono text-[11px]">philip.parris@enac.fr</div>
               <div class="text-slate-500 text-[10.5px] pt-0.5">Office: LH/LAN</div>
             </div>
 
             <!-- Box 2: General English Teachers -->
-            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200/70 space-y-1">
-              <div class="text-[10px] font-mono font-bold uppercase tracking-wider text-amber-700">General English (LV101E)</div>
+            <div class="p-3 rounded-none bg-slate-50 border border-slate-200 space-y-1">
+              <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#0284c7]">General English (LV101E)</div>
               <div class="text-slate-900 font-semibold text-xs pt-0.5">
                 <div><span class="font-mono text-slate-500 text-[10.5px]">Group A:</span> Geri MIDDLETON</div>
                 <div class="mt-0.5"><span class="font-mono text-slate-500 text-[10.5px]">Group B:</span> Penny WRIGHT</div>
@@ -3068,8 +2974,8 @@
             </div>
 
             <!-- Box 3: Technical English Teachers -->
-            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200/70 space-y-1">
-              <div class="text-[10px] font-mono font-bold uppercase tracking-wider text-sky-700">Technical English (LV121E)</div>
+            <div class="p-3 rounded-none bg-slate-50 border border-slate-200 space-y-1">
+              <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#0284c7]">Technical English (LV121E)</div>
               <div class="text-slate-900 font-semibold text-xs pt-0.5">
                 <div><span class="font-mono text-slate-500 text-[10.5px]">Group A:</span> Tracy NEILL</div>
                 <div class="mt-0.5"><span class="font-mono text-slate-500 text-[10.5px]">Group B:</span> Ally HEWETT</div>
@@ -3187,7 +3093,7 @@
       if (!modal) {
         modal = document.createElement("div");
         modal.id = "gsea-film-modal";
-        modal.className = "fixed inset-0 z-[200] bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto";
+        modal.className = "fixed inset-0 z-[200] bg-slate-950/85 flex items-center justify-center p-3 sm:p-4 overflow-y-auto";
         modal.onclick = function(e) {
           if (e.target === modal) closeFilmDetailsModal();
         };
@@ -3195,20 +3101,20 @@
       }
 
       modal.innerHTML = `
-        <div class="relative w-full max-w-xl bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-200 animate-in fade-in zoom-in-95 duration-200" onclick="event.stopPropagation()">
+        <div class="relative w-full max-w-xl bg-white rounded-none overflow-hidden border border-slate-200 animate-in fade-in zoom-in-95 duration-200" onclick="event.stopPropagation()">
           <div class="p-4 sm:p-6 bg-slate-900 text-white flex items-center justify-between border-b border-slate-800">
             <div class="flex items-center gap-2">
               
               <div>
                 <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-amber-400">General Culture &amp; Cinema Pick (AG)</span>
-                <h3 class="text-base sm:text-lg font-black text-white">Tin Castle (2026)</h3>
+                <h3 class="text-base sm:text-lg font-bold text-white">Tin Castle (2026)</h3>
               </div>
             </div>
-            <button type="button" onclick="closeFilmDetailsModal()" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white flex items-center justify-center font-bold text-sm cursor-pointer transition-all" title="Close">&times;</button>
+            <button type="button" onclick="closeFilmDetailsModal()" class="w-7 h-7 rounded-none bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white flex items-center justify-center font-bold text-sm cursor-pointer transition-all" title="Close">&times;</button>
           </div>
 
           <div class="p-4 sm:p-6 space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed max-h-[70vh] overflow-y-auto">
-            <div class="grid grid-cols-2 gap-2 text-xs bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <div class="grid grid-cols-2 gap-2 text-xs bg-slate-50 p-3 rounded-none border border-slate-200">
               <div><span class="font-bold text-slate-900">Director:</span> Alexander Murphy</div>
               <div><span class="font-bold text-slate-900">Genre:</span> Documentary / Society</div>
               <div><span class="font-bold text-slate-900">Focus:</span> The O'Reilly Family</div>
@@ -3222,14 +3128,14 @@
               </p>
             </div>
 
-            <div class="p-3.5 bg-amber-50/70 border border-amber-200 rounded-xl space-y-1.5">
+            <div class="p-3.5 bg-amber-50/70 border border-amber-200 rounded-none space-y-1.5">
               <span class="text-[10.5px] font-bold uppercase tracking-wider text-amber-900">Why This Film Builds Spoken Fluency:</span>
               <p class="text-xs text-amber-950 leading-relaxed">
                 Featuring authentic regional accents, unscripted natural conversation, and real-life storytelling, the documentary challenges learners to understand colloquial rhythms, emotional nuance, and socioeconomic themes beyond mainstream media tropes.
               </p>
             </div>
 
-            <div class="p-3.5 bg-slate-900 text-white rounded-xl space-y-2">
+            <div class="p-3.5 bg-slate-900 text-white rounded-none space-y-2">
               <span class="text-[10px] font-bold uppercase tracking-wider text-sky-400">Discussion Questions for Class:</span>
               <ul class="space-y-1.5 text-xs text-slate-300">
                 <li class="flex items-start gap-1.5"><span class="text-sky-400 font-bold">&bull;</span><span>How does the documentary portray the balance between preserving nomadic heritage and adapting to modern society?</span></li>
@@ -3243,7 +3149,7 @@
             <a href="https://www.imdb.com/title/tt42053546/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 hover:text-amber-900 transition-colors">
               <span>View on IMDb ↗</span>
             </a>
-            <button type="button" onclick="closeFilmDetailsModal()" class="px-4 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs cursor-pointer transition-all">Close</button>
+            <button type="button" onclick="closeFilmDetailsModal()" class="px-4 py-1.5 rounded-none bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs cursor-pointer transition-all">Close</button>
           </div>
         </div>
       `;
@@ -3263,7 +3169,7 @@
       if (!modal) {
         modal = document.createElement('div');
         modal.id = 's1-overview-guide-modal';
-        modal.className = 'fixed inset-0 z-[190] bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto hidden';
+        modal.className = 'fixed inset-0 z-[190] bg-slate-950/80 flex items-center justify-center p-3 sm:p-6 overflow-y-auto hidden';
         modal.setAttribute('role', 'dialog');
         modal.setAttribute('aria-modal', 'true');
         modal.setAttribute('aria-labelledby', 's1-modal-title');
@@ -3272,21 +3178,21 @@
         };
 
         modal.innerHTML = `
-          <div class="relative w-full max-w-4xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh] my-auto">
+          <div class="relative w-full max-w-4xl bg-white rounded-none border border-slate-200 overflow-hidden flex flex-col max-h-[90vh] my-auto">
             <!-- Header -->
             <div class="bg-gradient-to-r from-slate-900 via-sky-950 to-slate-900 text-white p-4 sm:p-6 border-b border-sky-900/60 flex items-start justify-between gap-4 shrink-0">
               <div>
-                <div class="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-bold tracking-wider uppercase text-amber-300 bg-slate-900/90 border border-slate-700 px-2.5 py-0.5 rounded-full">
+                <div class="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-bold tracking-wider uppercase text-amber-300 bg-slate-900/90 border border-slate-700 px-2.5 py-0.5 rounded-none">
                   <span>GENERAL (LV101E) &amp; TECHNICAL (LV121E) • SEMESTER 1</span>
                 </div>
-                <h2 id="s1-modal-title" class="text-lg sm:text-2xl font-black text-white mt-1.5 leading-tight">
+                <h2 id="s1-modal-title" class="text-lg sm:text-2xl font-bold text-white mt-1.5 leading-tight">
                   Semester 1 Overview &amp; Student Success Guide
                 </h2>
                 <p class="text-xs sm:text-sm text-slate-300 font-normal mt-1 leading-relaxed max-w-2xl">
                   What to expect, dual-track competencies, weekly self-study requirements, and strategies for success.
                 </p>
               </div>
-              <button type="button" onclick="window.closeSemester1OverviewModal()" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/10 hover:bg-white/20 active:bg-white/30 text-white flex items-center justify-center transition-colors cursor-pointer shrink-0 text-base sm:text-lg font-bold" aria-label="Close modal">
+              <button type="button" onclick="window.closeSemester1OverviewModal()" class="w-8 h-8 sm:w-9 sm:h-9 rounded-none bg-white/10 hover:bg-white/20 active:bg-white/30 text-white flex items-center justify-center transition-colors cursor-pointer shrink-0 text-base sm:text-lg font-bold" aria-label="Close modal">
                 ✕
               </button>
             </div>
@@ -3298,7 +3204,7 @@
               <div class="space-y-3">
                 <div class="flex items-center gap-2">
                   
-                  <h3 class="text-sm sm:text-base font-extrabold text-slate-900 uppercase tracking-wide">
+                  <h3 class="text-sm sm:text-base font-semibold text-slate-900 uppercase tracking-wide">
                     1. What Will You Do This Semester? The Dual-Track Approach
                   </h3>
                 </div>
@@ -3308,9 +3214,9 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-1">
                   <!-- Track 1: General English -->
-                  <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-200/80 space-y-2">
+                  <div class="p-4 rounded-none bg-amber-50/60 border border-amber-200/80 space-y-2">
                     <div class="flex items-center gap-2 text-amber-900 font-bold text-xs sm:text-sm">
-                      <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-mono font-bold">AG</span>
+                      <span class="px-1.5 py-0.5 rounded-none bg-amber-100 text-amber-800 text-[10px] font-mono font-bold">AG</span>
                       <span>A. General English (LV101E — Fridays 08:00–10:00)</span>
                     </div>
                     <p class="text-[12px] sm:text-[12.5px] text-slate-700 leading-relaxed">
@@ -3325,9 +3231,9 @@
                   </div>
 
                   <!-- Track 2: Technical English -->
-                  <div class="p-4 rounded-xl bg-sky-50/60 border border-sky-200/80 space-y-2">
+                  <div class="p-4 rounded-none bg-sky-50/60 border border-sky-200/80 space-y-2">
                     <div class="flex items-center gap-2 text-sky-900 font-bold text-xs sm:text-sm">
-                      <span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 text-[10px] font-mono font-bold">AT</span>
+                      <span class="px-1.5 py-0.5 rounded-none bg-sky-100 text-sky-800 text-[10px] font-mono font-bold">AT</span>
                       <span>B. Technical English (LV121E — Wednesdays 13:15–15:15)</span>
                     </div>
                     <p class="text-[12px] sm:text-[12.5px] text-slate-700 leading-relaxed">
@@ -3347,24 +3253,24 @@
               <div class="space-y-3 pt-2 border-t border-slate-100">
                 <div class="flex items-center gap-2">
                   
-                  <h3 class="text-sm sm:text-base font-extrabold text-slate-900 uppercase tracking-wide">
+                  <h3 class="text-sm sm:text-base font-semibold text-slate-900 uppercase tracking-wide">
                     2. Why Are You Doing These Lessons? Your Future Career Advantage
                   </h3>
                 </div>
-                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                <div class="p-4 rounded-none bg-slate-50 border border-slate-200 space-y-2.5">
                   <p class="text-slate-700 leading-relaxed">
                     As future GSEA graduates and TSEEAC professionals entering the civil aviation ecosystem, English is not just an academic subject—it is the universal operating language of civil aviation.
                   </p>
                   <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs pt-1">
-                    <div class="p-3 rounded-lg bg-white border border-slate-200 shadow-2xs space-y-1">
+                    <div class="p-3 rounded-none bg-white border border-slate-200 space-y-1">
                       <div class="font-bold text-slate-900">Global Civil Aviation Ecosystem</div>
                       <p class="text-[11.5px] text-slate-500 leading-relaxed">You will coordinate with multinational airlines, foreign civil aviation authorities (DGAC, EASA, ICAO), aircraft manufacturers, and airport ground handlers.</p>
                     </div>
-                    <div class="p-3 rounded-lg bg-white border border-slate-200 shadow-2xs space-y-1">
+                    <div class="p-3 rounded-none bg-white border border-slate-200 space-y-1">
                       <div class="font-bold text-slate-900">Zero Ambiguity in Safety</div>
                       <p class="text-[11.5px] text-slate-500 leading-relaxed">Safety depends on precision. A misunderstanding of an operational directive, NOTAM, or safety bulletin can lead to costly delays or ground incidents.</p>
                     </div>
-                    <div class="p-3 rounded-lg bg-white border border-slate-200 shadow-2xs space-y-1">
+                    <div class="p-3 rounded-none bg-white border border-slate-200 space-y-1">
                       <div class="font-bold text-slate-900">Executive Career Mobility</div>
                       <p class="text-[11.5px] text-slate-500 leading-relaxed">Fluency in both general debate and technical aviation English is the biggest catalyst for TSEEAC career progression, European safety projects, and operational leadership.</p>
                     </div>
@@ -3376,15 +3282,15 @@
               <div class="space-y-3 pt-2 border-t border-slate-100">
                 <div class="flex items-center gap-2">
                   
-                  <h3 class="text-sm sm:text-base font-extrabold text-slate-900 uppercase tracking-wide">
+                  <h3 class="text-sm sm:text-base font-semibold text-slate-900 uppercase tracking-wide">
                     3. Weekly Self-Study: Learning Portfolio Completion &amp; FE Prep
                   </h3>
                 </div>
-                <div class="p-4 rounded-xl bg-gradient-to-r from-amber-50/60 via-white to-sky-50/50 border border-amber-200/80 space-y-3">
+                <div class="p-4 rounded-none bg-gradient-to-r from-amber-50/60 via-white to-sky-50/50 border border-amber-200/80 space-y-3">
                   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div class="flex items-center gap-2">
                       <span class="font-bold text-xs sm:text-sm text-amber-900">Autonomous Study &amp; Continuous Reflection</span>
-                      <span class="text-[10px] font-mono font-extrabold uppercase bg-amber-100 text-amber-800 border border-amber-300 px-2 py-0.5 rounded">Weekly Routine</span>
+                      <span class="text-[10px] font-mono font-semibold uppercase bg-amber-100 text-amber-800 border border-amber-300 px-2 py-0.5 rounded-none">Weekly Routine</span>
                     </div>
                     <span class="text-[11px] font-mono text-slate-500">Autonomous Practice</span>
                   </div>
@@ -3392,13 +3298,13 @@
                     In addition to your two weekly classroom sessions, your independent self-study focuses on <strong class="text-slate-900">Portfolio completion</strong> and <strong class="text-slate-900">Formative Evaluation (FE) preparation</strong>. Regular weekly reflection consolidates the communication strategies and technical vocabulary practiced in class.
                   </p>
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-                    <div class="p-3 rounded-lg bg-white/90 border border-amber-200/60 shadow-2xs space-y-1">
+                    <div class="p-3 rounded-none bg-white/90 border border-amber-200/60 space-y-1">
                       <div class="font-bold text-amber-900">Learning Portfolio Updates</div>
                       <p class="text-[11.5px] text-slate-600 leading-relaxed">
                         Log key speaking takeaways, newly acquired technical terms, and personal reflection notes in your digital Learning Portfolio after each session to track your communicative growth.
                       </p>
                     </div>
-                    <div class="p-3 rounded-lg bg-white/90 border border-amber-200/60 shadow-2xs space-y-1">
+                    <div class="p-3 rounded-none bg-white/90 border border-amber-200/60 space-y-1">
                       <div class="font-bold text-sky-900">Formative Evaluation (FE) Readiness</div>
                       <p class="text-[11.5px] text-slate-600 leading-relaxed">
                         Review session worksheets and roleplay prompts with peer study partners. Practicing spoken fluency and operational phraseology ensures you arrive confident and well-prepared for all three Formative Evaluations.
@@ -3412,14 +3318,14 @@
               <div class="space-y-3 pt-2 border-t border-slate-100">
                 <div class="flex items-center gap-2">
                   
-                  <h3 class="text-sm sm:text-base font-extrabold text-slate-900 uppercase tracking-wide">
+                  <h3 class="text-sm sm:text-base font-semibold text-slate-900 uppercase tracking-wide">
                     4. Four Golden Rules to Succeed in Semester 1
                   </h3>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                  <div class="p-3.5 rounded-xl bg-white border border-slate-200 shadow-2xs space-y-1.5">
+                  <div class="p-3.5 rounded-none bg-white border border-slate-200 space-y-1.5">
                     <div class="flex items-center gap-2 font-bold text-xs sm:text-sm text-slate-900">
-                      <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 text-xs flex items-center justify-center font-black shrink-0">1</span>
+                      <span class="w-6 h-6 rounded-none bg-amber-100 text-amber-800 text-xs flex items-center justify-center font-bold shrink-0">1</span>
                       <span>Build Speaking Confidence Early</span>
                     </div>
                     <p class="text-[11.5px] sm:text-xs text-slate-600 leading-relaxed">
@@ -3427,9 +3333,9 @@
                     </p>
                   </div>
 
-                  <div class="p-3.5 rounded-xl bg-white border border-slate-200 shadow-2xs space-y-1.5">
+                  <div class="p-3.5 rounded-none bg-white border border-slate-200 space-y-1.5">
                     <div class="flex items-center gap-2 font-bold text-xs sm:text-sm text-slate-900">
-                      <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 text-xs flex items-center justify-center font-black shrink-0">2</span>
+                      <span class="w-6 h-6 rounded-none bg-amber-100 text-amber-800 text-xs flex items-center justify-center font-bold shrink-0">2</span>
                       <span>Master 3 to 5 New Terms Every Week</span>
                     </div>
                     <p class="text-[11.5px] sm:text-xs text-slate-600 leading-relaxed">
@@ -3437,9 +3343,9 @@
                     </p>
                   </div>
 
-                  <div class="p-3.5 rounded-xl bg-white border border-slate-200 shadow-2xs space-y-1.5">
+                  <div class="p-3.5 rounded-none bg-white border border-slate-200 space-y-1.5">
                     <div class="flex items-center gap-2 font-bold text-xs sm:text-sm text-slate-900">
-                      <span class="w-6 h-6 rounded-full bg-sky-100 text-sky-800 text-xs flex items-center justify-center font-black shrink-0">3</span>
+                      <span class="w-6 h-6 rounded-none bg-sky-100 text-sky-800 text-xs flex items-center justify-center font-bold shrink-0">3</span>
                       <span>Update Your Spoken Portfolio Weekly</span>
                     </div>
                     <p class="text-[11.5px] sm:text-xs text-slate-600 leading-relaxed">
@@ -3447,9 +3353,9 @@
                     </p>
                   </div>
 
-                  <div class="p-3.5 rounded-xl bg-white border border-slate-200 shadow-2xs space-y-1.5">
+                  <div class="p-3.5 rounded-none bg-white border border-slate-200 space-y-1.5">
                     <div class="flex items-center gap-2 font-bold text-xs sm:text-sm text-slate-900">
-                      <span class="w-6 h-6 rounded-full bg-sky-100 text-sky-800 text-xs flex items-center justify-center font-black shrink-0">4</span>
+                      <span class="w-6 h-6 rounded-none bg-sky-100 text-sky-800 text-xs flex items-center justify-center font-bold shrink-0">4</span>
                       <span>Dedicated Portfolio &amp; FE Self-Study</span>
                     </div>
                     <p class="text-[11.5px] sm:text-xs text-slate-600 leading-relaxed">
@@ -3463,16 +3369,16 @@
               <div class="space-y-3 pt-2 border-t border-slate-100">
                 <div class="flex items-center gap-2">
                   
-                  <h3 class="text-sm sm:text-base font-extrabold text-slate-900 uppercase tracking-wide">
+                  <h3 class="text-sm sm:text-base font-semibold text-slate-900 uppercase tracking-wide">
                     5. Key Assessment Milestones: The Three Formative Evaluations (FE1, FE2, FE3)
                   </h3>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs pt-1">
                   <!-- FE1 -->
-                  <div class="p-3.5 rounded-xl bg-purple-50/70 border border-purple-200/80 space-y-1.5">
+                  <div class="p-3.5 rounded-none bg-purple-50/70 border border-purple-200/80 space-y-1.5">
                     <div class="flex items-center justify-between">
                       <span class="font-bold text-purple-950">Module 1 • Session 5</span>
-                      <span class="text-[10px] font-mono font-bold bg-purple-200 text-purple-900 px-1.5 py-0.5 rounded">FE1</span>
+                      <span class="text-[10px] font-mono font-bold bg-purple-200 text-purple-900 px-1.5 py-0.5 rounded-none">FE1</span>
                     </div>
                     <div class="text-[11.5px] text-slate-600 space-y-1 leading-relaxed">
                       <div><strong class="text-slate-800">AG:</strong> Design an eco-friendly holiday itinerary or compare two cities with different tourism policies.</div>
@@ -3481,10 +3387,10 @@
                   </div>
 
                   <!-- FE2 -->
-                  <div class="p-3.5 rounded-xl bg-purple-50/70 border border-purple-200/80 space-y-1.5">
+                  <div class="p-3.5 rounded-none bg-purple-50/70 border border-purple-200/80 space-y-1.5">
                     <div class="flex items-center justify-between">
                       <span class="font-bold text-purple-950">Module 2 • Session 5</span>
-                      <span class="text-[10px] font-mono font-bold bg-purple-200 text-purple-900 px-1.5 py-0.5 rounded">FE2</span>
+                      <span class="text-[10px] font-mono font-bold bg-purple-200 text-purple-900 px-1.5 py-0.5 rounded-none">FE2</span>
                     </div>
                     <div class="text-[11.5px] text-slate-600 space-y-1 leading-relaxed">
                       <div><strong class="text-slate-800">AG:</strong> Present a climate resilience masterplan for an airport or city.</div>
@@ -3493,10 +3399,10 @@
                   </div>
 
                   <!-- FE3 -->
-                  <div class="p-3.5 rounded-xl bg-purple-50/70 border border-purple-200/80 space-y-1.5">
+                  <div class="p-3.5 rounded-none bg-purple-50/70 border border-purple-200/80 space-y-1.5">
                     <div class="flex items-center justify-between">
                       <span class="font-bold text-purple-950">Module 3 • Session 5</span>
-                      <span class="text-[10px] font-mono font-bold bg-purple-200 text-purple-900 px-1.5 py-0.5 rounded">FE3</span>
+                      <span class="text-[10px] font-mono font-bold bg-purple-200 text-purple-900 px-1.5 py-0.5 rounded-none">FE3</span>
                     </div>
                     <div class="text-[11.5px] text-slate-600 space-y-1 leading-relaxed">
                       <div><strong class="text-slate-800">AG:</strong> Present an in-depth technical analysis and critical evaluation of an emerging technology.</div>
@@ -3514,7 +3420,7 @@
                 <span>Have questions about the semester? Ask your teacher during class or consult the </span>
                 <button type="button" onclick="window.closeSemester1OverviewModal(); openModalDrawer('admin_calendar', 1, 7);" class="text-sky-600 hover:text-sky-800 font-bold underline cursor-pointer">Weekly Calendar</button>.
               </div>
-              <button type="button" onclick="window.closeSemester1OverviewModal()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 active:bg-slate-950 text-white font-bold text-xs transition-colors cursor-pointer shadow-xs text-center">
+              <button type="button" onclick="window.closeSemester1OverviewModal()" class="w-full sm:w-auto px-5 py-2.5 rounded-none bg-slate-900 hover:bg-slate-800 active:bg-slate-950 text-white font-bold text-xs transition-colors cursor-pointer text-center">
                 Got it • Close Guide
               </button>
             </div>
@@ -3538,6 +3444,137 @@
       const artModal = document.getElementById('gsea-article-reader-modal');
       const isArtOpen = artModal && !artModal.classList.contains('hidden');
       if (!isResOpen && !isFilmOpen && !isArtOpen) {
+        document.body.style.overflow = '';
+      }
+    };
+
+    const VOCAB_CLASSROOM_ACTIVITIES = [
+      {
+        num: '01',
+        title: "Time’s Up! (3 Fast Rounds)",
+        format: 'Groups of 4–6 · 10–15 min',
+        howToPlay: 'Put 10–12 session words or phrasal verbs on slips of paper. Round 1: describe the word freely. Round 2: give a one-word clue only. Round 3: act it out with mime and no speaking.',
+        prep: 'Students write 2–3 session words on small paper slips before starting.'
+      },
+      {
+        num: '02',
+        title: 'Taboo',
+        format: 'Pairs or Teams · 10 min',
+        howToPlay: 'Explain a target word in plain English so your partner guesses it, without saying the word itself or the 3 most obvious related words.',
+        prep: 'Pairs pick 5 words from the Vocabulary tab and list 3 forbidden clue words for each.'
+      },
+      {
+        num: '03',
+        title: 'Aviation Hangman',
+        format: 'Whole Class or Groups · 5–10 min',
+        howToPlay: 'Draw letter blanks on the board for a session term or phrasal verb. Players guess letters to solve it, then score a bonus point by using the solved word in a spoken sentence.',
+        prep: 'One student picks a phrase from the Vocabulary list and leads the round at the board.'
+      },
+      {
+        num: '04',
+        title: 'Student-Made Mini-Crossword',
+        format: 'Pairs · 15 min',
+        howToPlay: 'Pairs build a simple 6–8 word crossword on squared or plain paper and write clear, plain-English clues. Swap sheets with another pair and race to solve each other’s puzzle.',
+        prep: 'Each pair chooses 6–8 session words and writes informal spoken-style clues.'
+      },
+      {
+        num: '05',
+        title: 'Hot Seat (Back to the Board)',
+        format: '2 Teams · 10 min',
+        howToPlay: 'One volunteer from each team sits facing away from the whiteboard. The teacher or a classmate writes a session word behind them; teammates shout plain-English clues (no spelling, no French).',
+        prep: 'Rotate the person in the hot seat every 60 seconds.'
+      },
+      {
+        num: '06',
+        title: '20 Questions (Yes / No Only)',
+        format: 'Small Groups · 10 min',
+        howToPlay: 'One student secretly picks an airport role, zone, or session term. The group asks up to 20 Yes/No questions ("Is it airside?", "Can passengers go there?") to figure it out.',
+        prep: 'Great warm-up using the Vocabulary tab word list.'
+      },
+      {
+        num: '07',
+        title: '60-Second Story Chain',
+        format: 'Groups of 4–5 · 10 min',
+        howToPlay: 'Sit in a circle and build a spontaneous airport story one sentence at a time. Each speaker must drop in at least 1 session word or phrasal verb naturally.',
+        prep: 'Keep the Vocabulary tab open and tick off words as the group uses them.'
+      },
+      {
+        num: '08',
+        title: 'Call My Bluff',
+        format: 'Pairs or Teams · 15 min',
+        howToPlay: 'Pairs pick a tricky aviation term and write 1 true plain-English definition plus 2 believable invented definitions. Read all three aloud; other groups vote on which one is real.',
+        prep: 'Each pair prepares 2 terms before presenting to the room.'
+      },
+      {
+        num: '09',
+        title: 'Just a Minute',
+        format: 'Pairs or Groups · 10 min',
+        howToPlay: 'Talk non-stop for 60 seconds about today’s airport scenario using at least 4 target words — no long pauses, no repeating key words, and no French.',
+        prep: 'Partner counts target words used and listens for smooth spoken flow.'
+      },
+      {
+        num: '10',
+        title: 'Quick-Sketch Pictionary',
+        format: '2 Teams · 10 min',
+        howToPlay: 'Draw a session word or phrasal verb (e.g., hold up, hi-vis vest, call off, boarding gate) on the board in 30 seconds with zero words or letters while teammates guess.',
+        prep: 'Works fast at the end of class with 8–10 mixed words from the session.'
+      }
+    ];
+
+    window.openVocabActivitiesModal = function() {
+      let modal = document.querySelector('#vocab-activities-modal');
+      if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'vocab-activities-modal';
+        modal.className = 'fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-3 sm:p-6 hidden';
+        modal.setAttribute('role', 'dialog');
+        modal.setAttribute('aria-modal', 'true');
+        modal.setAttribute('aria-labelledby', 'vocab-activities-title');
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) window.closeVocabActivitiesModal();
+        });
+
+        const cardsHtml = VOCAB_CLASSROOM_ACTIVITIES.map(act => `
+          <div class="bg-white border border-slate-200 rounded-none p-3.5 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[11px] font-semibold text-[#009FE3] tabular-nums">${act.num}</span>
+              <span class="font-mono text-[10px] uppercase tracking-wider text-slate-500 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-none">${act.format}</span>
+            </div>
+            <h4 class="text-sm font-bold text-slate-900">${act.title}</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">${act.howToPlay}</p>
+            <p class="text-[11px] text-[#0284c7] pt-1 border-t border-slate-100"><strong>Prep:</strong> ${act.prep}</p>
+          </div>
+        `).join('');
+
+        modal.innerHTML = `
+          <div class="bg-white border border-slate-300 border-t-2 border-t-[#009FE3] rounded-none w-full max-w-4xl max-h-[88vh] flex flex-col overflow-hidden">
+            <div class="px-4 sm:px-6 py-4 bg-white border-b border-slate-200 flex items-start justify-between gap-4 shrink-0">
+              <div class="min-w-0">
+                <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#009FE3]">Classroom Vocabulary Toolkit</span>
+                <h3 id="vocab-activities-title" class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-0.5">10 Vocabulary Games &amp; Student Activities</h3>
+                <p class="text-xs text-slate-600 mt-0.5">Quick games and student-led activities to practise session vocabulary and phrasal verbs in class.</p>
+              </div>
+              <button type="button" onclick="window.closeVocabActivitiesModal()" class="px-3 py-1.5 rounded-none text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors cursor-pointer shrink-0">
+                Close &times;
+              </button>
+            </div>
+            <div class="p-4 sm:p-5 bg-slate-50/70 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${cardsHtml}
+            </div>
+          </div>
+        `;
+        document.body.appendChild(modal);
+      }
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    };
+
+    window.closeVocabActivitiesModal = function() {
+      const modal = document.querySelector('#vocab-activities-modal');
+      if (modal) modal.classList.add('hidden');
+      const resModal = document.querySelector('#deck-resource-modal');
+      const isResOpen = resModal && !resModal.classList.contains('hidden');
+      if (!isResOpen) {
         document.body.style.overflow = '';
       }
     };

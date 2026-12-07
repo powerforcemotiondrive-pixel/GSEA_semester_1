@@ -67,6 +67,7 @@ const includeList = [
   'index.html',
   'output.css',
   'data',
+  'fonts',
   'images',
   'docs',
   'admin.html',

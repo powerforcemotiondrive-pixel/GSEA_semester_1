@@ -229,96 +229,107 @@
         });
       }
 
+      pages.push({
+        tag: isAas ? "Technical English • Learning Portfolio" : "General English • Learning Portfolio",
+        title: isAas ? "AT Learning Portfolio" : "AG Learning Portfolio",
+        description: isAas
+          ? "Log your Technical English (LV121E) spoken vocabulary, operational definitions, and post-session reflections throughout Semester 1.<br><br><em>Subject overview:</em> Continuous formative tracking across Aerodrome Operations, Aircraft Systems, Human Factors, and Aviation Safety & Security.<br><br>Add at least 3 new technical terms and 1 reflection sentence after each session to build confidence ahead of your Formative Evaluations."
+          : "Log your General English (LV101E) spoken vocabulary, idiomatic expressions, and post-session reflections throughout Semester 1.<br><br><em>Subject overview:</em> Continuous formative tracking across Travel & Transport, Climate & Environment, and Emerging Technology.<br><br>Add at least 3 new spoken words and 1 reflection sentence after each session to build confidence ahead of your Formative Evaluations.",
+        isPortfolio: true,
+        sessionNum: (!isAas && modNumber === 3) ? 10 : 9,
+        imageUrl: "images/course_admin.jpg"
+      });
+
       return pages;
     };
 
     const MODULE_THEMES = {
       1: {
-        primary: "#1e293b", // Deep Transit Slate (Travel, Transport & Leisure)
+        primary: "#1e293b", // Deep Cockpit Slate (Unified ENAC Palette)
         primaryDark: "#0f172a",
         primaryDarker: "#090d16",
-        accent: "#ea580c", // Vibrant Sunset Coral / Warm Terracotta
-        accentDark: "#c2410c",
-        accentDarker: "#9a3412",
-        highlight: "#ffedd5", // Warm Apricot Glow
+        accent: "#009FE3", // ENAC Sky Blue
+        accentDark: "#0284c7",
+        accentDarker: "#0369a1",
+        highlight: "#e0f2fe",
         worksheet: "#1e293b",
         worksheetDark: "#0f172a",
-        activeMenuBg: "rgba(234, 88, 12, 0.12)",
-        activeMenuText: "#c2410c",
-        activeMenuBorder: "#ea580c"
+        activeMenuBg: "rgba(0, 159, 227, 0.12)",
+        activeMenuText: "#0284c7",
+        activeMenuBorder: "#009FE3"
       },
       2: {
-        primary: "#1e293b", // Deep Cockpit Slate (Aligned with Header/Footer Chassis)
+        primary: "#1e293b",
         primaryDark: "#0f172a",
         primaryDarker: "#090d16",
-        accent: "#10b981", // Sustainable Living Emerald (Retained for Badges, Icons & Buttons)
-        accentDark: "#059669",
-        accentDarker: "#047857",
-        highlight: "#d1fae5",
+        accent: "#009FE3",
+        accentDark: "#0284c7",
+        accentDarker: "#0369a1",
+        highlight: "#e0f2fe",
         worksheet: "#1e293b",
         worksheetDark: "#0f172a",
-        activeMenuBg: "rgba(16, 185, 129, 0.12)",
-        activeMenuText: "#059669",
-        activeMenuBorder: "#10b981"
+        activeMenuBg: "rgba(0, 159, 227, 0.12)",
+        activeMenuText: "#0284c7",
+        activeMenuBorder: "#009FE3"
       },
       3: {
-        primary: "#1a2238", // Deep Quantum Indigo (New Technology)
-        primaryDark: "#121727",
-        primaryDarker: "#0a0e19",
-        accent: "#3b82f6", // Silicon Cobalt / Digital Blue
-        accentDark: "#2563eb",
-        accentDarker: "#1d4ed8",
-        highlight: "#e0e7ff",
-        worksheet: "#1a2238",
-        worksheetDark: "#121727",
-        activeMenuBg: "rgba(59, 130, 246, 0.12)",
-        activeMenuText: "#2563eb",
-        activeMenuBorder: "#3b82f6"
+        primary: "#1e293b",
+        primaryDark: "#0f172a",
+        primaryDarker: "#090d16",
+        accent: "#009FE3",
+        accentDark: "#0284c7",
+        accentDarker: "#0369a1",
+        highlight: "#e0f2fe",
+        worksheet: "#1e293b",
+        worksheetDark: "#0f172a",
+        activeMenuBg: "rgba(0, 159, 227, 0.12)",
+        activeMenuText: "#0284c7",
+        activeMenuBorder: "#009FE3"
       }
     };
 
     const AAS_MODULE_THEMES = {
       1: {
-        primary: "#152438", // Deep Midnight Navy (Aerodrome Apron at Dusk)
-        primaryDark: "#0d1724",
-        primaryDarker: "#070c14",
-        accent: "#d97706", // Runway Amber / Beacon Gold
-        accentDark: "#b45309",
-        accentDarker: "#92400e",
-        highlight: "#fef3c7",
-        worksheet: "#152438",
-        worksheetDark: "#0d1724",
-        activeMenuBg: "rgba(217, 119, 6, 0.12)",
-        activeMenuText: "#d97706",
-        activeMenuBorder: "#d97706"
+        primary: "#1e293b",
+        primaryDark: "#0f172a",
+        primaryDarker: "#090d16",
+        accent: "#009FE3",
+        accentDark: "#0284c7",
+        accentDarker: "#0369a1",
+        highlight: "#e0f2fe",
+        worksheet: "#1e293b",
+        worksheetDark: "#0f172a",
+        activeMenuBg: "rgba(0, 159, 227, 0.12)",
+        activeMenuText: "#0284c7",
+        activeMenuBorder: "#009FE3"
       },
       2: {
-        primary: "#182b42", // Stratosphere Blue (Flight Physics & Cruising)
-        primaryDark: "#101f31",
-        primaryDarker: "#0a1420",
-        accent: "#0284c7", // Aero Horizon Cyan
-        accentDark: "#0369a1",
-        accentDarker: "#075985",
+        primary: "#1e293b",
+        primaryDark: "#0f172a",
+        primaryDarker: "#090d16",
+        accent: "#009FE3",
+        accentDark: "#0284c7",
+        accentDarker: "#0369a1",
         highlight: "#e0f2fe",
-        worksheet: "#182b42",
-        worksheetDark: "#101f31",
-        activeMenuBg: "rgba(2, 132, 199, 0.12)",
+        worksheet: "#1e293b",
+        worksheetDark: "#0f172a",
+        activeMenuBg: "rgba(0, 159, 227, 0.12)",
         activeMenuText: "#0284c7",
-        activeMenuBorder: "#0284c7"
+        activeMenuBorder: "#009FE3"
       },
       3: {
-        primary: "#1a2332", // Stealth Cockpit Charcoal (Safety & Crisis Management)
-        primaryDark: "#121924",
-        primaryDarker: "#0b1018",
-        accent: "#0f766e", // Aviation System Teal / Safe Status
-        accentDark: "#115e59",
-        accentDarker: "#134e4a",
-        highlight: "#ccfbf1",
-        worksheet: "#1a2332",
-        worksheetDark: "#121924",
-        activeMenuBg: "rgba(15, 118, 110, 0.12)",
-        activeMenuText: "#0f766e",
-        activeMenuBorder: "#0f766e"
+        primary: "#1e293b",
+        primaryDark: "#0f172a",
+        primaryDarker: "#090d16",
+        accent: "#009FE3",
+        accentDark: "#0284c7",
+        accentDarker: "#0369a1",
+        highlight: "#e0f2fe",
+        worksheet: "#1e293b",
+        worksheetDark: "#0f172a",
+        activeMenuBg: "rgba(0, 159, 227, 0.12)",
+        activeMenuText: "#0284c7",
+        activeMenuBorder: "#009FE3"
       }
     };
 
@@ -327,7 +338,7 @@
         id: "ag",
         code: "AG",
         name: "General English",
-        footerDesc: "GSEA Semester 1 General English (AG) • Phil PARRIS (LH/LAN) • v1.2.0",
+        footerDesc: "GSEA Semester 1 General English (AG) • Phil PARRIS (LH/LAN) • V2.0.1",
         modules: [
           {
             id: 1,
@@ -359,7 +370,7 @@
         id: "aas",
         code: "AT",
         name: "Technical English",
-        footerDesc: "GSEA Semester 1 Technical English (AT) • Phil PARRIS (LH/LAN) • v1.2.0",
+        footerDesc: "GSEA Semester 1 Technical English (AT) • Phil PARRIS (LH/LAN) • V2.0.1",
         modules: [
           {
             id: 1,

@@ -42,7 +42,6 @@ if (fs.existsSync(currentPkgPath)) {
 }
 
 const possibleDirs = [
-  path.join('/Users/philparris/Documents', `GSEA_semester_${targetSem}`),
   path.join(path.dirname(baseDir), `GSEA_semester_${targetSem}`),
   baseDir
 ];

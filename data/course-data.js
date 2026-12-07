@@ -1650,8 +1650,7 @@ const COURSE_DATA = {
               ]
             },
             "modeBadges": [" Pair Recall",
-              "⏱️ 5 min pairs + 5 min class discussion",
-              "️ Spoken Retrieval",
+                "️ Spoken Retrieval",
               " Green Mobility"],
             "instructions": [
               "Step 1 (City Headlines): In pairs, discuss the two Green Mobility news prompts. Ask your partner: \"Which modal shift initiative seems most viable in our region?\"",
@@ -12225,7 +12224,6 @@ const COURSE_DATA = {
                 ]
               },
               "modeBadges": [" Pair Recall",
-                "⏱️ 5 min pairs + 5 min class discussion",
                 "️ Spoken Retrieval",
                 " Green Mobility"],
               "instructions": [
@@ -21720,7 +21718,7 @@ const COURSE_DATA = {
               ],
               "deliverable": "Complete the session exit ticket and submit your self-assessment log.",
               "teacherNotes": "Lead choral repetition on tricky stress patterns: \"au'thority\", \"juris'diction\", \"con'tingency\". Remind students about next week's Session 2 content.",
-              "title": "Activity 6: 10-Minute Vocabulary Review, Pronunciation & Class Wrap-Up",
+              "title": "Activity 6: Vocabulary Review, Pronunciation & Class Wrap-Up",
               "summary": "Consolidate today's 30 vocabulary terms, test your word stress, and update your personal English learning portfolio.",
               "reviewPrompts": [
                 {
@@ -22347,7 +22345,7 @@ const COURSE_DATA = {
             },
             "openingSession": {
               "title": "Activity 1: Aviation News & Session 1 Catch-Up Spot-Check",
-              "summary": "Every class begins with a 10-minute professional opening: analyzing current airport technology headlines and spot-checking vocabulary from our previous session.",
+              "summary": "Every class begins with a focused professional opening: analyzing current airport technology headlines and spot-checking vocabulary from our previous session.",
               "newsPrompts": [
                 "What recent airport terminal innovations (biometric facial recognition e-gates, CT carry-on scanners, automated baggage drops) have appeared in global travel news?",
                 "How are modern international aerodromes managing rising passenger volumes while maintaining short queue times at security screening?"
@@ -22383,13 +22381,12 @@ const COURSE_DATA = {
                 ]
               },
               "modeBadges": [" Airfield Spot-Check",
-                "⏱️ 5 min pairs + 5 min class discussion",
                 "️ Spatial Terminology",
                 "️ Aerodrome Movement"],
               "instructions": [
-                "Step 1 (News Scan - 3 mins): Review the airport technology and innovation headlines with your partner.",
-                "Step 2 (Catch-Up Recall - 4 mins): Take turns quizzing each other on the 4 Session 1 operational distinctions (Apron vs Ramp, Slot vs Schedule, De-icing vs Anti-icing).",
-                "Step 3 (Verification - 3 mins): Click 'Reveal Answer' to check your technical precision. Be ready to give a 30-second operational definition if called upon."
+                "Step 1 (News Scan): Review the airport technology and innovation headlines with your partner.",
+                "Step 2 (Catch-Up Recall): Take turns quizzing each other on the 4 Session 1 operational distinctions (Apron vs Ramp, Slot vs Schedule, De-icing vs Anti-icing).",
+                "Step 3 (Verification): Click 'Reveal Answer' to check your technical precision. Be ready to give a 30-second operational definition if called upon."
               ],
               "deliverable": "Deliver a 30-second operational distinction for one pair of airfield terms during teacher check.",
               "teacherNotes": "Target confusing spatial terminology. Ask: 'Where does ATC ground control authority end and apron management begin?'"
@@ -22448,13 +22445,12 @@ const COURSE_DATA = {
                 }
               ],
               "modeBadges": [" Sequential Flow Tracing",
-                "⏱️ 8 min pairs + 12 min class discussion",
                 "️ Passenger Facilitation",
                 " Bottleneck Identification"],
               "instructions": [
-                "Step 1 (Touchpoint Tracing - 4 mins): Trace an international passenger's sequential movement across all 5 concourse touchpoints (Landside Curb to Departure Gate).",
-                "Step 2 (Dilemma Debate - 6 mins): Analyze Facilitation Dilemma 01 (Biometric E-Gates) and Dilemma 02 (Baggage Drop). Formulate your personal stance using the 1–5 scale.",
-                "Step 3 (Mitigation Briefing - 5 mins): In pairs, formulate 2 concrete operational solutions to mitigate peak-hour security queue bottlenecks."
+                "Step 1 (Touchpoint Tracing): Trace an international passenger's sequential movement across all 5 concourse touchpoints (Landside Curb to Departure Gate).",
+                "Step 2 (Dilemma Debate): Analyze Facilitation Dilemma 01 (Biometric E-Gates) and Dilemma 02 (Baggage Drop). Formulate your personal stance using the 1–5 scale.",
+                "Step 3 (Mitigation Briefing): In pairs, formulate 2 concrete operational solutions to mitigate peak-hour security queue bottlenecks."
               ],
               "deliverable": "Verbal presentation of the 5-step flow sequence and your recommended bottleneck solution.",
               "teacherNotes": "Check for correct passive voice ('luggage is screened', 'passports are checked'). Emphasize ICAO Annex 9 facilitation principles."
@@ -22539,13 +22535,12 @@ const COURSE_DATA = {
                 ]
               },
               "modeBadges": [" Spatial Precision Workshop",
-                "⏱️ 10 min exercise + 15 min class review",
                 "️ Airfield Prepositions",
                 " Positional Clarity"],
               "instructions": [
                 "Step 1 (Rule Review): Study the 4 preposition categories (Position, Movement/Direction, Relative Location, Aerodrome Proximity).",
-                "Step 2 (Interactive Challenge - 8 mins): Complete the 4 airfield spatial scenarios individually, selecting the exact preposition required by ICAO standards.",
-                "Step 3 (Peer Rationale Check - 7 mins): Click 'Verify Rationale' to review the safety justification. Explain why ambiguous prepositions cause runway incursions."
+                "Step 2 (Interactive Challenge): Complete the 4 airfield spatial scenarios individually, selecting the exact preposition required by ICAO standards.",
+                "Step 3 (Peer Rationale Check): Click 'Verify Rationale' to review the safety justification. Explain why ambiguous prepositions cause runway incursions."
               ],
               "deliverable": "100% correct score on the preposition scenarios and spoken justification of the safety risk.",
               "teacherNotes": "Emphasize ICAO standard phraseology: 'hold short of' vs 'stop at', 'vacate via' vs 'exit on'. Highlight runway incursion accidents caused by preposition ambiguity."
@@ -22588,15 +22583,14 @@ const COURSE_DATA = {
                   ]
                 }
               ],
-              "task": "Conduct a 4-minute spoken VHF radio exchange and de-escalation role-play. Focus on spatial precision, professional composure, and clear prepositions. Then swap roles.",
+              "task": "Conduct a spoken VHF radio exchange and de-escalation role-play. Focus on spatial precision, professional composure, and clear prepositions, then swap roles.",
               "modeBadges": [" Safety Incident Case Study",
-                "⏱️ 10 min analysis + 15 min briefing",
                 " Unauthorized Access",
                 " Corrective Protocol"],
               "instructions": [
-                "Step 1 (Incident Dissection - 4 mins): Read the unauthorized apron access scenario: Gate B12 door breach and Stand 4 ramp security alert.",
-                "Step 2 (Role-Play Prep - 6 mins): Partner A takes the Operations Trainee role; Partner B takes the Ramp Lead role. Prepare your VHF radio statements using key phrases.",
-                "Step 3 (Simulation & De-Escalation - 8 mins): Conduct a 4-minute spoken radio exchange handling the incident professionally. Swap roles after 4 minutes."
+                "Step 1 (Incident Dissection): Read the unauthorized apron access scenario: Gate B12 door breach and Stand 4 ramp security alert.",
+                "Step 2 (Role-Play Prep): Partner A takes the Operations Trainee role; Partner B takes the Ramp Lead role. Prepare your VHF radio statements using key phrases.",
+                "Step 3 (Simulation & De-Escalation): Conduct a spoken radio exchange handling the incident professionally, then swap roles."
               ],
               "deliverable": "Deliver a 60-second verbal briefing outlining the root causes and your immediate corrective actions.",
               "teacherNotes": "Act as the Airport Operations Director receiving the incident briefing. Ask probing questions: 'What immediate actions were taken to safeguard the passenger from the active engine hazard on Stand 3?'"
@@ -22638,15 +22632,15 @@ const COURSE_DATA = {
                 "️ Taxiway Markings & Signs",
                 "️ Taxi Routing Briefing"],
               "instructions": [
-                "Step 1 (Markings Scan - 4 mins): Review the 4 visual guidance markings (Holding Position, Taxiway Centerline, Mandatory Signage, ILS Critical Boundary).",
-                "Step 2 (Model Study - 4 mins): Study the 60-Second Airfield Safety Briefing Model, paying attention to phonetic alphabet delivery and holding point clarity.",
-                "Step 3 (Spoken Handover Practice - 7 mins): Deliver an oral safety briefing to your partner describing a safe taxi route from Stand 14 to Runway 24L."
+                "Step 1 (Markings Scan): Review the 4 visual guidance markings (Holding Position, Taxiway Centerline, Mandatory Signage, ILS Critical Boundary).",
+                "Step 2 (Model Study): Study the 60-Second Airfield Safety Briefing Model, paying attention to phonetic alphabet delivery and holding point clarity.",
+                "Step 3 (Spoken Handover Practice): Deliver an oral safety briefing to your partner describing a safe taxi route from Stand 14 to Runway 24L."
               ],
               "deliverable": "Flawless read-back of the assigned taxi route with exact pronunciation of phonetic alphabet and taxiway designations.",
               "teacherNotes": "Strictly enforce readback rules: runway designators, hold short instructions, and altimeter settings must be read back verbatim."
             },
             "closingReview": {
-              "title": "Activity 6: 10-Minute Vocabulary Review, Pronunciation & Class Wrap-Up",
+              "title": "Activity 6: Vocabulary Review, Pronunciation & Class Wrap-Up",
               "summary": "Consolidate today's 30 technical vocabulary terms, practice syllable stress, and update your personal English learning portfolio.",
               "reviewPrompts": [
                 {
@@ -22663,13 +22657,12 @@ const COURSE_DATA = {
                 }
               ],
               "modeBadges": [" Rapid Vocabulary Drill",
-                "⏱️ 5 min quiz + 5 min reflection",
                 "️ Phonetic Precision",
                 " Self-Assessment Log"],
               "instructions": [
-                "Step 1 (Review Prompts - 4 mins): Work through the 3 closing steps: Self-Check Quiz, Flashcard Review, and Audio Drill.",
-                "Step 2 (Phonetic Challenge - 3 mins): Practice aloud the standard ICAO spelling alphabet for all aerodrome designators (Alpha, Bravo, Charlie...).",
-                "Step 3 (Digital Log - 3 mins): Open the Revision tab and mark your mastered terms for Session 2."
+                "Step 1 (Review Prompts): Work through the 3 closing steps: Self-Check Quiz, Flashcard Review, and Audio Drill.",
+                "Step 2 (Phonetic Challenge): Practice aloud the standard ICAO spelling alphabet for all aerodrome designators (Alpha, Bravo, Charlie...).",
+                "Step 3 (Digital Log): Open the Revision tab and mark your mastered terms for Session 2."
               ],
               "deliverable": "Spoken definition of 3 random aerodrome markings terms and completion of the session reflection.",
               "teacherNotes": "Conduct a rapid whole-class choral drill on high-risk pronunciation items: 'holding position', 'threshold', 'displaced', 'incursion'."
@@ -32652,7 +32645,7 @@ const COURSE_DATA = {
               ],
               "deliverable": "Complete the session exit ticket and submit your self-assessment log.",
               "teacherNotes": "Lead choral repetition on tricky stress patterns: \"au'thority\", \"juris'diction\", \"con'tingency\". Remind students about next week's Session 2 content.",
-              "title": "Activity 6: 10-Minute Vocabulary Review, Pronunciation & Class Wrap-Up",
+              "title": "Activity 6: Vocabulary Review, Pronunciation & Class Wrap-Up",
               "summary": "Consolidate today's 30 vocabulary terms, test your word stress, and update your personal English learning portfolio.",
               "reviewPrompts": [
                 {
@@ -33279,7 +33272,7 @@ const COURSE_DATA = {
             },
             "openingSession": {
               "title": "Activity 1: Aviation News & Session 1 Catch-Up Spot-Check",
-              "summary": "Every class begins with a 10-minute professional opening: analyzing current airport technology headlines and spot-checking vocabulary from our previous session.",
+              "summary": "Every class begins with a focused professional opening: analyzing current airport technology headlines and spot-checking vocabulary from our previous session.",
               "newsPrompts": [
                 "What recent airport terminal innovations (biometric facial recognition e-gates, CT carry-on scanners, automated baggage drops) have appeared in global travel news?",
                 "How are modern international aerodromes managing rising passenger volumes while maintaining short queue times at security screening?"
@@ -33315,13 +33308,12 @@ const COURSE_DATA = {
                 ]
               },
               "modeBadges": [" Airfield Spot-Check",
-                "⏱️ 5 min pairs + 5 min class discussion",
                 "️ Spatial Terminology",
                 "️ Aerodrome Movement"],
               "instructions": [
-                "Step 1 (News Scan - 3 mins): Review the airport technology and innovation headlines with your partner.",
-                "Step 2 (Catch-Up Recall - 4 mins): Take turns quizzing each other on the 4 Session 1 operational distinctions (Apron vs Ramp, Slot vs Schedule, De-icing vs Anti-icing).",
-                "Step 3 (Verification - 3 mins): Click 'Reveal Answer' to check your technical precision. Be ready to give a 30-second operational definition if called upon."
+                "Step 1 (News Scan): Review the airport technology and innovation headlines with your partner.",
+                "Step 2 (Catch-Up Recall): Take turns quizzing each other on the 4 Session 1 operational distinctions (Apron vs Ramp, Slot vs Schedule, De-icing vs Anti-icing).",
+                "Step 3 (Verification): Click 'Reveal Answer' to check your technical precision. Be ready to give a 30-second operational definition if called upon."
               ],
               "deliverable": "Deliver a 30-second operational distinction for one pair of airfield terms during teacher check.",
               "teacherNotes": "Target confusing spatial terminology. Ask: 'Where does ATC ground control authority end and apron management begin?'"
@@ -33380,13 +33372,12 @@ const COURSE_DATA = {
                 }
               ],
               "modeBadges": [" Sequential Flow Tracing",
-                "⏱️ 8 min pairs + 12 min class discussion",
                 "️ Passenger Facilitation",
                 " Bottleneck Identification"],
               "instructions": [
-                "Step 1 (Touchpoint Tracing - 4 mins): Trace an international passenger's sequential movement across all 5 concourse touchpoints (Landside Curb to Departure Gate).",
-                "Step 2 (Dilemma Debate - 6 mins): Analyze Facilitation Dilemma 01 (Biometric E-Gates) and Dilemma 02 (Baggage Drop). Formulate your personal stance using the 1–5 scale.",
-                "Step 3 (Mitigation Briefing - 5 mins): In pairs, formulate 2 concrete operational solutions to mitigate peak-hour security queue bottlenecks."
+                "Step 1 (Touchpoint Tracing): Trace an international passenger's sequential movement across all 5 concourse touchpoints (Landside Curb to Departure Gate).",
+                "Step 2 (Dilemma Debate): Analyze Facilitation Dilemma 01 (Biometric E-Gates) and Dilemma 02 (Baggage Drop). Formulate your personal stance using the 1–5 scale.",
+                "Step 3 (Mitigation Briefing): In pairs, formulate 2 concrete operational solutions to mitigate peak-hour security queue bottlenecks."
               ],
               "deliverable": "Verbal presentation of the 5-step flow sequence and your recommended bottleneck solution.",
               "teacherNotes": "Check for correct passive voice ('luggage is screened', 'passports are checked'). Emphasize ICAO Annex 9 facilitation principles."
@@ -33471,13 +33462,12 @@ const COURSE_DATA = {
                 ]
               },
               "modeBadges": [" Spatial Precision Workshop",
-                "⏱️ 10 min exercise + 15 min class review",
                 "️ Airfield Prepositions",
                 " Positional Clarity"],
               "instructions": [
                 "Step 1 (Rule Review): Study the 4 preposition categories (Position, Movement/Direction, Relative Location, Aerodrome Proximity).",
-                "Step 2 (Interactive Challenge - 8 mins): Complete the 4 airfield spatial scenarios individually, selecting the exact preposition required by ICAO standards.",
-                "Step 3 (Peer Rationale Check - 7 mins): Click 'Verify Rationale' to review the safety justification. Explain why ambiguous prepositions cause runway incursions."
+                "Step 2 (Interactive Challenge): Complete the 4 airfield spatial scenarios individually, selecting the exact preposition required by ICAO standards.",
+                "Step 3 (Peer Rationale Check): Click 'Verify Rationale' to review the safety justification. Explain why ambiguous prepositions cause runway incursions."
               ],
               "deliverable": "100% correct score on the preposition scenarios and spoken justification of the safety risk.",
               "teacherNotes": "Emphasize ICAO standard phraseology: 'hold short of' vs 'stop at', 'vacate via' vs 'exit on'. Highlight runway incursion accidents caused by preposition ambiguity."
@@ -33520,15 +33510,14 @@ const COURSE_DATA = {
                   ]
                 }
               ],
-              "task": "Conduct a 4-minute spoken VHF radio exchange and de-escalation role-play. Focus on spatial precision, professional composure, and clear prepositions. Then swap roles.",
+              "task": "Conduct a spoken VHF radio exchange and de-escalation role-play. Focus on spatial precision, professional composure, and clear prepositions, then swap roles.",
               "modeBadges": [" Safety Incident Case Study",
-                "⏱️ 10 min analysis + 15 min briefing",
                 " Unauthorized Access",
                 " Corrective Protocol"],
               "instructions": [
-                "Step 1 (Incident Dissection - 4 mins): Read the unauthorized apron access scenario: Gate B12 door breach and Stand 4 ramp security alert.",
-                "Step 2 (Role-Play Prep - 6 mins): Partner A takes the Operations Trainee role; Partner B takes the Ramp Lead role. Prepare your VHF radio statements using key phrases.",
-                "Step 3 (Simulation & De-Escalation - 8 mins): Conduct a 4-minute spoken radio exchange handling the incident professionally. Swap roles after 4 minutes."
+                "Step 1 (Incident Dissection): Read the unauthorized apron access scenario: Gate B12 door breach and Stand 4 ramp security alert.",
+                "Step 2 (Role-Play Prep): Partner A takes the Operations Trainee role; Partner B takes the Ramp Lead role. Prepare your VHF radio statements using key phrases.",
+                "Step 3 (Simulation & De-Escalation): Conduct a spoken radio exchange handling the incident professionally, then swap roles."
               ],
               "deliverable": "Deliver a 60-second verbal briefing outlining the root causes and your immediate corrective actions.",
               "teacherNotes": "Act as the Airport Operations Director receiving the incident briefing. Ask probing questions: 'What immediate actions were taken to safeguard the passenger from the active engine hazard on Stand 3?'"
@@ -33570,15 +33559,15 @@ const COURSE_DATA = {
                 "️ Taxiway Markings & Signs",
                 "️ Taxi Routing Briefing"],
               "instructions": [
-                "Step 1 (Markings Scan - 4 mins): Review the 4 visual guidance markings (Holding Position, Taxiway Centerline, Mandatory Signage, ILS Critical Boundary).",
-                "Step 2 (Model Study - 4 mins): Study the 60-Second Airfield Safety Briefing Model, paying attention to phonetic alphabet delivery and holding point clarity.",
-                "Step 3 (Spoken Handover Practice - 7 mins): Deliver an oral safety briefing to your partner describing a safe taxi route from Stand 14 to Runway 24L."
+                "Step 1 (Markings Scan): Review the 4 visual guidance markings (Holding Position, Taxiway Centerline, Mandatory Signage, ILS Critical Boundary).",
+                "Step 2 (Model Study): Study the 60-Second Airfield Safety Briefing Model, paying attention to phonetic alphabet delivery and holding point clarity.",
+                "Step 3 (Spoken Handover Practice): Deliver an oral safety briefing to your partner describing a safe taxi route from Stand 14 to Runway 24L."
               ],
               "deliverable": "Flawless read-back of the assigned taxi route with exact pronunciation of phonetic alphabet and taxiway designations.",
               "teacherNotes": "Strictly enforce readback rules: runway designators, hold short instructions, and altimeter settings must be read back verbatim."
             },
             "closingReview": {
-              "title": "Activity 6: 10-Minute Vocabulary Review, Pronunciation & Class Wrap-Up",
+              "title": "Activity 6: Vocabulary Review, Pronunciation & Class Wrap-Up",
               "summary": "Consolidate today's 30 technical vocabulary terms, practice syllable stress, and update your personal English learning portfolio.",
               "reviewPrompts": [
                 {
@@ -33595,13 +33584,12 @@ const COURSE_DATA = {
                 }
               ],
               "modeBadges": [" Rapid Vocabulary Drill",
-                "⏱️ 5 min quiz + 5 min reflection",
                 "️ Phonetic Precision",
                 " Self-Assessment Log"],
               "instructions": [
-                "Step 1 (Review Prompts - 4 mins): Work through the 3 closing steps: Self-Check Quiz, Flashcard Review, and Audio Drill.",
-                "Step 2 (Phonetic Challenge - 3 mins): Practice aloud the standard ICAO spelling alphabet for all aerodrome designators (Alpha, Bravo, Charlie...).",
-                "Step 3 (Digital Log - 3 mins): Open the Revision tab and mark your mastered terms for Session 2."
+                "Step 1 (Review Prompts): Work through the 3 closing steps: Self-Check Quiz, Flashcard Review, and Audio Drill.",
+                "Step 2 (Phonetic Challenge): Practice aloud the standard ICAO spelling alphabet for all aerodrome designators (Alpha, Bravo, Charlie...).",
+                "Step 3 (Digital Log): Open the Revision tab and mark your mastered terms for Session 2."
               ],
               "deliverable": "Spoken definition of 3 random aerodrome markings terms and completion of the session reflection.",
               "teacherNotes": "Conduct a rapid whole-class choral drill on high-risk pronunciation items: 'holding position', 'threshold', 'displaced', 'incursion'."

@@ -1,3 +1,8 @@
+> [!CAUTION]
+> **LOCAL V2 SANDBOX ONLY — DO NOT PUSH TO GITHUB OR TOUCH PRODUCTION FOLDERS**
+> This copy lives in `/Users/philparris/Documents/ENAC_V2/` with all `.git` metadata stripped.
+> Never initialize Git, never push to GitHub, and never modify `/Users/philparris/Documents/GSEA_*` from this sandbox.
+
 # ENAC GSEA English Semester 1 — AI Agent Guidelines & Architecture Rules
 
 This repository houses the official **Semester 1 English Learning Portal and SCORM 1.2 Package** for ENAC (École Nationale de l'Aviation Civile). It serves as both the live learning interface for students and a reusable template platform for future cohorts and semesters.
@@ -15,7 +20,7 @@ These rules apply across all cohorts and must be strictly maintained during any 
 
 ### B. Dual-File Admin Hub Synchronization
 Course administration (student lists, teacher assignments, weekly schedules, and Formative Evaluation rotas) exists in **two interfaces**:
-1. **In-Deck Slide-Over Drawer**: Embedded in `index.html` (triggered via Card 07).
+1. **Inline Admin Workspace**: Embedded in `index.html` (triggered via Card 07 inside `.content-panel`).
 2. **Standalone Admin Portal**: Located in `admin.html`.
 
 > **CRITICAL RULE**: Whenever changes are made to timetables, session dates, room allocations, student pairings, or teacher assignments, both `index.html` and `admin.html` **must** be updated simultaneously to maintain complete parity.
@@ -216,7 +221,7 @@ Course administration (student lists, teacher assignments, weekly schedules, and
   5. *Classroom Timings & Teacher Autonomy (Rule 1.Q)*: Detects and removes rigid minute breakdowns and timer emojis across the unified corpus (deck, overview lesson plan, and 7-page PDF).
   6. *Pairwork Viability & Student B Peer Checklist*: Ensures active listening checklists exist for speaking simulations across both deck and PDF.
   7. *Digital Worksheet & Action Bar Button Invariant*: Confirms local storage textareas (`window.saveLessonNote`), and strictly enforces the canonical action bar PDF button styling:
-     - Class: `inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 border border-blue-700 shadow-xs transition-all cursor-pointer shrink-0`
+     - Class: `inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-white bg-[#009FE3] hover:bg-[#0284c7] transition-colors cursor-pointer w-fit shrink-0`
      - Label: `<span>Lesson Worksheet (PDF)</span>`
      - Trailing arrow: `<span aria-hidden="true">&rarr;</span>`
      - Link targets: `target="_blank" rel="noopener noreferrer"` (without `download` attribute).
@@ -274,7 +279,7 @@ Course administration (student lists, teacher assignments, weekly schedules, and
 - **The 60–30–10 Palette Discipline**:
   - **60% Neutral Canvas**: Clean white (`bg-white`) and deep cockpit slate/navy (`bg-[#0f172a]` / `bg-[#1e293b]`).
   - **30% Structure**: Neutral slate grays for borders (`border-slate-200`), text hierarchy (`text-slate-900` / `text-slate-600`), and secondary cards (`bg-slate-50/80 border-slate-200/80`).
-  - **10% Brand Accent**: **Aviation Amber / Gold** (`amber-400` / `amber-500`) serves as the single authoritative brand highlight (active tabs, category badges, key operational signposts, and focus indicators).
+  - **10% Brand Accent**: **ENAC Sky Blue** (`#009FE3` / `#0284c7`) serves as the single authoritative brand highlight across all tracks and modules (see `../V2_DESIGN_SYSTEM_RULES.md`).
   - **Functional Semantic Exceptions**: Muted Rose/Red is strictly reserved for genuine emergency incidents or critical errors (e.g., active runway evacuations); Emerald is strictly reserved for live system connectivity/pass indicators. Never introduce arbitrary decorative pastels (random teals, purples, or loud background fills).
 - **Icon & Emoji Discipline (Zero Decorative Emojis in Headings)**:
   - Do NOT clutter section titles, card headings, or buttons with decorative multi-color emojis (e.g., never use `📌`, `🎬`, `📁`, `💬`, `🔴`, `⚠️` in titles).
@@ -282,13 +287,13 @@ Course administration (student lists, teacher assignments, weekly schedules, and
   - Where icons are functional (external link `↗`, video indicators, search), use subtle monochrome SVG icons matching the text color, never toy-like multi-color emojis.
 - **Harmonized Card Archetypes (No Loud Pastel Fills)**:
   - Important notices, teaching notes, and discussion prompt boxes must NOT use full bright pastel fills (e.g., avoid full-bleed `bg-amber-50/90 border-amber-200`).
-  - Standardize callouts to crisp white/slate cards with an understated **3px or 4px solid amber left-rail accent border** (`bg-white border border-slate-200 border-l-4 border-l-amber-400 shadow-2xs`).
+  - Standardize callouts to crisp flat white/slate cards (`bg-white border border-slate-200 rounded-none`, zero drop shadows) with ENAC Sky Blue (`#009FE3`) top/accent highlights where needed per `../V2_DESIGN_SYSTEM_RULES.md`.
 
 ---
 
-### AA. Drawer Geometry & Bottom-Center Fullscreen Controller Invariant (Quad-Project Permanent Invariant)
-- **Slide-Over Drawer Standard**: All slide-over drawers across all four portals (`index.html` drawers, admin hubs, and grading panels) must strictly use `max-w-4xl 2xl:max-w-6xl` for consistent horizontal reach and readability across desktop displays, with backdrop layer `z-40` and drawer panel `z-50`.
-- **Fullscreen Controller Standard**: All four portals feature a floating bottom-center fullscreen toggle button (`fixed bottom-4 left-1/2 -translate-x-1/2 z-30`), discreet styling, and automatic Escape key listener to exit fullscreen mode cleanly.
+### AA. Inline Workspace & Footer Fullscreen Standard (Quad-Project Permanent Invariant)
+- **Inline Workspace Standard**: Resource and Portfolio workspaces render inline inside `.content-panel` (no slide-over drawers, no dimmed backdrops), exposing the simplified 3-tab lesson strip (`Lesson Content`, `Vocabulary`, `Additional Materials`).
+- **Fullscreen Controller Standard**: All portals feature a compact fullscreen toggle button inside the bottom status footer with an automatic `Escape` key listener to exit fullscreen mode cleanly.
 
 ---
 
@@ -338,9 +343,9 @@ Course administration (student lists, teacher assignments, weekly schedules, and
 
 ---
 
-### AG. Drawer Tab Typography & Zero Emoji Clutter Invariant (Quad-Project Permanent Invariant)
-- **Zero Decorative Emojis or Flags in Drawer Tabs**: All slide-over drawer and modal navigation tab strips must strictly use clean, authoritative text labels without novelty emojis, flags, or icons (e.g. `Student Guide`, `Objectives (EN)`, `Objectives (FR)`, `Portfolio Summary`, `FE1 Quick-Prep`, `GSEA 2027 Refonte`).
-- **Cockpit Typography Standard**: Drawer tab navigation must maintain uniform text sizing (`text-xs font-bold`), equal vertical rhythm, and compact horizontal density to prevent line wrapping and horizontal scroll clutter across desktop and mobile devices.
+### AG. Inline Workspace Tab Typography & Zero Emoji Clutter Invariant (Quad-Project Permanent Invariant)
+- **Zero Decorative Emojis or Flags in Workspace Tabs**: All inline workspace tab strips must strictly use clean, authoritative text labels without novelty emojis, flags, or icons (e.g. `Lesson Content`, `Vocabulary`, `Additional Materials`, `Student Guide`, `Objectives (EN)`, `Objectives (FR)`, `Portfolio Summary`, `FE1 Quick-Prep`, `GSEA 2027 Refonte`).
+- **Cockpit Typography Standard**: Inline workspace tab navigation uses flat `#009FE3` underline tabs (`pb-2 border-b-2`, `text-xs font-medium` / `font-semibold` active), equal vertical rhythm, and compact horizontal density to prevent line wrapping across desktop and mobile devices.
 
 ---
 
@@ -353,7 +358,7 @@ Course administration (student lists, teacher assignments, weekly schedules, and
   - Subtle pastel background tints (e.g. `bg-amber-50/70`, `bg-sky-50/70`, `bg-emerald-50/70`, `bg-slate-50/80`) with soft matching borders (`border-amber-200/80`, `border-sky-200/80`, `border-emerald-200/80`, `border-slate-200/90`) are fully authorized, protected, and encouraged to provide clear visual separation between pedagogical stages, speaking roles, and activity zones.
   - Visual structure and hierarchy rely on clean border styling, soft pastel zoning, and generous whitespace rather than decorative icons or toy emojis.
 - **Card Accent Rails & Badge Hierarchy**:
-  - Dashboards, noticeboards, and multi-card feeds maintain the 2-tone accent discipline: neutral Slate rails (`border-l-4 border-l-slate-300` / `border-l-slate-400`) for standard information cards, and the Amber rail (`border-l-4 border-l-amber-400`) strictly reserved for the active focal point.
+  - Dashboards, noticeboards, and multi-card feeds use flat `1px` `rounded-none` borders (`border border-slate-200`) with `border-t-2 border-t-[#009FE3]` focal highlights where needed.
   - Eyebrows, category headers, and day/topic tags must strictly use neutral monospace pill badges (`bg-slate-100 text-slate-700 border border-slate-200 font-mono text-[10px] uppercase tracking-wider`).
 
 ---
@@ -369,8 +374,8 @@ Course administration (student lists, teacher assignments, weekly schedules, and
 
 ### AJ. Uniform Card Chassis & Badge-Driven Hierarchy Invariant (Quad-Project Permanent Invariant)
 - **Zero Asymmetric Left Borders**: Never use `border-l-4` or heavy vertical left-stripe accents on cards, announcements, quick-jump tiles, or callout containers. This eliminates the "zebra bar" distortion and asymmetric corner taper across grids.
-- **Uniform 1px Chassis**: All cards, announcements, and quick-navigation tiles must share a balanced, uniform 1px slate frame (`border border-slate-200/90 bg-white shadow-2xs`).
-- **Badge-Driven Status**: Status hierarchy, activity states, and track tagging are indicated exclusively by structured micro-badges/pills (`bg-amber-100 text-amber-900 border border-amber-300/60 font-mono` for active items; `bg-slate-100 text-slate-700 border border-slate-200 font-mono` for standard items).
+- **Uniform 1px Chassis**: All cards, announcements, and quick-navigation tiles must share a balanced, uniform 1px slate frame (`border border-slate-200 bg-white rounded-none`, zero drop shadows).
+- **Badge-Driven Status**: Status hierarchy, activity states, and track tagging are indicated exclusively by structured micro-badges/pills (`bg-sky-50 text-[#0284c7] border border-sky-200 font-mono` for active items; `bg-slate-100 text-slate-700 border border-slate-200 font-mono` for standard items).
 
 ---
 
@@ -446,3 +451,14 @@ When onboarding a new cohort or scaling up from 2 groups to 3 groups (Group A, G
 3. **Validate & Build**:
    - Run `npm run package` to ensure Tailwind styles and asset manifests remain 100% verified.
 
+
+---
+
+## 4. Classroom Dynamism, Session Variation & Natural Register (V2 Pedagogical Standard)
+
+*(Applies to Semester 1 Modules 2–3, and all modules in Semesters 2 & 3 — see `../V2_DESIGN_SYSTEM_RULES.md` Section 7.)*
+
+- **Movement & Board Work:** Every 2-hour session must include at least one active movement or whiteboard task (board sketching & labeling, stand-up mingle/speed-briefings, rotating stations, corner debates, or live team simulations).
+- **Discussion-First Energy:** Keep written drills compact and feeding directly into spoken discussion, negotiation, and peer challenge.
+- **Session-to-Session Variation:** Do not repeat the same activity sequence or game mechanic in consecutive sessions within a module.
+- **Natural, Non-Academic Register:** Write lesson plans, instructions, and PDFs in natural everyday B1/B2 English — contractions (*it's, don't, you'll*) and everyday phrasal verbs (*run through, set up, figure out, back up*) are encouraged, with essential aviation terms explained simply in context.

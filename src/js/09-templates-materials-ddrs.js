@@ -34,7 +34,7 @@
       if (isGrid) {
         innerContent = `
           <!-- Real-Time Search & Scope Controls -->
-          <div class="p-3 bg-white border border-slate-200 rounded-xl shadow-xs space-y-2.5">
+          <div class="p-3 bg-white border border-slate-200 rounded-none space-y-2.5">
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
               
               <!-- Search Input -->
@@ -42,7 +42,7 @@
                 <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
                 </div>
-                <input type="text" id="vocab-search-input" value="${modalState.vocabSearch || ''}" oninput="window.filterVocabCards(this.value)" placeholder="Search ${activeTerms.length} terms or definitions in real-time..." class="w-full pl-9 pr-8 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white text-slate-800 placeholder-slate-400">
+                <input type="text" id="vocab-search-input" value="${modalState.vocabSearch || ''}" oninput="window.filterVocabCards(this.value)" placeholder="Search ${activeTerms.length} terms or definitions in real-time..." class="w-full pl-9 pr-8 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white text-slate-800 placeholder-slate-400">
                 ${modalState.vocabSearch ? `
                   <button type="button" onclick="window.clearVocabSearch()" class="absolute inset-y-0 right-0 pr-2.5 flex items-center text-slate-400 hover:text-slate-600 cursor-pointer" title="Clear search">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -52,9 +52,9 @@
 
               <!-- Scope Toggle (This Session vs All Module 1) -->
               <div class="flex items-center gap-2 shrink-0">
-                <div class="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-100 text-[11px] font-bold select-none">
-                  <button type="button" onclick="window.setVocabScope('session')" class="px-2.5 py-1 rounded-md transition-all cursor-pointer ${modalState.vocabScope !== 'module' ? 'bg-white shadow-xs text-blue-600' : 'text-slate-500 hover:text-slate-800'}">This Session (${sessionTerms.length})</button>
-                  <button type="button" onclick="window.setVocabScope('module')" class="px-2.5 py-1 rounded-md transition-all cursor-pointer ${modalState.vocabScope === 'module' ? 'bg-white shadow-xs text-blue-600' : 'text-slate-500 hover:text-slate-800'}">Module 1 (${moduleTerms.length})</button>
+                <div class="inline-flex rounded-none border border-slate-200 p-0.5 bg-slate-100 text-[11px] font-bold select-none">
+                  <button type="button" onclick="window.setVocabScope('session')" class="px-2.5 py-1 rounded-none transition-all cursor-pointer ${modalState.vocabScope !=='module'?'bg-white text-blue-600':'text-slate-500 hover:text-slate-800'}">This Session (${sessionTerms.length})</button>
+                  <button type="button" onclick="window.setVocabScope('module')" class="px-2.5 py-1 rounded-none transition-all cursor-pointer ${modalState.vocabScope ==='module'?'bg-white text-blue-600':'text-slate-500 hover:text-slate-800'}">Module 1 (${moduleTerms.length})</button>
                 </div>
                 <span id="vocab-match-count" class="text-[11px] font-mono text-slate-500 hidden sm:inline shrink-0">${activeTerms.length} terms</span>
               </div>
@@ -63,10 +63,10 @@
           </div>
 
           <!-- Empty Search State -->
-          <div id="vocab-empty-banner" class="hidden p-8 bg-white border border-slate-200 rounded-xl text-center text-slate-500 text-xs space-y-2">
+          <div id="vocab-empty-banner" class="hidden p-8 bg-white border border-slate-200 rounded-none text-center text-slate-500 text-xs space-y-2">
             <svg class="w-8 h-8 mx-auto text-slate-300" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/><path stroke-linecap="round" d="M9 11h4"/></svg>
             <p>No vocabulary terms found matching your search.</p>
-            <button type="button" onclick="window.clearVocabSearch()" class="px-3 py-1 text-xs font-bold bg-blue-50 text-blue-600 hover:bg-blue-100 rounded-md transition-all cursor-pointer">Clear Search Filter</button>
+            <button type="button" onclick="window.clearVocabSearch()" class="px-3 py-1 text-xs font-bold bg-blue-50 text-blue-600 hover:bg-blue-100 rounded-none transition-all cursor-pointer">Clear Search Filter</button>
           </div>
 
           <!-- Cards Grid -->
@@ -78,20 +78,20 @@
               const defLower = termDef.toLowerCase();
               const matches = !currentSearch || termLower.includes(currentSearch) || defLower.includes(currentSearch);
               return `
-                <div class="vocab-card bg-white border ${isMastered ? 'border-emerald-300 ring-1 ring-emerald-200' : 'border-slate-200'} rounded-xl p-3 flex flex-col justify-between shadow-xs transition-all ${matches ? '' : 'hidden'}" data-term="${termLower.replace(/"/g, '&quot;')}" data-def="${defLower.replace(/"/g, '&quot;')}">
+                <div class="vocab-card bg-white border ${isMastered ?'border-emerald-300 ring-1 ring-emerald-200':'border-slate-200'} rounded-none p-3 flex flex-col justify-between transition-all ${matches ?'':'hidden'}" data-term="${termLower.replace(/"/g, '&quot;')}" data-def="${defLower.replace(/"/g, '&quot;')}">
                   <div>
                     <div class="flex items-center justify-between pb-1.5 border-b border-slate-100 gap-1.5">
                       <div class="flex items-center gap-1.5 truncate">
                         <button type="button" onclick="speakWord('${t.term.replace(/'/g, "\\'")}')" title="Pronounce word" class="hover:scale-110 active:scale-95 transition-all text-slate-400 hover:text-slate-700 cursor-pointer flex items-center justify-center"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg></button>
                         <h4 class="text-xs sm:text-sm font-bold text-slate-800 truncate">${t.term}</h4>
                       </div>
-                      <span class="text-white text-[10px] font-bold px-1.5 py-0.5 rounded shrink-0 shadow-xs" style="background-color: ${theme.accent};">${modalState.vocabScope === 'module' ? `S${t.sessionNum} • ${t.num}` : t.num}</span>
+                      <span class="text-white text-[10px] font-bold px-1.5 py-0.5 rounded-none shrink-0" style="background-color: ${theme.accent};">${modalState.vocabScope === 'module' ? `S${t.sessionNum} • ${t.num}` : t.num}</span>
                     </div>
                     <p class="text-[11px] text-slate-600 leading-relaxed pt-2">${termDef}</p>
                   </div>
                   <div class="pt-2 mt-2 border-t border-slate-100 flex items-center justify-between text-[11px]">
                     <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-600 hover:text-slate-900 select-none">
-                      <input type="checkbox" ${isMastered ? 'checked' : ''} onchange="handleMasteredToggle('${t.term.replace(/'/g, "\\'")}')" class="rounded text-emerald-600 focus:ring-emerald-500 cursor-pointer">
+                      <input type="checkbox" ${isMastered ? 'checked' : ''} onchange="handleMasteredToggle('${t.term.replace(/'/g, "\\'")}')" class="rounded-none text-emerald-600 focus:ring-emerald-500 cursor-pointer">
                       <span>${isMastered ? 'Mastered ✓' : 'Mark Learned'}</span>
                     </label>
                   </div>
@@ -104,25 +104,25 @@
         // Flashcard Trainer View (Always uses current session terms)
         const terms = sessionTerms;
         if (terms.length === 0) {
-          innerContent = `<div class="p-4 bg-white rounded-xl text-center text-slate-500 text-xs">No terms available.</div>`;
+          innerContent = `<div class="p-4 bg-white rounded-none text-center text-slate-500 text-xs">No terms available.</div>`;
         } else {
           const currentTerm = terms[modalState.flashcardIdx] || terms[0];
           const isMastered = masteredList.includes(currentTerm.term);
           innerContent = `
             <div class="flex flex-col items-center gap-4 py-2">
               <div class="w-full max-w-xl h-64 flashcard-perspective cursor-pointer select-none" onclick="toggleFlashcardFlip()">
-                <div id="flashcard-inner" class="flashcard-inner ${modalState.flashcardFlipped ? 'flipped' : ''}">
+                <div id="flashcard-inner" class="flashcard-inner ${modalState.flashcardFlipped ?'flipped':''}">
                   
                   <!-- Front Side -->
-                  <div class="flashcard-front bg-white border border-slate-200 rounded-2xl shadow-lg p-6 flex flex-col justify-between items-center text-center">
+                  <div class="flashcard-front bg-white border border-slate-200 rounded-none p-6 flex flex-col justify-between items-center text-center">
                     <div class="w-full flex justify-between items-center text-xs text-slate-400 font-mono">
                       <span>Card ${modalState.flashcardIdx + 1} of ${terms.length}</span>
-                      <span class="px-2 py-0.5 rounded text-white font-bold" style="background-color: ${theme.accent};">0${currentTerm.num}</span>
+                      <span class="px-2 py-0.5 rounded-none text-white font-bold" style="background-color: ${theme.accent};">0${currentTerm.num}</span>
                     </div>
                     
                     <div class="space-y-2 my-auto">
-                      <h3 class="text-2xl font-black text-slate-800 tracking-tight">${currentTerm.term}</h3>
-                      <button type="button" onclick="event.stopPropagation(); speakWord('${currentTerm.term.replace(/'/g, "\\'")}')" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all cursor-pointer">
+                      <h3 class="text-2xl font-bold text-slate-800 tracking-tight">${currentTerm.term}</h3>
+                      <button type="button" onclick="event.stopPropagation(); speakWord('${currentTerm.term.replace(/'/g, "\\'")}')" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-none text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all cursor-pointer">
                         <span>Pronounce</span>
                       </button>
                     </div>
@@ -133,10 +133,10 @@
                   </div>
 
                   <!-- Back Side -->
-                  <div class="flashcard-back bg-slate-900 border border-slate-800 text-white rounded-2xl shadow-lg p-6 flex flex-col justify-between items-center text-center">
+                  <div class="flashcard-back bg-slate-900 border border-slate-800 text-white rounded-none p-6 flex flex-col justify-between items-center text-center">
                     <div class="w-full flex justify-between items-center text-xs text-slate-400 font-mono">
                       <span class="text-slate-300 font-bold">${currentTerm.term}</span>
-                      <span class="px-2 py-0.5 rounded bg-white/20 text-white font-bold">Definition</span>
+                      <span class="px-2 py-0.5 rounded-none bg-white/20 text-white font-bold">Definition</span>
                     </div>
 
                     <div class="my-auto px-2">
@@ -153,15 +153,15 @@
 
               <!-- Flashcard Navigation Controls -->
               <div class="w-full max-w-xl flex items-center justify-between gap-3">
-                <button type="button" onclick="prevFlashcard()" ${modalState.flashcardIdx === 0 ? 'disabled' : ''} class="px-3.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-30 disabled:cursor-not-allowed text-xs font-bold text-slate-700 transition-all cursor-pointer">
+                <button type="button" onclick="prevFlashcard()" ${modalState.flashcardIdx === 0 ? 'disabled' : ''} class="px-3.5 py-1.5 rounded-none border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-30 disabled:cursor-not-allowed text-xs font-bold text-slate-700 transition-all cursor-pointer">
                   ← Prev
                 </button>
                 <div class="flex items-center gap-2">
-                  <button type="button" onclick="handleMasteredToggle('${currentTerm.term.replace(/'/g, "\\'")}')" class="px-4 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${isMastered ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300'}">
+                  <button type="button" onclick="handleMasteredToggle('${currentTerm.term.replace(/'/g, "\\'")}')" class="px-4 py-1.5 rounded-none text-xs font-bold transition-all cursor-pointer ${isMastered ?'bg-emerald-600 hover:bg-emerald-700 text-white':'bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300'}">
                     ${isMastered ? '✓ Mastered' : '+ Mark Mastered'}
                   </button>
                 </div>
-                <button type="button" onclick="nextFlashcard()" ${modalState.flashcardIdx === terms.length - 1 ? 'disabled' : ''} class="px-3.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-30 disabled:cursor-not-allowed text-xs font-bold text-slate-700 transition-all cursor-pointer">
+                <button type="button" onclick="nextFlashcard()" ${modalState.flashcardIdx === terms.length - 1 ? 'disabled' : ''} class="px-3.5 py-1.5 rounded-none border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-30 disabled:cursor-not-allowed text-xs font-bold text-slate-700 transition-all cursor-pointer">
                   Next →
                 </button>
               </div>
@@ -172,21 +172,21 @@
 
       bodyEl.innerHTML = `
         <div class="space-y-4">
-          <div class="p-3.5 bg-white border border-slate-200 rounded-xl shadow-xs flex flex-wrap items-center justify-between gap-3">
+          <div class="p-3.5 bg-white border border-slate-200 rounded-none flex flex-wrap items-center justify-between gap-3">
             <div>
               <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Curriculum Vocabulary (${sessionTerms.length} Terms)</span>
               <div class="flex items-center gap-2 mt-0.5">
                 <span class="text-xs font-semibold text-slate-700">${masteredList.length} of ${sessionTerms.length} mastered</span>
-                <div class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden">
-                  <div class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: ${(masteredList.length / (sessionTerms.length || 1)) * 100}%"></div>
+                <div class="w-24 h-2 bg-slate-200 rounded-none overflow-hidden">
+                  <div class="h-full bg-emerald-500 rounded-none transition-all duration-300" style="width: ${(masteredList.length / (sessionTerms.length || 1)) * 100}%"></div>
                 </div>
               </div>
             </div>
 
             <!-- View Mode Switch -->
-            <div class="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-100 text-xs font-bold select-none">
-              <button type="button" onclick="setFlashcardMode('grid')" class="px-3 py-1 rounded-md transition-all cursor-pointer ${isGrid ? 'bg-white shadow-xs text-slate-900' : 'text-slate-500 hover:text-slate-800'}">Full List</button>
-              <button type="button" onclick="setFlashcardMode('flashcards')" class="px-3 py-1 rounded-md transition-all cursor-pointer ${!isGrid ? 'bg-white shadow-xs text-slate-900' : 'text-slate-500 hover:text-slate-800'}">Flashcards</button>
+            <div class="inline-flex rounded-none border border-slate-200 p-0.5 bg-slate-100 text-xs font-bold select-none">
+              <button type="button" onclick="setFlashcardMode('grid')" class="px-3 py-1 rounded-none transition-all cursor-pointer ${isGrid ?'bg-white text-slate-900':'text-slate-500 hover:text-slate-800'}">Full List</button>
+              <button type="button" onclick="setFlashcardMode('flashcards')" class="px-3 py-1 rounded-none transition-all cursor-pointer ${!isGrid ?'bg-white text-slate-900':'text-slate-500 hover:text-slate-800'}">Flashcards</button>
             </div>
           </div>
 
@@ -239,7 +239,7 @@
           <div>
             <div class="flex items-center justify-between pb-2 mb-3 border-b border-slate-200">
               <div class="flex items-center gap-2">
-                <span class="text-white text-[10px] font-black px-2 py-0.5 rounded shadow-xs" style="background-color: ${theme.primary};">01</span>
+                <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">01</span>
                 <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700">Video Viewers &amp; Analysis (${vids.length})</h3>
               </div>
               <span class="text-[11px] text-slate-500">Subtitled on YouTube</span>
@@ -251,13 +251,13 @@
                 const embedUrl = v.embedUrl || (v.videoId ? `https://www.youtube-nocookie.com/embed/${v.videoId}` : '');
                 const caption = v.caption || v.summary || '';
                 return `
-                <div class="bg-white border border-slate-200 rounded-xl p-3 flex flex-col justify-between shadow-xs">
+                <div class="bg-white border border-slate-200 rounded-none p-3 flex flex-col justify-between">
                   <div>
                     <div class="flex items-center justify-between gap-1 pb-1.5 border-b border-slate-100 text-xs">
                       <span class="font-bold text-slate-800 truncate" title="${title}">Video ${i + 1}: ${title.replace(/^Video \d+:\s*/, '')}</span>
-                      <a href="${watchUrl}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-bold text-rose-700 bg-rose-50 border border-rose-200 hover:bg-rose-100 px-2 py-0.5 rounded-full shrink-0 no-underline transition-all">Watch ↗</a>
+                      <a href="${watchUrl}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-bold text-rose-700 bg-rose-50 border border-rose-200 hover:bg-rose-100 px-2 py-0.5 rounded-none shrink-0 no-underline transition-all">Watch ↗</a>
                     </div>
-                    <div class="aspect-video w-full my-2 bg-slate-900 rounded-lg overflow-hidden border border-slate-200">
+                    <div class="aspect-video w-full my-2 bg-slate-900 rounded-none overflow-hidden border border-slate-200">
                       ${embedUrl ? `<iframe class="w-full h-full" src="${embedUrl}" title="${title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>` : `
                         <div class="w-full h-full flex flex-col items-center justify-center p-4 text-center text-slate-300 space-y-1.5">
                           <svg width="28" height="28" fill="currentColor" class="text-rose-500" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
@@ -278,7 +278,7 @@
             <div>
               <div class="flex items-center justify-between pb-2 mb-3 border-b border-slate-200">
                 <div class="flex items-center gap-2">
-                  <span class="text-white text-[10px] font-black px-2 py-0.5 rounded shadow-xs" style="background-color: ${theme.primary};">02</span>
+                  <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">02</span>
                   <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700">Featured News &amp; Current Affairs (${articles.length})</h3>
                 </div>
                 <span class="text-[11px] text-slate-500">Industry Reports &amp; Case Studies</span>
@@ -292,18 +292,18 @@
                   const readTime = a.readTime || 'Estimated read: 4-5 mins';
                   const url = a.url || a.link || 'https://www.easa.europa.eu';
                   return `
-                  <article class="bg-white border border-slate-200 rounded-xl p-4 flex flex-col justify-between shadow-xs hover:border-slate-300 transition-all">
+                  <article class="bg-white border border-slate-200 rounded-none p-4 flex flex-col justify-between hover:border-slate-300 transition-all">
                     <div>
                       <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-100 text-xs">
                         <span class="font-bold text-[11px]" style="color: ${theme.primary};">${topic}</span>
-                        <span class="text-[10px] font-bold text-slate-400 bg-slate-100 px-2 py-0.5 rounded">${sourceTag}</span>
+                        <span class="text-[10px] font-bold text-slate-400 bg-slate-100 px-2 py-0.5 rounded-none">${sourceTag}</span>
                       </div>
                       <h4 class="text-xs sm:text-sm font-bold text-slate-800 leading-snug mt-2">${heading}</h4>
                       <p class="text-[11px] sm:text-xs text-slate-600 leading-relaxed mt-2">${snippet}</p>
                     </div>
                     <div class="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between text-xs">
                       <span class="text-[11px] text-slate-400">${readTime}</span>
-                      <button type="button" onclick="window.openArticleReader(modalState.sessionNum, ${idx})" class="inline-flex items-center gap-1.5 text-white font-bold text-xs px-3.5 py-1.5 rounded-lg shadow-xs hover:opacity-95 transition-all cursor-pointer" style="background-color: ${theme.primary};">
+                      <button type="button" onclick="window.openArticleReader(modalState.sessionNum, ${idx})" class="inline-flex items-center gap-1.5 text-white font-bold text-xs px-3.5 py-1.5 rounded-none hover:opacity-95 transition-all cursor-pointer" style="background-color: ${theme.primary};">
                         <span>Read Article</span>
                         <span>&rarr;</span>
                       </button>
@@ -319,14 +319,14 @@
             <div>
               <div class="flex items-center justify-between pb-2 mb-3 border-b border-slate-200">
                 <div class="flex items-center gap-2">
-                  <span class="text-white text-[10px] font-black px-2 py-0.5 rounded shadow-xs" style="background-color: ${theme.primary};">03</span>
+                  <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">03</span>
                   <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700">Curated Web Resources &amp; References (${res.length})</h3>
                 </div>
                 <span class="text-[11px] text-slate-500">Authoritative Industry Portals</span>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
                 ${res.map(r => `
-                  <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="p-3.5 bg-white border border-slate-200 hover:border-slate-300 rounded-xl shadow-xs transition-all flex flex-col justify-between group no-underline">
+                  <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="p-3.5 bg-white border border-slate-200 hover:border-slate-300 rounded-none transition-all flex flex-col justify-between group no-underline">
                     <div>
                       <div class="flex items-center justify-between text-[10px] font-bold text-slate-400">
                         <span class="truncate pr-1">${r.tag}</span>
@@ -347,20 +347,20 @@
 
           <!-- Section 4: Full Grammar Descriptions & Explanations -->
           ${grammar.formula ? `
-            <div class="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-xs space-y-4">
+            <div class="bg-white border border-slate-200 rounded-none p-4 sm:p-5 space-y-4">
               <!-- Header with Title & Level Badge -->
               <div class="flex items-center justify-between pb-3 border-b border-slate-100">
                 <div class="flex items-center gap-2">
-                  <span class="text-white text-[10px] font-black px-2 py-0.5 rounded shadow-xs" style="background-color: ${theme.primary};">04</span>
+                  <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">04</span>
                   <h3 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-800">${grammar.title || 'Grammar Focus'}</h3>
                 </div>
-                <span class="text-[10px] font-bold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full border border-amber-200">${grammar.badge || 'B1–B2 Grammar Focus'}</span>
+                <span class="text-[10px] font-bold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-none border border-amber-200">${grammar.badge || 'B1–B2 Grammar Focus'}</span>
               </div>
 
               <!-- Sentence Pattern Banner -->
-              <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 text-center space-y-1">
-                <div class="text-[10px] font-extrabold text-slate-500 uppercase tracking-wider">${grammar.patternTitle || 'Sentence Pattern'}</div>
-                <div class="font-mono font-extrabold text-xs sm:text-sm text-slate-900 leading-relaxed" style="color: ${theme.primary};">
+              <div class="bg-slate-50 border border-slate-200 rounded-none p-3 text-center space-y-1">
+                <div class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">${grammar.patternTitle || 'Sentence Pattern'}</div>
+                <div class="font-mono font-semibold text-xs sm:text-sm text-slate-900 leading-relaxed" style="color: ${theme.primary};">
                   ${grammar.formula}
                 </div>
               </div>
@@ -368,10 +368,10 @@
               <!-- Rules & Usage Breakdown -->
               ${grammar.rules && grammar.rules.length > 0 ? `
                 <div class="space-y-2 pt-1">
-                  <h4 class="text-xs font-extrabold text-slate-700 uppercase tracking-wider">${grammar.rulesTitle || 'When to Use It'}</h4>
+                  <h4 class="text-xs font-semibold text-slate-700 uppercase tracking-wider">${grammar.rulesTitle || 'When to Use It'}</h4>
                   <div class="space-y-2">
                     ${grammar.rules.map(rule => `
-                      <div class="p-2.5 rounded-lg bg-slate-50/70 border border-slate-200/80 text-xs text-slate-700 leading-relaxed">
+                      <div class="p-2.5 rounded-none bg-slate-50/70 border border-slate-200/80 text-xs text-slate-700 leading-relaxed">
                         ${rule}
                       </div>
                     `).join('')}
@@ -381,7 +381,7 @@
 
               <!-- Crucial TOEIC Trap Alert -->
               ${grammar.trap ? `
-                <div class="p-3.5 bg-amber-50/90 border border-amber-200 rounded-xl text-xs text-amber-900 leading-relaxed shadow-xs">
+                <div class="p-3.5 bg-amber-50/90 border border-amber-200 rounded-none text-xs text-amber-900 leading-relaxed">
                   ${grammar.trap}
                 </div>
               ` : ''}
@@ -389,11 +389,11 @@
               <!-- Authentic Workplace & Aviation Examples -->
               ${grammar.examples && grammar.examples.length > 0 ? `
                 <div class="space-y-2 pt-2 border-t border-slate-100">
-                  <h4 class="text-[10px] font-extrabold text-slate-500 uppercase tracking-wider">${grammar.examplesTitle || 'Workplace & Industry Examples'}</h4>
+                  <h4 class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">${grammar.examplesTitle || 'Workplace & Industry Examples'}</h4>
                   <div class="space-y-2">
                     ${grammar.examples.map(ex => `
-                      <div class="p-2.5 rounded-lg bg-emerald-50/50 border border-emerald-200/70 text-xs text-slate-800 flex items-start gap-2.5 leading-relaxed">
-                        <span class="font-black text-emerald-600 text-xs">✓</span>
+                      <div class="p-2.5 rounded-none bg-emerald-50/50 border border-emerald-200/70 text-xs text-slate-800 flex items-start gap-2.5 leading-relaxed">
+                        <span class="font-bold text-emerald-600 text-xs">✓</span>
                         <div>${ex}</div>
                       </div>
                     `).join('')}
@@ -464,14 +464,14 @@
       bodyEl.innerHTML = `
         <div class="space-y-4">
           <!-- Drill Control Bar & Question Stepper -->
-          <div class="p-4 bg-white border border-slate-200 rounded-xl shadow-xs space-y-3">
+          <div class="p-4 bg-white border border-slate-200 rounded-none space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
               <div>
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-500">${(sessionData.materials && sessionData.materials.quizTitle) || 'TOEIC Practice Test • Reading Part 5'}</span>
                 <div class="text-xs text-slate-500 mt-0.5">${(sessionData.materials && sessionData.materials.quizSubtitle) || 'Target pace: ~30 seconds per item'}</div>
               </div>
               <div class="flex items-center gap-2">
-                <span class="text-xs font-bold px-2.5 py-1 rounded-md ${answeredCount > 0 ? 'bg-slate-100 text-slate-700' : 'bg-slate-50 text-slate-400 border border-slate-200'}">
+                <span class="text-xs font-bold px-2.5 py-1 rounded-none ${answeredCount >0 ?'bg-slate-100 text-slate-700':'bg-slate-50 text-slate-400 border border-slate-200'}">
                   Score: ${correctCount} / ${totalQs}
                 </span>
                 <button type="button" onclick="resetToeicQuiz()" class="text-[11px] font-semibold text-slate-500 hover:text-slate-800 underline transition-colors cursor-pointer">
@@ -501,7 +501,7 @@
                 }
                 const ringClass = isCur ? 'ring-2 ring-offset-1 ring-slate-800 scale-105' : '';
                 return `
-                  <button type="button" onclick="jumpToeicQuestion(${idx})" class="px-3 py-1.5 rounded-lg border text-xs font-bold transition-all cursor-pointer ${btnStyle} ${ringClass}">
+                  <button type="button" onclick="jumpToeicQuestion(${idx})" class="px-3 py-1.5 rounded-none border text-xs font-bold transition-all cursor-pointer ${btnStyle} ${ringClass}">
                     ${indicator}
                   </button>
                 `;
@@ -510,11 +510,11 @@
           </div>
 
           <!-- Active Question Card -->
-          <div class="p-4 bg-white border border-slate-200 rounded-xl shadow-xs">
+          <div class="p-4 bg-white border border-slate-200 rounded-none">
             <div class="flex items-center justify-between text-xs text-slate-500 pb-2 border-b border-slate-100">
               <span class="font-bold text-slate-700 uppercase tracking-wider">Question ${currentIdx + 1} of ${totalQs}</span>
               ${isAnswered ? `
-                <span class="font-bold ${isCorrect ? 'text-emerald-600' : 'text-rose-600'}">
+                <span class="font-bold ${isCorrect ?'text-emerald-600':'text-rose-600'}">
                   ${isCorrect ? '✓ Correct' : '✗ Incorrect'}
                 </span>
               ` : `
@@ -538,7 +538,7 @@
                   }
                 }
                 return `
-                  <button type="button" onclick="handleToeicSelect('${opt.letter}')" ${isAnswered ? 'disabled' : ''} class="flex items-center gap-2 p-3 rounded-lg border text-left text-xs transition-all cursor-pointer ${optClass}">
+                  <button type="button" onclick="handleToeicSelect('${opt.letter}')" ${isAnswered ? 'disabled' : ''} class="flex items-center gap-2 p-3 rounded-none border text-left text-xs transition-all cursor-pointer ${optClass}">
                     <span class="font-bold text-slate-400">(${opt.letter})</span>
                     <span>${opt.text}</span>
                   </button>
@@ -549,9 +549,9 @@
 
           <!-- Answer Feedback & Analysis -->
           ${isAnswered ? `
-            <div class="p-4 bg-white border ${isCorrect ? 'border-emerald-200 bg-emerald-50/20' : 'border-amber-200 bg-amber-50/20'} rounded-xl shadow-xs space-y-3">
+            <div class="p-4 bg-white border ${isCorrect ?'border-emerald-200 bg-emerald-50/20':'border-amber-200 bg-amber-50/20'} rounded-none space-y-3">
               <div class="flex items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded text-xs font-extrabold ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                <span class="px-2.5 py-0.5 rounded-none text-xs font-semibold ${isCorrect ?'bg-emerald-100 text-emerald-800':'bg-rose-100 text-rose-800'}">
                   ${isCorrect ? '✓ Correct Answer: (' + currentQ.correctLetter + ') ' + currentQ.correctText : '✗ Incorrect • Correct Answer is (' + currentQ.correctLetter + ') ' + currentQ.correctText}
                 </span>
               </div>
@@ -559,31 +559,31 @@
                 <strong>${(sessionData.materials && sessionData.materials.quizTitle) ? 'Operational Analysis & Safety Rule:' : 'Grammar Rationale:'}</strong> ${currentQ.analysis}
               </p>
               ${currentQ.strategy ? `
-                <div class="p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs text-amber-900 leading-relaxed">
-                  <strong>📌 ${(sessionData.materials && sessionData.materials.quizTitle) ? 'Operational Rule & Recommendation:' : 'TOEIC Strategy Rule:'}</strong> ${currentQ.strategy}
+                <div class="p-3 bg-amber-50 border border-amber-200 rounded-none text-xs text-amber-900 leading-relaxed">
+                  <strong> ${(sessionData.materials && sessionData.materials.quizTitle) ? 'Operational Rule & Recommendation:' : 'TOEIC Strategy Rule:'}</strong> ${currentQ.strategy}
                 </div>
               ` : ''}
             </div>
           ` : `
-            <div class="p-3 bg-slate-100 border border-slate-200 rounded-xl text-center text-xs text-slate-500">
+            <div class="p-3 bg-slate-100 border border-slate-200 rounded-none text-center text-xs text-slate-500">
               Select an option above to check your operational decision and view safety analysis.
             </div>
           `}
 
           <!-- Prev / Next Navigation -->
           <div class="flex items-center justify-between pt-2">
-            <button type="button" onclick="prevToeicQuestion()" ${currentIdx === 0 ? 'disabled' : ''} class="px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-30 disabled:cursor-not-allowed text-xs font-bold text-slate-700 transition-all cursor-pointer">
+            <button type="button" onclick="prevToeicQuestion()" ${currentIdx === 0 ? 'disabled' : ''} class="px-3.5 py-2 rounded-none border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-30 disabled:cursor-not-allowed text-xs font-bold text-slate-700 transition-all cursor-pointer">
               Previous Question
             </button>
             <span class="text-xs text-slate-500">Question ${currentIdx + 1} of ${totalQs}</span>
-            <button type="button" onclick="nextToeicQuestion()" ${currentIdx === totalQs - 1 ? 'disabled' : ''} class="px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-30 disabled:cursor-not-allowed text-xs font-bold text-slate-700 transition-all cursor-pointer">
+            <button type="button" onclick="nextToeicQuestion()" ${currentIdx === totalQs - 1 ? 'disabled' : ''} class="px-3.5 py-2 rounded-none border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-30 disabled:cursor-not-allowed text-xs font-bold text-slate-700 transition-all cursor-pointer">
               Next Question
             </button>
           </div>
 
           ${allAnswered ? `
-            <div class="p-4 bg-emerald-50 border border-emerald-300 rounded-xl text-center space-y-2">
-              <h4 class="text-sm font-extrabold text-emerald-900">Drill Completed!</h4>
+            <div class="p-4 bg-emerald-50 border border-emerald-300 rounded-none text-center space-y-2">
+              <h4 class="text-sm font-semibold text-emerald-900">Drill Completed!</h4>
               <p class="text-xs text-emerald-800">
                 You scored <strong>${correctCount} / ${totalQs}</strong> (${scorePercent}%). Your score has been recorded for this session.
               </p>
@@ -601,21 +601,21 @@
         <div class="space-y-6 text-slate-800">
 
           <!-- 1. Header Banner & Exam Structure Quick-Card -->
-          <div class="p-4 sm:p-5 bg-white border border-slate-200 rounded-2xl shadow-xs space-y-4">
+          <div class="p-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
               <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-white shadow-xs font-black text-sm" style="background-color: ${theme.primary};">
+                <div class="w-10 h-10 rounded-none flex items-center justify-center shrink-0 text-white font-bold text-sm" style="background-color: ${theme.primary};">
                   ETS
                 </div>
                 <div>
                   <div class="flex items-center gap-2">
-                    <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase tracking-wider text-white shadow-2xs" style="background-color: ${theme.accent};">Official Guide</span>
-                    <h3 class="text-sm sm:text-base font-extrabold text-slate-900">TOEIC® Listening &amp; Reading Strategy Guide</h3>
+                    <span class="px-2 py-0.5 rounded-none text-[10px] font-mono font-bold uppercase tracking-wider text-white" style="background-color: ${theme.accent};">Official Guide</span>
+                    <h3 class="text-sm sm:text-base font-semibold text-slate-900">TOEIC® Listening &amp; Reading Strategy Guide</h3>
                   </div>
                   <p class="text-xs text-slate-500 mt-0.5">Practical Examination Methodology, Timing, Question Types, Grammar Rules &amp; CEFR Scales</p>
                 </div>
               </div>
-              <button type="button" onclick="switchModalTab('toeic')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold text-white shadow-xs hover:shadow-md transition-all cursor-pointer self-stretch sm:self-auto justify-center" style="background-color: ${theme.accent};">
+              <button type="button" onclick="switchModalTab('toeic')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-none text-xs font-bold text-white transition-all cursor-pointer self-stretch sm:self-auto justify-center" style="background-color: ${theme.accent};">
                 <span>Try Session TOEIC Practice</span>
                 <span aria-hidden="true">&rarr;</span>
               </button>
@@ -623,25 +623,25 @@
 
             <!-- 3-Part Summary Grid -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-              <div class="p-3.5 bg-slate-50 border border-slate-200 rounded-xl space-y-1">
+              <div class="p-3.5 bg-slate-50 border border-slate-200 rounded-none space-y-1">
                 <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500">Total Examination</span>
-                <div class="text-base font-black text-slate-900">2 Hours • 200 Questions</div>
+                <div class="text-base font-bold text-slate-900">2 Hours • 200 Questions</div>
                 <p class="text-[11px] text-slate-600 leading-snug">Paper &amp; pencil multiple choice test with bubble answer sheet. Maximum score: <strong>990 points</strong>.</p>
               </div>
-              <div class="p-3.5 bg-blue-50/80 border border-blue-200 rounded-xl space-y-1">
+              <div class="p-3.5 bg-blue-50/80 border border-blue-200 rounded-none space-y-1">
                 <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-blue-700">Listening Section</span>
-                <div class="text-base font-black text-blue-950">45 Mins • 100 Questions</div>
+                <div class="text-base font-bold text-blue-950">45 Mins • 100 Questions</div>
                 <p class="text-[11px] text-blue-900 leading-snug">Parts 1 to 4 • <strong>495 points max</strong>. Fast paced audio recorded by native speakers (US, UK, Canadian, Australian).</p>
               </div>
-              <div class="p-3.5 bg-amber-50/80 border border-amber-200 rounded-xl space-y-1">
+              <div class="p-3.5 bg-amber-50/80 border border-amber-200 rounded-none space-y-1">
                 <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-amber-700">Reading Section</span>
-                <div class="text-base font-black text-amber-950">75 Mins • 100 Questions</div>
+                <div class="text-base font-bold text-amber-950">75 Mins • 100 Questions</div>
                 <p class="text-[11px] text-amber-900 leading-snug">Parts 5 to 7 • <strong>495 points max</strong>. Autonomous time management: speed through P5/P6 to preserve time for P7.</p>
               </div>
             </div>
 
             <!-- Benchmark Callout -->
-            <div class="p-3 bg-emerald-50 border border-emerald-200 rounded-xl flex items-center justify-between gap-3 text-xs text-emerald-950">
+            <div class="p-3 bg-emerald-50 border border-emerald-200 rounded-none flex items-center justify-between gap-3 text-xs text-emerald-950">
               <div class="flex items-center gap-2">
                 
                 <span><strong>ENAC Graduation Benchmark:</strong> Minimum <strong>785 points (CEFR B2)</strong> required for degree validation. Targeting <strong>850–945+ (B2/C1)</strong> for international career mobility.</span>
@@ -659,9 +659,9 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
               
               <!-- Part 1: Photos -->
-              <div class="p-4 bg-white border border-slate-200 rounded-xl shadow-xs space-y-2">
+              <div class="p-4 bg-white border border-slate-200 rounded-none space-y-2">
                 <div class="flex items-center justify-between">
-                  <span class="text-xs font-black text-white px-2 py-0.5 rounded shadow-xs" style="background-color: ${theme.primary};">Part 1</span>
+                  <span class="text-xs font-bold text-white px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">Part 1</span>
                   <span class="text-[11px] font-bold text-slate-500">6 Photographs</span>
                 </div>
                 <h5 class="text-xs sm:text-sm font-bold text-slate-900">Which sentence describes what you see?</h5>
@@ -673,9 +673,9 @@
               </div>
 
               <!-- Part 2: Question & Response -->
-              <div class="p-4 bg-white border border-slate-200 rounded-xl shadow-xs space-y-2">
+              <div class="p-4 bg-white border border-slate-200 rounded-none space-y-2">
                 <div class="flex items-center justify-between">
-                  <span class="text-xs font-black text-white px-2 py-0.5 rounded shadow-xs" style="background-color: ${theme.primary};">Part 2</span>
+                  <span class="text-xs font-bold text-white px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">Part 2</span>
                   <span class="text-[11px] font-bold text-slate-500">25 Questions / Statements</span>
                 </div>
                 <h5 class="text-xs sm:text-sm font-bold text-slate-900">The First-Word &amp; Trap Elimination Rule</h5>
@@ -689,9 +689,9 @@
               </div>
 
               <!-- Part 3: Conversations -->
-              <div class="p-4 bg-white border border-slate-200 rounded-xl shadow-xs space-y-2">
+              <div class="p-4 bg-white border border-slate-200 rounded-none space-y-2">
                 <div class="flex items-center justify-between">
-                  <span class="text-xs font-black text-white px-2 py-0.5 rounded shadow-xs" style="background-color: ${theme.primary};">Part 3</span>
+                  <span class="text-xs font-bold text-white px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">Part 3</span>
                   <span class="text-[11px] font-bold text-slate-500">39 Questions (13 Dialogues &times; 3 Qs)</span>
                 </div>
                 <h5 class="text-xs sm:text-sm font-bold text-slate-900">The 40-Second Preview Strategy</h5>
@@ -704,9 +704,9 @@
               </div>
 
               <!-- Part 4: Short Talks -->
-              <div class="p-4 bg-white border border-slate-200 rounded-xl shadow-xs space-y-2">
+              <div class="p-4 bg-white border border-slate-200 rounded-none space-y-2">
                 <div class="flex items-center justify-between">
-                  <span class="text-xs font-black text-white px-2 py-0.5 rounded shadow-xs" style="background-color: ${theme.primary};">Part 4</span>
+                  <span class="text-xs font-bold text-white px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">Part 4</span>
                   <span class="text-[11px] font-bold text-slate-500">30 Questions (10 Monologues &times; 3 Qs)</span>
                 </div>
                 <h5 class="text-xs sm:text-sm font-bold text-slate-900">Monologue Formats &amp; Keyword Anticipation</h5>
@@ -734,16 +734,16 @@
               <h4 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-800">2. Reading Section Strategy &amp; Time Budget (Parts 5–7 • 75 Mins)</h4>
             </div>
 
-            <div class="p-4 bg-white border border-slate-200 rounded-xl shadow-xs space-y-3">
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 bg-amber-50/70 border border-amber-200 rounded-lg text-xs text-amber-950">
-                <span>⏱️ <strong>Pacing Guideline:</strong> Spend ~30 seconds per item on Parts 5 &amp; 6 (total ~25 mins) to protect at least <strong>45–50 minutes</strong> for the long texts in Part 7!</span>
-                <span class="font-mono font-bold text-[11px] bg-white px-2 py-0.5 rounded border border-amber-300 shrink-0">Part 5 &amp; 6: ~30s / item</span>
+            <div class="p-4 bg-white border border-slate-200 rounded-none space-y-3">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 bg-amber-50/70 border border-amber-200 rounded-none text-xs text-amber-950">
+                <span> <strong>Pacing Guideline:</strong> Spend ~30 seconds per item on Parts 5 &amp; 6 (total ~25 mins) to protect at least <strong>45–50 minutes</strong> for the long texts in Part 7!</span>
+                <span class="font-mono font-bold text-[11px] bg-white px-2 py-0.5 rounded-none border border-amber-300 shrink-0">Part 5 &amp; 6: ~30s / item</span>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                <div class="p-3 bg-slate-50 border border-slate-200 rounded-lg space-y-1">
+                <div class="p-3 bg-slate-50 border border-slate-200 rounded-none space-y-1">
                   <div class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                    <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                    <span class="w-2 h-2 rounded-none bg-blue-500"></span>
                     <span>If choices share the same root &rarr; GRAMMAR</span>
                   </div>
                   <p class="text-[11.5px] text-slate-600 leading-relaxed">
@@ -751,9 +751,9 @@
                     <strong>Strategy:</strong> <u>Do NOT read the whole sentence!</u> Check only the words immediately preceding and following the gap (e.g. <em>the/a + [adjective] + noun</em>, <em>preposition + V-ing</em>).
                   </p>
                 </div>
-                <div class="p-3 bg-slate-50 border border-slate-200 rounded-lg space-y-1">
+                <div class="p-3 bg-slate-50 border border-slate-200 rounded-none space-y-1">
                   <div class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    <span class="w-2 h-2 rounded-none bg-emerald-500"></span>
                     <span>If choices are 4 different words &rarr; VOCABULARY</span>
                   </div>
                   <p class="text-[11.5px] text-slate-600 leading-relaxed">
@@ -775,7 +775,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
 
               <!-- Rule 1: Correlatives & Conjunctions -->
-              <div class="p-3.5 bg-white border border-slate-200 rounded-xl shadow-xs space-y-1.5">
+              <div class="p-3.5 bg-white border border-slate-200 rounded-none space-y-1.5">
                 <strong class="text-slate-900 block font-bold">1. Correlative Conjunctions &amp; Pairings</strong>
                 <p class="text-slate-600 leading-relaxed text-[11.5px]">
                   &bull; <code>whether ... or</code> (suggests a choice between options)<br>
@@ -785,7 +785,7 @@
               </div>
 
               <!-- Rule 2: Future Time Clauses -->
-              <div class="p-3.5 bg-white border border-slate-200 rounded-xl shadow-xs space-y-1.5">
+              <div class="p-3.5 bg-white border border-slate-200 rounded-none space-y-1.5">
                 <strong class="text-slate-900 block font-bold">2. Future Time Clauses ("Will" Prohibition)</strong>
                 <p class="text-slate-600 leading-relaxed text-[11.5px]">
                   Never use <code>will</code> directly after time conjunctions: <em>as soon as, before, until, when, after</em>.<br>
@@ -794,7 +794,7 @@
               </div>
 
               <!-- Rule 3: Pronouns -->
-              <div class="p-3.5 bg-white border border-slate-200 rounded-xl shadow-xs space-y-1.5">
+              <div class="p-3.5 bg-white border border-slate-200 rounded-none space-y-1.5">
                 <strong class="text-slate-900 block font-bold">3. Pronoun Cases &amp; Reflexives</strong>
                 <p class="text-slate-600 leading-relaxed text-[11.5px]">
                   &bull; Possessive determiner + noun: <em>his car / her car / their car</em><br>
@@ -805,7 +805,7 @@
               </div>
 
               <!-- Rule 4: Comparatives & Superlatives -->
-              <div class="p-3.5 bg-white border border-slate-200 rounded-xl shadow-xs space-y-1.5">
+              <div class="p-3.5 bg-white border border-slate-200 rounded-none space-y-1.5">
                 <strong class="text-slate-900 block font-bold">4. Comparatives, Superlatives &amp; Quantifiers</strong>
                 <p class="text-slate-600 leading-relaxed text-[11.5px]">
                   &bull; <code>than</code> &rarr; requires comparative (<em>bigger than</em>)<br>
@@ -816,7 +816,7 @@
               </div>
 
               <!-- Rule 5: Conjunction vs Preposition -->
-              <div class="p-3.5 bg-white border border-slate-200 rounded-xl shadow-xs space-y-1.5">
+              <div class="p-3.5 bg-white border border-slate-200 rounded-none space-y-1.5">
                 <strong class="text-slate-900 block font-bold">5. Conjunctions vs. Prepositions</strong>
                 <p class="text-slate-600 leading-relaxed text-[11.5px]">
                   &bull; <code>while</code> (+ clause with verb) vs. <code>during</code> (+ noun only)<br>
@@ -828,7 +828,7 @@
               </div>
 
               <!-- Rule 6: Preposition + Gerund -->
-              <div class="p-3.5 bg-white border border-slate-200 rounded-xl shadow-xs space-y-1.5">
+              <div class="p-3.5 bg-white border border-slate-200 rounded-none space-y-1.5">
                 <strong class="text-slate-900 block font-bold">6. Prepositions Followed by Verb + ING</strong>
                 <p class="text-slate-600 leading-relaxed text-[11.5px]">
                   All prepositions require <code>verb + ing</code> (<em>before speaking</em>, <em>without asking</em>).<br>
@@ -840,7 +840,7 @@
               </div>
 
               <!-- Rule 7: Adjectives -ed vs -ing -->
-              <div class="p-3.5 bg-white border border-slate-200 rounded-xl shadow-xs space-y-1.5">
+              <div class="p-3.5 bg-white border border-slate-200 rounded-none space-y-1.5">
                 <strong class="text-slate-900 block font-bold">7. Adjectives: -ED vs. -ING</strong>
                 <p class="text-slate-600 leading-relaxed text-[11.5px]">
                   &bull; <code>-ed</code> describes how someone <strong>feels</strong>: <em>"I was interested in the presentation"</em>.<br>
@@ -849,7 +849,7 @@
               </div>
 
               <!-- Rule 8: Word Length Shortcut & Part of Speech -->
-              <div class="p-3.5 bg-white border border-slate-200 rounded-xl shadow-xs space-y-1.5">
+              <div class="p-3.5 bg-white border border-slate-200 rounded-none space-y-1.5">
                 <strong class="text-slate-900 block font-bold">8. Word Length &amp; Part of Speech Shortcut</strong>
                 <p class="text-slate-600 leading-relaxed text-[11.5px]">
                   When guessing completely unfamiliar word forms:<br>
@@ -862,7 +862,7 @@
               </div>
 
               <!-- Rule 9: Person Noun vs Thing Noun -->
-              <div class="p-3.5 bg-white border border-slate-200 rounded-xl shadow-xs space-y-1.5 md:col-span-2">
+              <div class="p-3.5 bg-white border border-slate-200 rounded-none space-y-1.5 md:col-span-2">
                 <strong class="text-slate-900 block font-bold">9. Person Noun vs. Concept/Thing Noun</strong>
                 <p class="text-slate-600 leading-relaxed text-[11.5px]">
                   TOEIC frequently asks you to choose between a person (agent) and an abstract concept:<br>
@@ -882,13 +882,13 @@
               <h4 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-800">4. Part 7 Reading Comprehension (Skimming &amp; Scanning)</h4>
             </div>
 
-            <div class="p-4 bg-white border border-slate-200 rounded-xl shadow-xs space-y-3 text-xs">
-              <div class="p-3 bg-blue-50/70 border border-blue-200 rounded-lg text-blue-950 font-bold">
+            <div class="p-4 bg-white border border-slate-200 rounded-none space-y-3 text-xs">
+              <div class="p-3 bg-blue-50/70 border border-blue-200 rounded-none text-blue-950 font-bold">
                 The Reverse Strategy: Always read the questions BEFORE reading the passage!
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <div class="p-3 bg-slate-50 border border-slate-200 rounded-lg space-y-1.5">
+                <div class="p-3 bg-slate-50 border border-slate-200 rounded-none space-y-1.5">
                   <h5 class="font-bold text-slate-900">Skimming (Reading for Gist &amp; Purpose)</h5>
                   <p class="text-slate-600 leading-relaxed text-[11.5px]">
                     Read quickly to grasp the main ideas. Check the title, first sentence of each paragraph, and the closing sentence.<br>
@@ -897,7 +897,7 @@
                   </p>
                 </div>
 
-                <div class="p-3 bg-slate-50 border border-slate-200 rounded-lg space-y-1.5">
+                <div class="p-3 bg-slate-50 border border-slate-200 rounded-none space-y-1.5">
                   <h5 class="font-bold text-slate-900">Scanning (Searching for Specific Facts)</h5>
                   <p class="text-slate-600 leading-relaxed text-[11.5px]">
                     Read carefully to pinpoint targeted facts: dates, times, prices, personal names, phone numbers, or flight/order codes.<br>
@@ -916,7 +916,7 @@
               <h4 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-800">5. TOEIC Score Scale &amp; CEFR Level Benchmarks</h4>
             </div>
 
-            <div class="overflow-x-auto bg-white border border-slate-200 rounded-xl shadow-xs">
+            <div class="overflow-x-auto bg-white border border-slate-200 rounded-none">
               <table class="w-full text-left border-collapse text-xs">
                 <thead>
                   <tr class="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
@@ -927,30 +927,30 @@
                 </thead>
                 <tbody class="divide-y divide-slate-100 text-[11.5px]">
                   <tr class="hover:bg-slate-50">
-                    <td class="py-2 px-3 font-black text-slate-500">A1</td>
+                    <td class="py-2 px-3 font-bold text-slate-500">A1</td>
                     <td class="py-2 px-3 font-mono font-bold text-slate-600">120 &ndash; 224</td>
                     <td class="py-2 px-3 text-slate-600">Beginner: Can introduce oneself and ask/answer basic questions in familiar contexts.</td>
                   </tr>
                   <tr class="hover:bg-slate-50">
-                    <td class="py-2 px-3 font-black text-slate-500">A2</td>
+                    <td class="py-2 px-3 font-bold text-slate-500">A2</td>
                     <td class="py-2 px-3 font-mono font-bold text-slate-600">225 &ndash; 549</td>
                     <td class="py-2 px-3 text-slate-600">Elementary: Can describe basic background and exchange simple direct information on familiar topics.</td>
                   </tr>
                   <tr class="hover:bg-slate-50">
-                    <td class="py-2 px-3 font-black text-blue-600">B1</td>
+                    <td class="py-2 px-3 font-bold text-blue-600">B1</td>
                     <td class="py-2 px-3 font-mono font-bold text-blue-700">550 &ndash; 784</td>
                     <td class="py-2 px-3 text-slate-700">Intermediate: Understands the main points in clear standard speech and workplace texts on familiar matters.</td>
                   </tr>
                   <tr class="bg-emerald-50/70 font-medium">
-                    <td class="py-2.5 px-3 font-black text-emerald-800">B2 Benchmark</td>
-                    <td class="py-2.5 px-3 font-mono font-black text-emerald-800">785 &ndash; 944</td>
+                    <td class="py-2.5 px-3 font-bold text-emerald-800">B2 Benchmark</td>
+                    <td class="py-2.5 px-3 font-mono font-bold text-emerald-800">785 &ndash; 944</td>
                     <td class="py-2.5 px-3 text-emerald-950">
                       <strong>Independent User (ENAC Graduation Benchmark):</strong> Understands complex technical and business texts. Interacts with spontaneity and fluency in professional meetings and discussions.
                     </td>
                   </tr>
                   <tr class="hover:bg-slate-50">
-                    <td class="py-2 px-3 font-black text-purple-600">C1</td>
-                    <td class="py-2 px-3 font-mono font-bold text-purple-700">945 &ndash; 990</td>
+                    <td class="py-2 px-3 font-bold text-[#0284c7]">C1</td>
+                    <td class="py-2 px-3 font-mono font-bold text-[#0284c7]">945 &ndash; 990</td>
                     <td class="py-2 px-3 text-slate-700">Autonomous / Proficient: Expresses ideas fluently without searching for expressions. Grasps implicit meanings and complex professional nuance.</td>
                   </tr>
                 </tbody>
@@ -959,12 +959,12 @@
           </div>
 
           <!-- Bottom Action Switcher to Practice Drill -->
-          <div class="p-4 bg-slate-100 rounded-xl border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="p-4 bg-slate-100 rounded-none border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
             <div>
               <p class="text-xs font-bold text-slate-700">Ready to put these strategies into practice?</p>
               <p class="text-[11px] text-slate-500">Test your grammatical accuracy and timing on this session's official Reading Part 5 question drill.</p>
             </div>
-            <button type="button" onclick="switchModalTab('toeic')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs font-bold text-white shadow-xs hover:shadow-md transition-all cursor-pointer" style="background-color: ${theme.primary};">
+            <button type="button" onclick="switchModalTab('toeic')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 rounded-none text-xs font-bold text-white transition-all cursor-pointer" style="background-color: ${theme.primary};">
               <span>Open TOEIC Practice Drill</span>
               <span aria-hidden="true">&rarr;</span>
             </button>
@@ -983,7 +983,7 @@
       bodyEl.innerHTML = `
         <div class="space-y-4">
           <!-- Official Framework Banner -->
-          <div class="p-4 bg-white border border-slate-200 rounded-xl shadow-xs">
+          <div class="p-4 bg-white border border-slate-200 rounded-none">
             <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Official National Framework (Conférence des Grandes Écoles)</span>
             <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mt-1">${ddrs.summary || 'Le Référentiel National DD&RS structure les engagements écologiques, sociétaux et éthiques selon 5 axes stratégiques et leurs domaines transversaux d\'application.'}</p>
             <div class="mt-3 text-xs text-slate-500 pt-2 border-t border-slate-100 font-semibold">
@@ -997,24 +997,24 @@
               const isMuted = !!item.isMuted;
               if (isMuted) {
                 return `
-                  <div class="p-3 bg-slate-50/70 border border-slate-200/80 rounded-xl opacity-45 space-y-1 transition-opacity hover:opacity-75" title="Non pertinent pour ce module (inactif)">
+                  <div class="p-3 bg-slate-50/70 border border-slate-200/80 rounded-none opacity-45 space-y-1 transition-opacity hover:opacity-75" title="Non pertinent pour ce module (inactif)">
                     <div class="flex items-center justify-between gap-2">
                       <div class="flex items-center gap-2">
-                        <span class="bg-slate-300 text-slate-600 text-[10px] font-bold px-2 py-0.5 rounded">${item.badge || 'TAG'}</span>
+                        <span class="bg-slate-300 text-slate-600 text-[10px] font-bold px-2 py-0.5 rounded-none">${item.badge || 'TAG'}</span>
                         <span class="text-xs font-bold text-slate-400">${item.num}</span>
                         <h4 class="text-xs sm:text-sm font-medium text-slate-600">${item.title}</h4>
                       </div>
-                      <span class="text-[10px] uppercase font-semibold text-slate-400 border border-slate-200 px-1.5 py-0.5 rounded">Not active in Mod ${modalState.modNum}</span>
+                      <span class="text-[10px] uppercase font-semibold text-slate-400 border border-slate-200 px-1.5 py-0.5 rounded-none">Not active in Mod ${modalState.modNum}</span>
                     </div>
                     <p class="text-xs text-slate-400 leading-relaxed pl-1">${item.desc}</p>
                   </div>
                 `;
               } else {
                 return `
-                  <div class="p-3.5 bg-white border border-slate-200 rounded-xl shadow-xs space-y-1">
+                  <div class="p-3.5 bg-white border border-slate-200 rounded-none space-y-1">
                     <div class="flex items-center gap-2">
-                      <span class="text-white text-[10px] font-black px-2 py-0.5 rounded shadow-xs" style="background-color: ${theme.primary};">${item.badge || 'AXE'}</span>
-                      <span class="text-xs font-black" style="color: ${theme.primary};">${item.num}</span>
+                      <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">${item.badge || 'AXE'}</span>
+                      <span class="text-xs font-bold" style="color: ${theme.primary};">${item.num}</span>
                       <h4 class="text-xs sm:text-sm font-bold text-slate-800">${item.title}</h4>
                     </div>
                     <p class="text-xs text-slate-600 leading-relaxed pl-1">${item.desc}</p>
@@ -1227,34 +1227,34 @@
       bodyEl.innerHTML = `
         <div class="space-y-3 sm:space-y-4 max-w-4xl mx-auto">
           <!-- Header Card with Action Toolbar -->
-          <div class="p-3 sm:p-5 bg-white border border-slate-200 rounded-xl shadow-xs">
+          <div class="p-3 sm:p-5 bg-white border border-slate-200 rounded-none">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-3 border-b border-slate-100 pb-2.5 sm:pb-3 mb-2.5 sm:mb-3">
               <div>
                 <div class="flex items-center gap-2 mb-0.5">
-                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[9.5px] sm:text-[10px] font-bold text-white uppercase tracking-wider shadow-xs" style="background-color: ${theme.primary};">
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[9.5px] sm:text-[10px] font-bold text-white uppercase tracking-wider" style="background-color: ${theme.primary};">
                     ${progConfig.code || "AT"} • M${modalState.modNum} • S${modalState.sessionNum}
                   </span>
                   <span class="text-[11px] sm:text-xs font-bold text-slate-400">Digital Notepad</span>
                 </div>
-                <h3 class="text-sm sm:text-lg font-black text-slate-800 leading-snug">${sessionTitle}</h3>
+                <h3 class="text-sm sm:text-lg font-bold text-slate-800 leading-snug">${sessionTitle}</h3>
               </div>
 
               <!-- Quick Action Toolbar -->
               <div class="flex items-center flex-wrap gap-1 sm:gap-1.5 shrink-0">
-                <button type="button" onclick="window.copyNotepadNotes()" id="btn-copy-notepad" class="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-700 text-[11px] sm:text-xs font-bold rounded-lg transition-all cursor-pointer shadow-2xs">
+                <button type="button" onclick="window.copyNotepadNotes()" id="btn-copy-notepad" class="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-700 text-[11px] sm:text-xs font-bold rounded-none transition-all cursor-pointer">
                   <svg class="w-3 sm:w-3.5 h-3 sm:h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
                   <span id="copy-btn-text">Copy</span>
                 </button>
-                <button type="button" onclick="window.downloadNotepadNotes()" class="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 bg-blue-50 hover:bg-blue-100 active:bg-blue-200 text-blue-700 text-[11px] sm:text-xs font-bold rounded-lg transition-all cursor-pointer shadow-2xs">
+                <button type="button" onclick="window.downloadNotepadNotes()" class="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 bg-blue-50 hover:bg-blue-100 active:bg-blue-200 text-blue-700 text-[11px] sm:text-xs font-bold rounded-none transition-all cursor-pointer">
                   <svg class="w-3 sm:w-3.5 h-3 sm:h-3.5 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
                   <span>Download</span>
                 </button>
-                <button type="button" onclick="window.printNotepadNotes()" class="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] sm:text-xs font-bold rounded-lg transition-all cursor-pointer shadow-2xs">
+                <button type="button" onclick="window.printNotepadNotes()" class="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] sm:text-xs font-bold rounded-none transition-all cursor-pointer">
                   <svg class="w-3 sm:w-3.5 h-3 sm:h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
                   <span class="hidden sm:inline">Print / PDF</span>
-                  <span class="sm:hidden">🖨️ Print</span>
+                  <span class="sm:hidden">Print</span>
                 </button>
-                <button type="button" onclick="window.clearNotepadNotes()" class="inline-flex items-center gap-1 px-2 py-1 sm:px-2.5 sm:py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 text-[11px] sm:text-xs font-bold rounded-lg transition-all cursor-pointer shadow-2xs" title="Clear notes for this session">
+                <button type="button" onclick="window.clearNotepadNotes()" class="inline-flex items-center gap-1 px-2 py-1 sm:px-2.5 sm:py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 text-[11px] sm:text-xs font-bold rounded-none transition-all cursor-pointer" title="Clear notes for this session">
                   <svg class="w-3 sm:w-3.5 h-3 sm:h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                   <span>Clear</span>
                 </button>
@@ -1262,8 +1262,8 @@
             </div>
 
             <!-- Compact Storage Notice Callout (Mobile-optimized) -->
-            <div class="p-2.5 sm:p-3.5 bg-amber-50 border border-amber-200/90 rounded-xl text-amber-950 text-[11px] sm:text-xs leading-relaxed flex items-start gap-2.5">
-              <span class="text-sm sm:text-base shrink-0 mt-0.5">⚠️</span>
+            <div class="p-2.5 sm:p-3.5 bg-amber-50 border border-amber-200/90 rounded-none text-amber-950 text-[11px] sm:text-xs leading-relaxed flex items-start gap-2.5">
+              <span class="text-sm sm:text-base shrink-0 mt-0.5"></span>
               <div class="space-y-0.5 sm:space-y-1">
                 <div class="flex items-center justify-between gap-1">
                   <span class="font-bold uppercase tracking-wider text-[10px] sm:text-[11px] text-amber-800">Local Browser Storage Notice</span>
@@ -1273,7 +1273,7 @@
                   Notes are stored <strong>locally in this browser</strong>. They are private to this device and never uploaded to the school network.
                 </p>
                 <p class="text-amber-900/80 text-[10.5px] sm:text-[11px]">
-                  <strong>Warning:</strong> Clearing cookies or using Private/Incognito mode erases notes. On shared computers, click <strong>"💾 Download"</strong> or <strong>"📋 Copy"</strong> before leaving class to save a copy!
+                  <strong>Warning:</strong> Clearing cookies or using Private/Incognito mode erases notes. On shared computers, click <strong>" Download"</strong> or <strong>" Copy"</strong> before leaving class to save a copy!
                 </p>
               </div>
             </div>
@@ -1281,12 +1281,12 @@
             <!-- Quick Section Heading Inserters (Desktop & Mobile Wrapped) -->
             <div class="mt-2.5 pt-2.5 border-t border-slate-100 flex items-center flex-wrap gap-1 sm:gap-1.5 text-xs">
               <span class="text-[10.5px] sm:text-[11px] font-bold text-slate-500 mr-0.5">Quick Add:</span>
-              <button type="button" onclick="window.insertNotepadHeader('Key Vocabulary &amp; Definitions')" class="px-2 py-0.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-md text-[10.5px] sm:text-[11px] font-semibold transition-all cursor-pointer">+ Vocabulary</button>
-              <button type="button" onclick="window.insertNotepadHeader('Useful Phrasing &amp; Sentence Patterns')" class="px-2 py-0.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-md text-[10.5px] sm:text-[11px] font-semibold transition-all cursor-pointer">+ Phrasing</button>
-              <button type="button" onclick="window.insertNotepadHeader('Role-Play &amp; Spoken Practice Notes')" class="px-2 py-0.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-md text-[10.5px] sm:text-[11px] font-semibold transition-all cursor-pointer">+ Spoken Notes</button>
-              <button type="button" onclick="window.insertNotepadHeader('Questions for Teacher / FE Prep')" class="px-2 py-0.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-md text-[10.5px] sm:text-[11px] font-semibold transition-all cursor-pointer">+ FE Questions</button>
+              <button type="button" onclick="window.insertNotepadHeader('Key Vocabulary &amp; Definitions')" class="px-2 py-0.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-none text-[10.5px] sm:text-[11px] font-semibold transition-all cursor-pointer">+ Vocabulary</button>
+              <button type="button" onclick="window.insertNotepadHeader('Useful Phrasing &amp; Sentence Patterns')" class="px-2 py-0.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-none text-[10.5px] sm:text-[11px] font-semibold transition-all cursor-pointer">+ Phrasing</button>
+              <button type="button" onclick="window.insertNotepadHeader('Role-Play &amp; Spoken Practice Notes')" class="px-2 py-0.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-none text-[10.5px] sm:text-[11px] font-semibold transition-all cursor-pointer">+ Spoken Notes</button>
+              <button type="button" onclick="window.insertNotepadHeader('Questions for Teacher / FE Prep')" class="px-2 py-0.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-none text-[10.5px] sm:text-[11px] font-semibold transition-all cursor-pointer">+ FE Questions</button>
               ${hasWorksheetNotes ? `
-                <button type="button" onclick="window.importWorksheetNotesToNotepad()" class="px-2 py-0.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-md text-[10.5px] sm:text-[11px] font-bold transition-all cursor-pointer flex items-center gap-1">
+                <button type="button" onclick="window.importWorksheetNotesToNotepad()" class="px-2 py-0.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-none text-[10.5px] sm:text-[11px] font-bold transition-all cursor-pointer flex items-center gap-1">
                   <span>Import Worksheet Notes</span>
                 </button>
               ` : ""}
@@ -1294,7 +1294,7 @@
           </div>
 
           <!-- Notepad Typing Surface with Keyboard Auto-Scroll -->
-          <div class="relative bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden focus-within:ring-2 focus-within:ring-blue-500 focus-within:border-blue-500 transition-all">
+          <div class="relative bg-white border border-slate-200 rounded-none overflow-hidden focus-within:ring-2 focus-within:ring-blue-500 focus-within:border-blue-500 transition-all">
             <textarea id="session-notepad-textarea"
               oninput="window.handleNotepadInput(this.value)"
               rows="10"

@@ -34,73 +34,71 @@
       --text-muted: #64748b;
       --text-heading: #0f172a;
 
-      /* Dynamic Theme Variables (Default to AG Emerald) */
-      --theme-primary: #1b382b;
-      --theme-accent: #10b981;
-      --theme-accent-hover: #059669;
-      --theme-accent-dark: #047857;
-      --theme-highlight: #d1fae5;
-      --theme-badge-bg: #ecfdf5;
-      --theme-badge-text: #065f46;
-      --theme-badge-border: #a7f3d0;
+      /* Dynamic Theme Variables (Unified ENAC Sky Blue) */
+      --theme-primary: #1e293b;
+      --theme-accent: #009FE3;
+      --theme-accent-hover: #0284c7;
+      --theme-accent-dark: #0369a1;
+      --theme-highlight: #e0f2fe;
+      --theme-badge-bg: #f0f9ff;
+      --theme-badge-text: #0284c7;
+      --theme-badge-border: #bae6fd;
       
-      --btn-submit-from: #10b981;
-      --btn-submit-to: #059669;
-      --btn-submit-border: #047857;
-      --btn-submit-shadow: rgba(16, 185, 129, 0.25);
-      --btn-submit-shadow-hover: rgba(16, 185, 129, 0.38);
-      --input-focus-shadow: rgba(16, 185, 129, 0.2);
+      --btn-submit-from: #009FE3;
+      --btn-submit-to: #0284c7;
+      --btn-submit-border: #0369a1;
+      --btn-submit-shadow: rgba(0, 159, 227, 0.25);
+      --btn-submit-shadow-hover: rgba(0, 159, 227, 0.38);
+      --input-focus-shadow: rgba(0, 159, 227, 0.2);
 
       --banner-bg: #374151;
       --banner-border: #1f2937;
-      --banner-icon-bg: #10b981;
+      --banner-icon-bg: #009FE3;
       --banner-icon-color: #ffffff;
       
       --card-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04);
       --box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
     }
 
-    /* Track-Specific Theme Overrides */
+    /* Track-Specific Theme Overrides (Unified ENAC Sky Blue) */
     body.theme-ag {
-      --theme-primary: #1b382b;
-      --theme-accent: #10b981;
-      --theme-accent-hover: #059669;
-      --theme-accent-dark: #047857;
-      --theme-highlight: #d1fae5;
-      --theme-badge-bg: #ecfdf5;
-      --theme-badge-text: #065f46;
-      --theme-badge-border: #a7f3d0;
-      --btn-submit-from: #10b981;
-      --btn-submit-to: #059669;
-      --btn-submit-border: #047857;
-      --btn-submit-shadow: rgba(16, 185, 129, 0.25);
-      --btn-submit-shadow-hover: rgba(16, 185, 129, 0.38);
-      --input-focus-shadow: rgba(16, 185, 129, 0.2);
-      --banner-icon-bg: #10b981;
+      --theme-primary: #1e293b;
+      --theme-accent: #009FE3;
+      --theme-accent-hover: #0284c7;
+      --theme-accent-dark: #0369a1;
+      --theme-highlight: #e0f2fe;
+      --theme-badge-bg: #f0f9ff;
+      --theme-badge-text: #0284c7;
+      --theme-badge-border: #bae6fd;
+      --btn-submit-from: #009FE3;
+      --btn-submit-to: #0284c7;
+      --btn-submit-border: #0369a1;
+      --btn-submit-shadow: rgba(0, 159, 227, 0.25);
+      --btn-submit-shadow-hover: rgba(0, 159, 227, 0.38);
+      --input-focus-shadow: rgba(0, 159, 227, 0.2);
+      --banner-icon-bg: #009FE3;
     }
 
     body.theme-aas {
-      --theme-primary: #1a2238;
-      --theme-accent: #3b82f6;
-      --theme-accent-hover: #2563eb;
-      --theme-accent-dark: #1d4ed8;
-      --theme-highlight: #e0e7ff;
-      --theme-badge-bg: #eff6ff;
-      --theme-badge-text: #1e40af;
-      --theme-badge-border: #bfdbfe;
-      --btn-submit-from: #3b82f6;
-      --btn-submit-to: #2563eb;
-      --btn-submit-border: #1d4ed8;
-      --btn-submit-shadow: rgba(59, 130, 246, 0.25);
-      --btn-submit-shadow-hover: rgba(59, 130, 246, 0.38);
-      --input-focus-shadow: rgba(59, 130, 246, 0.2);
-      --banner-icon-bg: #3b82f6;
+      --theme-primary: #1e293b;
+      --theme-accent: #009FE3;
+      --theme-accent-hover: #0284c7;
+      --theme-accent-dark: #0369a1;
+      --theme-highlight: #e0f2fe;
+      --theme-badge-bg: #f0f9ff;
+      --theme-badge-text: #0284c7;
+      --theme-badge-border: #bae6fd;
+      --btn-submit-from: #009FE3;
+      --btn-submit-to: #0284c7;
+      --btn-submit-border: #0369a1;
+      --btn-submit-shadow: rgba(0, 159, 227, 0.25);
+      --btn-submit-shadow-hover: rgba(0, 159, 227, 0.38);
+      --input-focus-shadow: rgba(0, 159, 227, 0.2);
+      --banner-icon-bg: #009FE3;
     }
 
     body {
-      background-color: var(--bg-canvas);
-      background-image: radial-gradient(rgba(0, 0, 0, 0.085) 1.25px, transparent 1.25px);
-      background-size: 20px 20px;
+      background-color: #f1f5f9;
       color: var(--text-main);
       min-height: 100vh;
       transition: background-color 0.25s ease, color 0.25s ease;
@@ -109,40 +107,30 @@
     .drop-shadow-box {
       background-color: var(--box-bg);
       border: 1px solid var(--box-border);
-      border-radius: 1rem;
-      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
-      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
+      border-radius: 0;
+      transition: border-color 0.2s ease;
     }
 
-    .drop-shadow-box:hover {
-      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
-    }
-
-    /* Signature Precision CAD Micro-Grid Flight-Deck Header */
+    /* Subtle cockpit dot-matrix header */
     .textured-surface,
     .header-banner {
       background-color: #374151 !important;
-      background-image: 
-        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.18) 0%, transparent 75%),
-        linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(0, 0, 0, 0.16) 100%) !important;
-      background-size: 100% 100%, 16px 16px, 16px 16px, 100% 100% !important;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 -1px 0 rgba(0, 0, 0, 0.3), 0 4px 12px -2px rgba(0, 0, 0, 0.15) !important;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 0) !important;
+      background-size: 16px 16px !important;
       border: 1px solid #1f2937 !important;
-      border-radius: 1rem;
+      border-radius: 0;
       position: sticky;
       top: 0.75rem;
       z-index: 40;
       overflow: hidden;
-      transition: all 0.25s ease;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
     .form-input {
       width: 100%;
       background-color: var(--input-bg);
       border: 1px solid var(--input-border);
-      border-radius: 0.5rem;
+      border-radius: 0;
       padding: 0.625rem 0.875rem;
       font-size: 0.875rem;
       color: var(--input-text);
@@ -204,29 +192,26 @@
     }
 
     .btn-submit {
-      background: linear-gradient(135deg, var(--btn-submit-from), var(--btn-submit-to));
+      background: var(--theme-accent);
       border: 1px solid var(--btn-submit-border);
       color: #ffffff;
-      box-shadow: 0 4px 12px var(--btn-submit-shadow);
       cursor: pointer;
-      font-weight: 700;
+      font-weight: 600;
     }
 
     .btn-submit:hover:not(:disabled) {
-      filter: brightness(1.08);
-      box-shadow: 0 6px 16px var(--btn-submit-shadow-hover);
-      transform: translateY(-1px);
+      background: var(--theme-accent-hover);
     }
 
     .rating-btn {
       padding: 0.35rem 0;
-      border-radius: 0.375rem;
+      border-radius: 0;
       font-size: 0.75rem;
-      font-weight: 700;
+      font-weight: 600;
       background-color: #f1f5f9;
       color: #475569;
       border: 1px solid #cbd5e1;
-      transition: all 0.15s ease;
+      transition: background-color 0.15s ease, color 0.15s ease;
       cursor: pointer;
     }
 
@@ -299,7 +284,7 @@
     }
   </script>
 </head>
-<body class="theme-ag antialiased selection:bg-emerald-500/20 selection:text-emerald-900">
+<body class="theme-ag font-sans antialiased text-slate-900 selection:bg-emerald-500/20 selection:text-emerald-900">
 
   <div class="portfolio-container max-w-4xl mx-auto px-3 sm:px-4 py-4 sm:py-6 space-y-5">
     
@@ -307,7 +292,7 @@
     <header class="header-banner textured-surface px-4 py-3.5 sm:px-6 sm:py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
       <div class="flex items-center space-x-3 sm:space-x-4">
         <!-- Dynamic Header Icon -->
-        <div id="header-icon-box" class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center shrink-0 shadow-md text-white transition-all duration-300" style="background-color: var(--theme-accent);">
+        <div id="header-icon-box" class="w-10 h-10 sm:w-11 sm:h-11 rounded-none flex items-center justify-center shrink-0 text-white transition-all duration-300" style="background-color: var(--theme-accent);">
           <svg id="header-icon-ag" class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
           </svg>
@@ -318,7 +303,7 @@
         
         <div>
           <div class="flex items-center gap-2 flex-wrap">
-            <h1 id="header-title" class="text-sm sm:text-base font-extrabold text-white tracking-wide uppercase">
+            <h1 id="header-title" class="text-sm sm:text-base font-semibold text-white tracking-wide uppercase">
               GSEA SEMESTER 1 AG
             </h1>
           </div>
@@ -331,25 +316,25 @@
       <!-- Right Header Actions (Track Switcher & Return Link) -->
       <div class="flex items-center gap-2.5 self-start md:self-auto shrink-0">
         <!-- Dual-Track Switcher -->
-        <div class="inline-flex items-center bg-black/40 p-1 rounded-lg border border-white/15 shadow-inner" role="tablist">
-          <button id="tab-btn-ag" type="button" onclick="switchTrack('ag')" class="px-2.5 py-1 rounded-md text-xs font-black transition-all cursor-pointer flex items-center gap-1.5 text-white bg-emerald-600 shadow-xs">
+        <div class="inline-flex items-center bg-black/40 p-1 rounded-none border border-white/15" role="tablist">
+          <button id="tab-btn-ag" type="button" onclick="switchTrack('ag')" class="px-2.5 py-1 rounded-none text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 text-white bg-emerald-600">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
             <span>AG</span>
           </button>
-          <button id="tab-btn-aas" type="button" onclick="switchTrack('aas')" class="px-2.5 py-1 rounded-md text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 text-white/70 hover:text-white hover:bg-white/10">
+          <button id="tab-btn-aas" type="button" onclick="switchTrack('aas')" class="px-2.5 py-1 rounded-none text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 text-white/70 hover:text-white hover:bg-white/10">
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
             <span>AT</span>
           </button>
         </div>
 
         <!-- Return to Course Deck Link -->
-        <a id="return-deck-link" href="index.html" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-black/45 hover:bg-black/60 text-slate-100 hover:text-white border border-white/15 text-xs font-semibold transition-all no-underline shadow-inner hover:-translate-y-[1px]" title="Return to Main Course Deck">
+        <a id="return-deck-link" href="index.html" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-none bg-black/45 hover:bg-black/60 text-slate-100 hover:text-white border border-white/15 text-xs font-semibold transition-all no-underline" title="Return to Main Course Deck">
           <span>Deck ↗</span>
         </a>
 
         <!-- Live DB Beacon -->
-        <div id="conn-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/40 border border-white/15 text-[11px] font-mono font-bold text-slate-200">
-          <span id="conn-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <div id="conn-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-none bg-black/40 border border-white/15 text-[11px] font-mono font-bold text-slate-200">
+          <span id="conn-dot" class="w-2 h-2 rounded-none bg-emerald-400"></span>
           <span id="conn-text">Live</span>
         </div>
       </div>
@@ -362,8 +347,7 @@
           <h2 class="section-title">1. Student Authentication</h2>
           <p class="text-xs text-slate-500 mt-0.5">Select your name from the promotion roster and enter your 4-digit security PIN.</p>
         </div>
-        <span id="authStatusPill" class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
-          Not Signed In
+        <span id="authStatusPill" class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-none bg-slate-100 text-slate-600 border border-slate-200">Not Signed In
         </span>
       </div>
 
@@ -404,16 +388,16 @@
         </div>
 
         <div class="grid grid-cols-2 gap-2.5">
-          <button id="btnLoad" type="button" onclick="fetchHistory()" class="w-full btn-submit font-bold h-11 px-3 rounded-lg text-sm transition flex items-center justify-center">
+          <button id="btnLoad" type="button" onclick="fetchHistory()" class="w-full btn-submit font-bold h-11 px-3 rounded-none text-sm transition flex items-center justify-center">
             Load Logs
           </button>
-          <button id="btnSignOut" type="button" onclick="signOut()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 font-semibold h-11 px-3 rounded-lg text-sm transition flex items-center justify-center">
+          <button id="btnSignOut" type="button" onclick="signOut()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 font-semibold h-11 px-3 rounded-none text-sm transition flex items-center justify-center">
             Sign Out
           </button>
         </div>
       </div>
 
-      <div id="authStatusAlert" class="hidden text-xs mt-3.5 px-3.5 py-2.5 rounded-lg border font-medium"></div>
+      <div id="authStatusAlert" class="hidden text-xs mt-3.5 px-3.5 py-2.5 rounded-none border font-medium"></div>
     </div>
 
     <!-- Section 2: Portfolio Entry Submission Form -->
@@ -423,27 +407,27 @@
           <h2 id="form-section-title" class="section-title">2. New Session Entry</h2>
           <p class="text-xs text-slate-500 mt-0.5">Please provide a thorough self-evaluation for today's session.</p>
         </div>
-        <span id="draftSavedIndicator" class="text-xs text-emerald-700 font-semibold flex items-center gap-1.5 hidden bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
-          <span>💾</span> Draft auto-saved
+        <span id="draftSavedIndicator" class="text-xs text-emerald-700 font-semibold flex items-center gap-1.5 hidden bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-none">
+          <span></span> Draft auto-saved
         </span>
       </div>
 
       <!-- Edit Mode Banner (Visible only when actively editing an existing entry) -->
-      <div id="editModeBanner" class="hidden text-xs p-3.5 rounded-xl border border-sky-300 bg-sky-50 text-sky-900 flex items-center justify-between gap-3">
+      <div id="editModeBanner" class="hidden text-xs p-3.5 rounded-none border border-sky-300 bg-sky-50 text-sky-900 flex items-center justify-between gap-3">
         <div class="flex items-center gap-2 min-w-0">
-          <span class="text-base shrink-0">✏️</span>
+          <span class="text-base shrink-0"></span>
           <span class="truncate"><strong>Editing Mode:</strong> Updating logged reflection for <strong id="editModeTarget">Module 1 • Session 1</strong>.</span>
         </div>
-        <button type="button" onclick="cancelEditingEntry()" class="px-2.5 py-1 rounded-md text-xs font-bold text-slate-700 bg-white hover:bg-slate-100 border border-slate-300 transition cursor-pointer shrink-0 shadow-2xs">
+        <button type="button" onclick="cancelEditingEntry()" class="px-2.5 py-1 rounded-none text-xs font-bold text-slate-700 bg-white hover:bg-slate-100 border border-slate-300 transition cursor-pointer shrink-0">
           Cancel Edit
         </button>
       </div>
 
       <!-- Track & Session Verification Alert Banner -->
-      <div class="p-3 sm:p-3.5 rounded-xl border border-amber-300 bg-amber-50/90 text-amber-950 flex items-start sm:items-center gap-2.5 shadow-2xs">
-        <span class="text-base shrink-0 select-none">⚠️</span>
+      <div class="p-3 sm:p-3.5 rounded-none border border-amber-300 bg-amber-50/90 text-amber-950 flex items-start sm:items-center gap-2.5">
+        <span class="text-base shrink-0 select-none"></span>
         <div class="text-xs leading-relaxed">
-          <strong class="font-black text-amber-900 tracking-wide uppercase">Important Check:</strong>
+          <strong class="font-bold text-amber-900 tracking-wide uppercase">Important Check:</strong>
           Please verify your <strong class="underline decoration-amber-500/60 underline-offset-2">Curriculum Track</strong> (top right: AG vs. AT) and <strong class="underline decoration-amber-500/60 underline-offset-2">Module &amp; Session</strong> selection below <em>before</em> completing and submitting the form.
         </div>
       </div>
@@ -469,7 +453,7 @@
       </div>
 
       <!-- Module Completed Banner (Only displayed when all 5 sessions in module are completed) -->
-      <div id="moduleCompletedBanner" class="hidden text-xs p-3.5 rounded-xl border border-blue-500/30 bg-blue-50/80 text-blue-900 flex items-center gap-2.5">
+      <div id="moduleCompletedBanner" class="hidden text-xs p-3.5 rounded-none border border-blue-500/30 bg-blue-50/80 text-blue-900 flex items-center gap-2.5">
       </div>
 
       <!-- Question 1: Key Vocabulary -->
@@ -517,7 +501,7 @@
       </div>
 
       <!-- Question 5: Formative Evaluation Preparedness (Scale 1-10) -->
-      <div class="p-4 rounded-xl bg-slate-50/80 border border-slate-200 space-y-3">
+      <div class="p-4 rounded-none bg-slate-50/80 border border-slate-200 space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
           <div>
             <label id="lbl-evalrating" for="evalRating" class="field-label mb-0 text-slate-800">
@@ -527,14 +511,13 @@
               Rate your current confidence and readiness for the upcoming 30-minute oral Formative Evaluation tutorial on a scale of 1 to 10.
             </p>
           </div>
-          <span id="evalRatingBadge" class="theme-badge font-bold font-mono text-xs px-2.5 py-0.5 rounded-full shrink-0 self-start sm:self-auto">
-            7 / 10
+          <span id="evalRatingBadge" class="theme-badge font-bold font-mono text-xs px-2.5 py-0.5 rounded-none shrink-0 self-start sm:self-auto">7 / 10
           </span>
         </div>
         
         <input type="range" id="evalRating" min="1" max="10" value="7" step="1" 
                oninput="syncRating('evalRating', this.value)" 
-               class="w-full h-2 rounded-lg appearance-none cursor-pointer bg-slate-200" style="accent-color: var(--theme-accent);">
+               class="w-full h-2 rounded-none appearance-none cursor-pointer bg-slate-200" style="accent-color: var(--theme-accent);">
         
         <div class="grid grid-cols-10 gap-1 sm:gap-1.5" id="evalRatingPills">
           <button type="button" onclick="setRating('evalRating', 1)" class="rating-btn" data-val="1">1</button>
@@ -567,7 +550,7 @@
           <textarea id="toeicPrep" rows="2" class="form-input"></textarea>
         </div>
 
-        <div class="p-4 rounded-xl bg-slate-50/80 border border-slate-200 space-y-3">
+        <div class="p-4 rounded-none bg-slate-50/80 border border-slate-200 space-y-3">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
             <div>
               <label for="toeicRating" class="field-label mb-0 text-slate-800">
@@ -577,14 +560,13 @@
                 Rate your current confidence and readiness for your upcoming official TOEIC test on a scale of 1 to 10.
               </p>
             </div>
-            <span id="toeicRatingBadge" class="theme-badge font-bold font-mono text-xs px-2.5 py-0.5 rounded-full shrink-0 self-start sm:self-auto">
-              7 / 10
+            <span id="toeicRatingBadge" class="theme-badge font-bold font-mono text-xs px-2.5 py-0.5 rounded-none shrink-0 self-start sm:self-auto">7 / 10
             </span>
           </div>
           
           <input type="range" id="toeicRating" min="1" max="10" value="7" step="1" 
                  oninput="syncRating('toeicRating', this.value)" 
-                 class="w-full h-2 rounded-lg appearance-none cursor-pointer bg-slate-200" style="accent-color: var(--theme-accent);">
+                 class="w-full h-2 rounded-none appearance-none cursor-pointer bg-slate-200" style="accent-color: var(--theme-accent);">
           
           <div class="grid grid-cols-10 gap-1 sm:gap-1.5" id="toeicRatingPills">
             <button type="button" onclick="setRating('toeicRating', 1)" class="rating-btn" data-val="1">1</button>
@@ -608,10 +590,10 @@
 
       <!-- Form Submission Controls -->
       <div class="pt-2 flex items-center gap-3">
-        <button type="submit" id="btnSubmit" class="flex-1 btn-submit font-bold h-11 py-2 rounded-xl text-sm transition flex items-center justify-center gap-2">
+        <button type="submit" id="btnSubmit" class="flex-1 btn-submit font-bold h-11 py-2 rounded-none text-sm transition flex items-center justify-center gap-2">
           <span>Submit Portfolio Entry</span>
         </button>
-        <button type="button" id="btnCancelEdit" onclick="cancelEditingEntry()" class="hidden px-4 h-11 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition cursor-pointer">
+        <button type="button" id="btnCancelEdit" onclick="cancelEditingEntry()" class="hidden px-4 h-11 rounded-none text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition cursor-pointer">
           Cancel
         </button>
       </div>
@@ -624,8 +606,7 @@
           <h2 class="section-title">3. Portfolio Completion Checklist</h2>
           <p id="checklistSubtitle" class="text-xs text-slate-500 mt-0.5">Track your 15 required session logs across all three modules.</p>
         </div>
-        <span id="checklistStatusPill" class="text-xs font-mono font-bold px-3 py-1 rounded-full theme-badge">
-          0 / 15 completed
+        <span id="checklistStatusPill" class="text-xs font-mono font-bold px-3 py-1 rounded-none theme-badge">0 / 15 completed
         </span>
       </div>
 
@@ -645,15 +626,15 @@
 
         <div class="flex items-center gap-2 no-print">
           <!-- Filter Buttons -->
-          <div class="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-xs font-semibold">
-            <button type="button" onclick="setModuleFilter('all')" id="filter-btn-all" class="px-2.5 py-1 rounded-md transition text-slate-700 bg-white shadow-2xs font-bold">All</button>
-            <button type="button" onclick="setModuleFilter('Module 1')" id="filter-btn-m1" class="px-2.5 py-1 rounded-md transition text-slate-600 hover:text-slate-900">M1</button>
-            <button type="button" onclick="setModuleFilter('Module 2')" id="filter-btn-m2" class="px-2.5 py-1 rounded-md transition text-slate-600 hover:text-slate-900">M2</button>
-            <button type="button" onclick="setModuleFilter('Module 3')" id="filter-btn-m3" class="px-2.5 py-1 rounded-md transition text-slate-600 hover:text-slate-900">M3</button>
+          <div class="inline-flex rounded-none border border-slate-200 bg-slate-50 p-0.5 text-xs font-semibold">
+            <button type="button" onclick="setModuleFilter('all')" id="filter-btn-all" class="px-2.5 py-1 rounded-none transition text-slate-700 bg-white font-bold">All</button>
+            <button type="button" onclick="setModuleFilter('Module 1')" id="filter-btn-m1" class="px-2.5 py-1 rounded-none transition text-slate-600 hover:text-slate-900">M1</button>
+            <button type="button" onclick="setModuleFilter('Module 2')" id="filter-btn-m2" class="px-2.5 py-1 rounded-none transition text-slate-600 hover:text-slate-900">M2</button>
+            <button type="button" onclick="setModuleFilter('Module 3')" id="filter-btn-m3" class="px-2.5 py-1 rounded-none transition text-slate-600 hover:text-slate-900">M3</button>
           </div>
 
           <!-- Print / PDF Export Button -->
-          <button type="button" onclick="window.print()" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition flex items-center gap-1.5 shadow-2xs">
+          <button type="button" onclick="window.print()" class="px-3 py-1.5 rounded-none border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition flex items-center gap-1.5">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
             <span>Print / PDF</span>
           </button>
@@ -674,13 +655,13 @@
   <footer id="portfolio-fixed-footer" class="portfolio-fixed-footer no-print">
     <div class="max-w-4xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between text-xs text-slate-300">
       <div class="flex items-center gap-2 min-w-0">
-        <span id="footer-track-badge" class="px-2 py-0.5 rounded text-[10px] font-mono font-bold text-white bg-emerald-600 shadow-xs shrink-0">AG • LV101E</span>
+        <span id="footer-track-badge" class="px-2 py-0.5 rounded-none text-[10px] font-mono font-bold text-white bg-[#009FE3] shrink-0">AG • LV101E</span>
         <span id="footer-course-title" class="font-bold text-white tracking-wide truncate text-[11px] sm:text-xs">GSEA Semester 1 General English (AG)</span>
       </div>
       <div class="flex items-center gap-2 shrink-0">
         <span class="text-slate-300 hidden sm:inline text-[11px] sm:text-xs">Phil PARRIS <span class="text-slate-400 font-mono text-[10px] sm:text-[11px]">(LH/LAN)</span></span>
         <span class="text-slate-500 hidden sm:inline">•</span>
-        <span id="footer-version-badge" class="font-mono text-emerald-400 font-bold bg-black/40 px-2 py-0.5 rounded border border-white/10 text-[10px] sm:text-xs">v1.2.0</span>
+        <span id="footer-version-badge" class="font-mono text-[#009FE3] font-bold bg-black/40 px-2 py-0.5 rounded-none border border-white/10 text-[10px] sm:text-xs">V2.0.1</span>
       </div>
     </div>
   </footer>
@@ -818,7 +799,7 @@
 
       // 1. Update body class & CSS variables
       const inDrawer = (window.self !== window.top) || document.documentElement.classList.contains('in-drawer-mode');
-      document.body.className = `${config.themeClass} ${inDrawer ? 'in-drawer-mode ' : ''}antialiased selection:bg-emerald-500/20 selection:text-emerald-900`;
+      document.body.className = `${config.themeClass} ${inDrawer ?'in-drawer-mode':''}antialiased selection:bg-emerald-500/20 selection:text-emerald-900`;
 
       // 2. Update Header branding
       document.getElementById("header-title").innerText = config.title;
@@ -829,13 +810,13 @@
       if (trackKey === "ag") {
         agIcon.classList.remove("hidden");
         aasIcon.classList.add("hidden");
-        document.getElementById("tab-btn-ag").className = "px-2.5 py-1 rounded-md text-xs font-black transition-all cursor-pointer flex items-center gap-1.5 text-white bg-emerald-600 shadow-xs";
-        document.getElementById("tab-btn-aas").className = "px-2.5 py-1 rounded-md text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 text-white/70 hover:text-white hover:bg-white/10";
+        document.getElementById("tab-btn-ag").className = "px-2.5 py-1 rounded-none text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 text-white bg-emerald-600";
+        document.getElementById("tab-btn-aas").className = "px-2.5 py-1 rounded-none text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 text-white/70 hover:text-white hover:bg-white/10";
       } else {
         agIcon.classList.add("hidden");
         aasIcon.classList.remove("hidden");
-        document.getElementById("tab-btn-ag").className = "px-2.5 py-1 rounded-md text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 text-white/70 hover:text-white hover:bg-white/10";
-        document.getElementById("tab-btn-aas").className = "px-2.5 py-1 rounded-md text-xs font-black transition-all cursor-pointer flex items-center gap-1.5 text-white bg-blue-600 shadow-xs";
+        document.getElementById("tab-btn-ag").className = "px-2.5 py-1 rounded-none text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 text-white/70 hover:text-white hover:bg-white/10";
+        document.getElementById("tab-btn-aas").className = "px-2.5 py-1 rounded-none text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 text-white bg-[#009FE3]";
       }
 
       // 3. Update Module Dropdown
@@ -898,14 +879,14 @@
       if (footerBadge && footerTitle) {
         if (trackKey === "ag") {
           footerBadge.innerText = "AG • LV101E";
-          footerBadge.className = "px-2 py-0.5 rounded text-[10px] font-mono font-bold text-white bg-emerald-600 shadow-xs shrink-0";
+          footerBadge.className = "px-2 py-0.5 rounded-none text-[10px] font-mono font-bold text-white bg-emerald-600 shrink-0";
           footerTitle.innerText = "GSEA Semester 1 General English (AG)";
-          if (footerVersion) footerVersion.className = "font-mono text-emerald-400 font-bold bg-black/40 px-2 py-0.5 rounded border border-white/10 text-[10px] sm:text-xs";
+          if (footerVersion) footerVersion.className = "font-mono text-emerald-400 font-bold bg-black/40 px-2 py-0.5 rounded-none border border-white/10 text-[10px] sm:text-xs";
         } else {
           footerBadge.innerText = "AT • LV121E";
-          footerBadge.className = "px-2 py-0.5 rounded text-[10px] font-mono font-bold text-white bg-blue-600 shadow-xs shrink-0";
+          footerBadge.className = "px-2 py-0.5 rounded-none text-[10px] font-mono font-bold text-white bg-[#009FE3] shrink-0";
           footerTitle.innerText = "GSEA Semester 1 Technical English (AT)";
-          if (footerVersion) footerVersion.className = "font-mono text-blue-400 font-bold bg-black/40 px-2 py-0.5 rounded border border-white/10 text-[10px] sm:text-xs";
+          if (footerVersion) footerVersion.className = "font-mono text-blue-400 font-bold bg-black/40 px-2 py-0.5 rounded-none border border-white/10 text-[10px] sm:text-xs";
         }
       }
 
@@ -1003,7 +984,7 @@
       resetFormInputs();
       showAuthStatus("Signed out successfully.", false);
       document.getElementById("authStatusPill").innerText = "Not Signed In";
-      document.getElementById("authStatusPill").className = "text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200";
+      document.getElementById("authStatusPill").className = "text-xs font-mono font-bold px-2.5 py-0.5 rounded-none bg-slate-100 text-slate-600 border border-slate-200";
     }
 
     function showAuthStatus(message, isError) {
@@ -1158,7 +1139,7 @@
           currentLoadedLogs = Array.from(logMap.values());
 
           document.getElementById("authStatusPill").innerText = `Signed In: ${student}`;
-          document.getElementById("authStatusPill").className = "text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300";
+          document.getElementById("authStatusPill").className = "text-xs font-mono font-bold px-2.5 py-0.5 rounded-none bg-emerald-100 text-emerald-800 border border-emerald-300";
 
           renderChecklist();
           renderHistoryLogs();
@@ -1238,7 +1219,7 @@
         const pill = document.getElementById("authStatusPill");
         if (pill) {
           pill.innerText = `Signed In: ${student}`;
-          pill.className = "text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300";
+          pill.className = "text-xs font-mono font-bold px-2.5 py-0.5 rounded-none bg-emerald-100 text-emerald-800 border border-emerald-300";
         }
       } catch (authErr) {
         showAuthStatus("Unable to reach authentication server to verify PIN. Please check your connection.", true);
@@ -1413,13 +1394,13 @@
             modCompleted++;
             totalCompleted++;
             return `
-              <span class="inline-flex items-center justify-center text-[10px] font-bold font-mono px-2 py-1 rounded bg-emerald-100 text-emerald-800 border border-emerald-300" title="Completed: Session ${sNum}">
+              <span class="inline-flex items-center justify-center text-[10px] font-bold font-mono px-2 py-1 rounded-none bg-emerald-100 text-emerald-800 border border-emerald-300" title="Completed: Session ${sNum}">
                 ✓ ${sLabel}
               </span>
             `;
           } else {
             return `
-              <span class="inline-flex items-center justify-center text-[10px] font-mono px-2 py-1 rounded bg-slate-100 text-slate-400 border border-slate-200" title="Pending: Session ${sNum}">
+              <span class="inline-flex items-center justify-center text-[10px] font-mono px-2 py-1 rounded-none bg-slate-100 text-slate-400 border border-slate-200" title="Pending: Session ${sNum}">
                 ${sLabel}
               </span>
             `;
@@ -1427,10 +1408,10 @@
         }).join("");
 
         return `
-          <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2.5">
+          <div class="p-3.5 rounded-none border border-slate-200 bg-slate-50/70 space-y-2.5">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold text-slate-800">${modKey}</span>
-              <span class="text-[10px] font-bold font-mono px-2 py-0.5 rounded-full ${modCompleted === 5 ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'}">
+              <span class="text-[10px] font-bold font-mono px-2 py-0.5 rounded-none ${modCompleted === 5 ?'bg-emerald-100 text-emerald-800':'bg-slate-200 text-slate-600'}">
                 ${modCompleted} / 5
               </span>
             </div>
@@ -1509,7 +1490,7 @@
         if (banner) {
           banner.classList.remove("hidden");
           banner.innerHTML = `
-            <span class="text-base shrink-0">🛡️</span>
+            <span class="text-base shrink-0"></span>
             <div><strong>Module Completed:</strong> All 5 sessions for <strong>${escapeHtml(modKey)}</strong> have been completed and recorded. Select another module above to log new entries.</div>
           `;
         }
@@ -1593,7 +1574,7 @@
       }
       if (cancelBtn) cancelBtn.classList.remove("hidden");
       if (submitBtn) {
-        submitBtn.innerHTML = `<span>💾</span> <span>Update &amp; Save Reflection</span>`;
+        submitBtn.innerHTML = `<span></span> <span>Update &amp; Save Reflection</span>`;
         submitBtn.disabled = false;
         submitBtn.classList.remove("opacity-50", "cursor-not-allowed");
       }
@@ -1633,9 +1614,9 @@
         if (!btn) return;
         const target = (f === "all") ? "all" : `Module ${f.replace("m", "")}`;
         if (target === modFilter) {
-          btn.className = "px-2.5 py-1 rounded-md transition text-slate-900 bg-white shadow-2xs font-bold";
+          btn.className = "px-2.5 py-1 rounded-none transition text-slate-900 bg-white font-bold";
         } else {
-          btn.className = "px-2.5 py-1 rounded-md transition text-slate-600 hover:text-slate-900";
+          btn.className = "px-2.5 py-1 rounded-none transition text-slate-600 hover:text-slate-900";
         }
       });
       renderHistoryLogs();
@@ -1671,13 +1652,13 @@
         const isAasEntry = (currentTrack === "aas");
 
         return `
-          <div class="p-4 sm:p-5 rounded-xl border border-slate-200 bg-white shadow-xs space-y-3.5 print-page-break">
+          <div class="p-4 sm:p-5 rounded-none border border-slate-200 bg-white space-y-3.5 print-page-break">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
               <div class="flex items-center gap-2">
-                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full theme-badge font-mono">
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-none theme-badge font-mono">
                   ${escapeHtml(entry.track || currentTrack.toUpperCase())} • ${escapeHtml(modKey)}
                 </span>
-                <span class="text-xs font-semibold text-slate-800 bg-slate-100 px-2 py-0.5 rounded">
+                <span class="text-xs font-semibold text-slate-800 bg-slate-100 px-2 py-0.5 rounded-none">
                   ${escapeHtml(entry.session)}
                 </span>
               </div>
@@ -1685,7 +1666,7 @@
                 <span class="text-[11px] font-mono text-slate-400">
                   ${escapeHtml(entry.timestamp || "")}
                 </span>
-                <button type="button" onclick="startEditingEntry(${idx})" class="no-print inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition cursor-pointer shadow-2xs hover:border-slate-400" title="Edit this logged reflection">
+                <button type="button" onclick="startEditingEntry(${idx})" class="no-print inline-flex items-center gap-1 px-2.5 py-1 rounded-none text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition cursor-pointer hover:border-slate-400" title="Edit this logged reflection">
                   <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
                   <span>Edit</span>
                 </button>
@@ -1720,13 +1701,13 @@
             <div class="flex flex-wrap items-center gap-2 pt-1 border-t border-slate-100">
               <div class="text-[11px] font-semibold text-slate-600 flex items-center gap-1.5">
                 <span>FE Preparedness:</span>
-                <span class="theme-badge font-mono font-bold px-2 py-0.5 rounded-full">${escapeHtml(String(entry.evalRating || "—"))} / 10</span>
+                <span class="theme-badge font-mono font-bold px-2 py-0.5 rounded-none">${escapeHtml(String(entry.evalRating || "—"))} / 10</span>
               </div>
 
               ${!isAasEntry && entry.toeicRating ? `
                 <div class="text-[11px] font-semibold text-slate-600 flex items-center gap-1.5 ml-2">
                   <span>TOEIC Preparedness:</span>
-                  <span class="bg-slate-100 text-slate-800 border border-slate-300 font-mono font-bold px-2 py-0.5 rounded-full">${escapeHtml(String(entry.toeicRating))} / 10</span>
+                  <span class="bg-slate-100 text-slate-800 border border-slate-300 font-mono font-bold px-2 py-0.5 rounded-none">${escapeHtml(String(entry.toeicRating))} / 10</span>
                 </div>
               ` : ''}
             </div>
@@ -1804,14 +1785,14 @@
         const dot = document.getElementById("conn-dot");
         const text = document.getElementById("conn-text");
         if (data.success) {
-          dot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
+          dot.className = "w-2 h-2 rounded-none bg-emerald-400";
           text.innerText = "Live";
         }
       } catch (e) {
         const dot = document.getElementById("conn-dot");
         const text = document.getElementById("conn-text");
         if (dot && text) {
-          dot.className = "w-2 h-2 rounded-full bg-amber-400";
+          dot.className = "w-2 h-2 rounded-none bg-amber-400";
           text.innerText = "Connected";
         }
       }

@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ENAC GSEA · Semester 1 AT · Module 1, Session 1 — Introduction &amp; Aviation Survey</title>
+  <style>
+    @font-face {
+      font-family: 'IBM Plex Sans';
+      src: url('../fonts/ibm-plex-sans-latin-400-normal.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'IBM Plex Sans';
+      src: url('../fonts/ibm-plex-sans-latin-500-normal.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'IBM Plex Sans';
+      src: url('../fonts/ibm-plex-sans-latin-600-normal.woff2') format('woff2');
+      font-weight: 600;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'IBM Plex Sans';
+      src: url('../fonts/ibm-plex-sans-latin-700-normal.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'IBM Plex Mono';
+      src: url('../fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'IBM Plex Mono';
+      src: url('../fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'IBM Plex Mono';
+      src: url('../fonts/ibm-plex-mono-latin-600-normal.woff2') format('woff2');
+      font-weight: 600;
+      font-style: normal;
+    }
+
+    @page {
+      size: A4;
+      margin: 14mm 16mm 18mm 16mm;
+      @bottom-left {
+        content: "ENAC GSEA · Département LH / LAN · Technical English (AT LV121E)";
+        font-family: "IBM Plex Sans", -apple-system, sans-serif;
+        font-size: 8pt;
+        color: #64748b;
+        border-top: 1px solid #cbd5e1;
+        padding-top: 5px;
+        vertical-align: top;
+      }
+      @bottom-center {
+        content: "";
+        border-top: 1px solid #cbd5e1;
+        padding-top: 5px;
+        vertical-align: top;
+      }
+      @bottom-right {
+        content: "Page " counter(page) " of " counter(pages);
+        font-family: "IBM Plex Sans", -apple-system, sans-serif;
+        font-size: 8pt;
+        color: #64748b;
+        border-top: 1px solid #cbd5e1;
+        padding-top: 5px;
+        vertical-align: top;
+        white-space: nowrap;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      border-radius: 0 !important;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      color: #1e293b;
+      font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 9.4pt;
+      line-height: 1.43;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Header (Page 1) */
+    .doc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #009FE3;
+      margin-bottom: 12px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .kicker {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 8pt;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #0284c7;
+      margin: 0 0 3px 0;
+    }
+    h1 {
+      font-size: 18pt;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0 0 2px 0;
+      letter-spacing: -0.015em;
+      line-height: 1.15;
+    }
+    .subtitle {
+      font-size: 9.4pt;
+      color: #475569;
+      margin: 0;
+    }
+    .enac-logo {
+      height: 38px;
+      width: auto;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    /* Callout Left-Bar */
+    .scenario-box {
+      border-left: 3px solid #009FE3;
+      padding: 5px 12px;
+      margin-bottom: 12px;
+      font-size: 9.4pt;
+      color: #1e293b;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .scenario-box strong {
+      color: #0f172a;
+    }
+    .lesson-flow-note {
+      font-size: 8.7pt;
+      color: #1e293b;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      padding: 5px 10px;
+      margin-bottom: 11px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    /* Section Headings */
+    h2 {
+      font-size: 11.8pt;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 14px 0 6px 0;
+      padding-bottom: 3px;
+      border-bottom: 1px solid #e2e8f0;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-size: 9.8pt;
+      font-weight: 600;
+      color: #0284c7;
+      margin: 11px 0 5px 0;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    p {
+      margin: 0 0 7px 0;
+    }
+    ul, ol {
+      margin: 0 0 8px 0;
+      padding-left: 16px;
+    }
+    li {
+      margin-bottom: 4px;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 7px 0 10px 0;
+      font-size: 8.9pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    thead {
+      display: table-header-group;
+    }
+    tr {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    th {
+      background: #f0f9ff;
+      color: #0f172a;
+      font-weight: 600;
+      text-align: left;
+      padding: 6px 8px;
+      border: 1px solid #cbd5e1;
+      border-bottom: 1.5px solid #009FE3;
+    }
+    td {
+      padding: 6px 8px;
+      border: 1px solid #cbd5e1;
+      vertical-align: top;
+      color: #1e293b;
+    }
+    td strong {
+      color: #0f172a;
+    }
+
+    /* Diagram Frame */
+    .diagram-card {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      padding: 9px 11px 7px 11px;
+      margin: 7px 0 10px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .diagram-caption {
+      font-size: 8.3pt;
+      color: #475569;
+      margin: 5px 0 0 0;
+      padding-top: 5px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    /* Meta Strip */
+    .meta-strip {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 8pt;
+      color: #0f172a;
+      background: #f0f9ff;
+      border: 1px solid #cbd5e1;
+      padding: 6px 10px;
+      margin: 6px 0 10px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    /* Write-in Lines */
+    .write-lines {
+      margin: 4px 0 9px 0;
+    }
+    .write-line {
+      height: 19px;
+      border-bottom: 1px solid #94a3b8;
+      width: 100%;
+    }
+    .q-block {
+      margin-bottom: 8px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .q-label {
+      font-size: 9.1pt;
+      color: #0f172a;
+      margin-bottom: 2px;
+    }
+
+    /* Gap-fill Practice */
+    .practice-list {
+      padding-left: 16px;
+      margin: 6px 0 12px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .practice-list li {
+      margin-bottom: 7px;
+      font-size: 9.2pt;
+    }
+    .blank {
+      display: inline-block;
+      width: 95px;
+      border-bottom: 1px solid #475569;
+      margin: 0 3px;
+    }
+    .choices {
+      color: #64748b;
+      font-size: 8.4pt;
+    }
+
+    /* 2x2 Dilemma Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 8px 0 10px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .dilemma-card {
+      border: 1px solid #cbd5e1;
+      padding: 8px 10px;
+      background: #ffffff;
+    }
+    .dilemma-tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 7.5pt;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: #0284c7;
+      margin-bottom: 3px;
+      display: block;
+    }
+    .dilemma-q {
+      font-size: 8.9pt;
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 4px;
+      line-height: 1.35;
+    }
+    .dilemma-sides {
+      font-size: 8.2pt;
+      color: #475569;
+      line-height: 1.36;
+    }
+
+    /* Natural Starters */
+    .starters {
+      font-size: 8.9pt;
+      color: #334155;
+      margin: 6px 0 8px 0;
+      line-height: 1.46;
+    }
+    .starters strong {
+      color: #0284c7;
+    }
+
+    /* Stress Highlight */
+    .stress {
+      color: #0284c7;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    /* Checklist */
+    .checklist {
+      list-style: none;
+      padding-left: 0;
+      margin: 6px 0 10px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .checklist li {
+      margin-bottom: 5px;
+      font-size: 9.2pt;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="doc-header">
+    <div>
+      <p class="kicker">ENAC GSEA &middot; Semester 1 Technical English (AT LV121E) &middot; Module 1, Session 1</p>
+      <h1>Introduction &amp; Aviation Survey</h1>
+      <p class="subtitle">Student Handout &middot; Commercial Aviation Dilemmas, Passenger Rights &amp; Everyday Rules</p>
+    </div>
+    <img src="../images/enac_rf_logo.png" alt="ENAC" class="enac-logo">
+  </header>
+
+  <div class="scenario-box">
+    <strong>Today’s Scenario:</strong> It is a busy evening at Toulouse-Blagnac (TLS). Flight AF1420 to Paris-CDG is held up by more than four hours, Gate 14 is crowded, and ground staff have to sort out passenger complaints and explain airport rules calmly in plain English.
+  </div>
+
+  <div class="lesson-flow-note">
+    <strong>How we work each lesson:</strong> In each class, we will go through this <strong>Lesson Worksheet (PDF)</strong>, practise the recommended <strong>Vocabulary</strong>, and explore the <strong>Additional Materials</strong> on the course hub.
+  </div>
+
+  <h2 style="margin-top: 6px;">1. Aviation News &amp; Quick Distinction Check</h2>
+  <p><strong>Pair Chat:</strong> Tell your partner one airline, airport, or air traffic story you noticed in the news this week. What happened, and how are airports balancing busy traffic with passenger comfort?</p>
+  <p><strong>Quick Distinction Check:</strong> Test each other in pairs on these 4 pairs in plain English without looking at the table below: <em>Landside vs. Airside</em> &middot; <em>Airline vs. Airport Operator</em> &middot; <em>Scheduled vs. Charter</em> &middot; <em>Delay vs. Cancellation</em>.</p>
+
+  <h3>Working Vocabulary (Plain-English Glossary &amp; Everyday Phrasal Verbs)</h3>
+  <p>Use these plain-English meanings and phrasal verbs as a quick reference while speaking today:</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 30%;">Term / Phrasal Verb</th>
+        <th>What It Means in Plain English</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Landside / Airside</strong></td>
+        <td><strong>Landside</strong> is the public area anyone can walk into (check-in, arrivals, car parks). <strong>Airside</strong> is past security, where only screened passengers and badged staff can go (gates, apron, runways).</td>
+      </tr>
+      <tr>
+        <td><strong>Airline vs. Airport Operator</strong></td>
+        <td>An <strong>airline</strong> owns or leases planes and flies passengers or cargo. An <strong>airport operator</strong> runs the ground site (terminals, runways, stands, fire crew).</td>
+      </tr>
+      <tr>
+        <td><strong>Scheduled vs. Charter</strong></td>
+        <td>A <strong>scheduled flight</strong> runs on a regular published timetable open to everyone. A <strong>charter flight</strong> is hired as a whole plane by a tour company, sports team, or group.</td>
+      </tr>
+      <tr>
+        <td><strong>EU261 (Passenger Rights)</strong></td>
+        <td>European rules saying airlines must look after delayed passengers (food, drinks, hotel) and pay compensation if a flight is 3+ hours late for a reason under the airline’s control.</td>
+      </tr>
+      <tr>
+        <td><strong>Hold up</strong></td>
+        <td>To delay a flight, queue, or passenger (e.g., <em>"A hydraulic issue held up Flight AF1420."</em>).</td>
+      </tr>
+      <tr>
+        <td><strong>Call off</strong></td>
+        <td>To cancel a flight completely, meaning the airline has to rebook passengers or pay them back.</td>
+      </tr>
+      <tr>
+        <td><strong>Sort out</strong></td>
+        <td>To fix a problem or organize a practical solution (e.g., <em>"Let me sort out meal vouchers for you."</em>).</td>
+      </tr>
+      <tr>
+        <td><strong>Calm down / Deal with</strong></td>
+        <td><strong>Calm down</strong> means helping an angry traveller relax. <strong>Deal with</strong> means handling a situation step by step.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Airport Zones: Landside to Airside</h3>
+  <div class="diagram-card">
+    <svg viewBox="0 0 680 165" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Airport Landside to Airside schematic">
+      <rect x="10" y="10" width="225" height="138" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+      <rect x="265" y="10" width="405" height="138" fill="#f0f9ff" stroke="#009FE3" stroke-width="1"/>
+
+      <text x="22" y="29" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#475569">LANDSIDE (PUBLIC)</text>
+      <text x="22" y="42" font-family="IBM Plex Sans, sans-serif" font-size="8.3" fill="#64748b">No boarding pass needed</text>
+
+      <text x="278" y="29" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#0284c7">AIRSIDE (RESTRICTED ZONE)</text>
+      <text x="278" y="42" font-family="IBM Plex Sans, sans-serif" font-size="8.3" fill="#0369a1">Boarding pass or staff ID badge required</text>
+
+      <rect x="22" y="58" width="90" height="42" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+      <text x="67" y="76" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.5" font-weight="600" fill="#0f172a">Drop-Off</text>
+      <text x="67" y="90" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="8" fill="#64748b">Car &amp; Bus Lane</text>
+
+      <line x1="112" y1="79" x2="128" y2="79" stroke="#64748b" stroke-width="1.2"/>
+      <polygon points="128,76 134,79 128,82" fill="#64748b"/>
+
+      <rect x="135" y="58" width="88" height="42" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+      <text x="179" y="76" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.5" font-weight="600" fill="#0f172a">Check-In</text>
+      <text x="179" y="90" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="8" fill="#64748b">&amp; Bag Drop</text>
+
+      <line x1="250" y1="6" x2="250" y2="154" stroke="#009FE3" stroke-width="2" stroke-dasharray="5,4"/>
+      <rect x="218" y="114" width="64" height="21" fill="#009FE3"/>
+      <text x="250" y="128" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="600" fill="#ffffff">SECURITY</text>
+
+      <line x1="223" y1="79" x2="274" y2="79" stroke="#009FE3" stroke-width="1.5"/>
+      <polygon points="274,76 280,79 274,82" fill="#009FE3"/>
+
+      <rect x="282" y="58" width="110" height="42" fill="#ffffff" stroke="#009FE3" stroke-width="1"/>
+      <text x="337" y="76" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.5" font-weight="600" fill="#0f172a">Boarding Gate</text>
+      <text x="337" y="90" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="8" fill="#475569">Lounge &amp; Shops</text>
+
+      <line x1="392" y1="79" x2="408" y2="79" stroke="#0284c7" stroke-width="1.2"/>
+      <polygon points="408,76 414,79 408,82" fill="#0284c7"/>
+
+      <rect x="415" y="58" width="110" height="42" fill="#ffffff" stroke="#009FE3" stroke-width="1"/>
+      <text x="470" y="76" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.5" font-weight="600" fill="#0f172a">Apron / Stand</text>
+      <text x="470" y="90" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="8" fill="#475569">Hi-Vis Vest Area</text>
+
+      <line x1="525" y1="79" x2="541" y2="79" stroke="#0284c7" stroke-width="1.2"/>
+      <polygon points="541,76 547,79 541,82" fill="#0284c7"/>
+
+      <rect x="548" y="58" width="110" height="42" fill="#ffffff" stroke="#009FE3" stroke-width="1"/>
+      <text x="603" y="76" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.5" font-weight="600" fill="#0f172a">Runway</text>
+      <text x="603" y="90" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="8" fill="#475569">Takeoff &amp; Landing</text>
+
+      <text x="470" y="129" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="8.2" fill="#0369a1">Only screened passengers board here &middot; Staff on the apron must wear hi-vis gear</text>
+    </svg>
+    <p class="diagram-caption">Airport boundary schematic: public Landside zones vs. controlled Airside zones.</p>
+  </div>
+
+  <h2>2. The Global Aviation Survey (Speed-Dating Rotation)</h2>
+  <p><strong>Pairs (Rotate after each topic):</strong> Partner A argues <em>for</em> stricter rules; Partner B defends more flexibility. Discuss each topic for 2–3 minutes, then Partner B rotates clockwise to a new partner.</p>
+
+  <p class="starters"><strong>Natural Starters:</strong> <em>“To be honest, I think…”</em> &middot; <em>“I see where you’re coming from, but…”</em> &middot; <em>“We have to balance passenger comfort with…”</em> &middot; <em>“In my view as a future aviation specialist…”</em></p>
+
+  <div class="grid-2">
+    <div class="dilemma-card">
+      <span class="dilemma-tag">Topic 01 &middot; Cabin Safety &amp; Alcohol</span>
+      <div class="dilemma-q">Should airports put a strict two-drink limit on passengers in terminal bars and on flights?</div>
+      <div class="dilemma-sides"><strong>For:</strong> Alcohol causes over 70% of violent cabin incidents and costly diversions.<br><strong>Against:</strong> Punishes calm travellers, cuts airport bar sales, and is hard to check across hubs.</div>
+    </div>
+    <div class="dilemma-card">
+      <span class="dilemma-tag">Topic 02 &middot; Budget vs. Legacy Carriers</span>
+      <div class="dilemma-q">Have low-cost airlines made flying open to everyone, or do extra bag and water fees frustrate passengers?</div>
+      <div class="dilemma-sides"><strong>For:</strong> Low base fares let students and families fly and pay only for what they pick.<br><strong>Against:</strong> Gate bag checks hold up boarding and make extra work for ground staff.</div>
+    </div>
+    <div class="dilemma-card">
+      <span class="dilemma-tag">Topic 03 &middot; Armed Pilots in the Cockpit</span>
+      <div class="dilemma-q">Should airline captains be allowed to carry a firearm in the cockpit (like the US FFDO program)?</div>
+      <div class="dilemma-sides"><strong>For:</strong> Gives a last line of defence if someone tries to break into the cockpit.<br><strong>Against:</strong> Bringing a gun onto a pressurized plane risks accidents; locked cockpit doors are safer.</div>
+    </div>
+    <div class="dilemma-card">
+      <span class="dilemma-tag">Topic 04 &middot; Space Tourism vs. Greener Flying</span>
+      <div class="dilemma-q">Can we justify space tourism while airlines are spending billions to cut down on emissions?</div>
+      <div class="dilemma-sides"><strong>For:</strong> Space flights drive new materials and cleaner propulsion research.<br><strong>Against:</strong> Ultra-rich space hops burn huge fuel and hurt public trust in greener aviation.</div>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-label"><strong>My Survey Notes:</strong> My view &amp; my partner’s strongest point (pick 1 topic to share out loud):</div>
+    <div class="write-lines">
+      <div class="write-line"></div>
+      <div class="write-line"></div>
+    </div>
+  </div>
+
+  <h2>3. Language Focus: Rules, Bans, Permission &amp; Advice</h2>
+  <p>When you explain airport rules or passenger rights, clear modal verbs show the difference between a strict rule, a total ban, an official permission, and friendly advice.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 26%;">Modal Phrase</th>
+        <th style="width: 26%;">What It Means</th>
+        <th>Everyday Airport Example (with Phrasal Verbs)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>must / have to /<br>be required to</strong></td>
+        <td>strict rule; no choice</td>
+        <td>All ground staff <strong>have to put on</strong> a hi-vis vest before stepping onto the apron.</td>
+      </tr>
+      <tr>
+        <td><strong>must not / can’t /<br>be not allowed to</strong></td>
+        <td>banned; not allowed</td>
+        <td>Passengers <strong>must not mess with</strong> smoke alarms inside aircraft toilets.</td>
+      </tr>
+      <tr>
+        <td><strong>can / may /<br>be allowed to</strong></td>
+        <td>official permission</td>
+        <td>Only trained technicians <strong>can hook up</strong> the ground power unit to the plane.</td>
+      </tr>
+      <tr>
+        <td><strong>should / be advised to</strong></td>
+        <td>good idea; advice</td>
+        <td>Airlines <strong>should let</strong> passengers <strong>know</strong> early when a flight is held up.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Practice: Spot the Right Modal</h3>
+  <p>Complete each real airport rule with the best phrase in parentheses, then check with your partner:</p>
+  <ol class="practice-list">
+    <li>Every carry-on bag <span class="blank"></span> go through the X-ray scanner before entering the concourse. <span class="choices">(must / is not allowed to / should if busy)</span></li>
+    <li>Service vehicles on the apron <span class="blank"></span> go faster than 25 km/h in marked lanes. <span class="choices">(can / must not / shouldn’t have)</span></li>
+    <li>Under special US rules, trained captains <span class="blank"></span> carry defensive gear only inside the cockpit. <span class="choices">(are allowed to / must without training / can’t)</span></li>
+    <li>Passengers travelling with babies <span class="blank"></span> to board early during priority pre-boarding. <span class="choices">(are invited / are banned / must be forced)</span></li>
+    <li>If a flight is held up for more than two hours, staff <span class="blank"></span> hand out free food and drink vouchers. <span class="choices">(must not / have to / can’t)</span></li>
+  </ol>
+
+  <h3>Pair Check: Rules vs. Advice</h3>
+  <div class="q-block">
+    <div class="q-label">1. Why is <em>“Staff should wear a hi-vis vest”</em> not strong enough for an airside safety rule?</div>
+    <div class="write-lines">
+      <div class="write-line"></div>
+    </div>
+  </div>
+  <div class="q-block">
+    <div class="q-label">2. Write one strict airport rule (<em>must / must not</em>) and one piece of passenger advice (<em>should</em>) of your own:</div>
+    <div class="write-lines">
+      <div class="write-line"></div>
+      <div class="write-line"></div>
+    </div>
+  </div>
+
+  <h2>4. Case Study: Flight AF1420 Delay &amp; EU261 Rules</h2>
+  <p>Read the briefing below carefully. You will use these exact facts and times in the Gate 14 roleplay.</p>
+
+  <div class="meta-strip">
+    Flight AF1420 &middot; TLS &rarr; Paris-CDG &middot; Airbus A320 (F-GKXH) &middot; Scheduled 18:45 &rarr; Revised 22:50 (+4h05) &middot; Gate 14 (142 passengers, 28 with tight connections)
+  </div>
+
+  <p><strong>What Happened:</strong> The incoming plane landed at Toulouse with a green hydraulic warning light. Mechanics had to swap out a pressure valve. The repair finished at 21:30, <strong>but</strong> Paris-CDG has a strict 23:30 night noise curfew. ATC gave AF1420 a new departure slot at 22:50 — a total hold-up of <strong>4 hours and 5 minutes</strong>. Tension is rising at Gate 14, and several business travellers are demanding cash right now.</p>
+
+  <div class="diagram-card">
+    <svg viewBox="0 0 680 120" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flight AF1420 delay timeline">
+      <line x1="55" y1="42" x2="625" y2="42" stroke="#009FE3" stroke-width="2.5"/>
+
+      <circle cx="55" cy="42" r="7" fill="#ffffff" stroke="#009FE3" stroke-width="2.5"/>
+      <text x="55" y="22" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#0f172a">18:15</text>
+      <text x="55" y="68" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="8.2" fill="#334155">Plane lands;</text>
+      <text x="55" y="80" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="8.2" fill="#334155">warning light</text>
+
+      <circle cx="197" cy="42" r="7" fill="#ffffff" stroke="#009FE3" stroke-width="2.5"/>
+      <text x="197" y="22" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#0f172a">18:45</text>
+      <text x="197" y="68" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="8.2" fill="#334155">Scheduled time;</text>
+      <text x="197" y="80" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="8.2" fill="#334155">45-min delay</text>
+
+      <circle cx="340" cy="42" r="7" fill="#ffffff" stroke="#009FE3" stroke-width="2.5"/>
+      <text x="340" y="22" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#0f172a">19:30</text>
+      <text x="340" y="68" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="8.2" fill="#334155">Spare valve</text>
+      <text x="340" y="80" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="8.2" fill="#334155">part ordered</text>
+
+      <circle cx="482" cy="42" r="7" fill="#ffffff" stroke="#009FE3" stroke-width="2.5"/>
+      <text x="482" y="22" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#0f172a">21:30</text>
+      <text x="482" y="68" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="8.2" fill="#334155">Fixed, but CDG</text>
+      <text x="482" y="80" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="8.2" fill="#334155">23:30 curfew</text>
+
+      <circle cx="625" cy="42" r="7" fill="#009FE3" stroke="#009FE3" stroke-width="2.5"/>
+      <text x="625" y="22" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#0284c7">22:50</text>
+      <text x="625" y="68" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="8.2" font-weight="600" fill="#0f172a">New takeoff slot</text>
+      <text x="625" y="80" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="8.2" font-weight="600" fill="#0284c7">(+4h05 total)</text>
+
+      <text x="340" y="106" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="8.2" fill="#475569">21:45 — Gate 14 passengers ask for immediate cash payouts and hotel rooms</text>
+    </svg>
+    <p class="diagram-caption">Flight AF1420 timeline from inbound fault to revised departure slot.</p>
+  </div>
+
+  <h3>What EU261 Rules Say (Plain-English Guide)</h3>
+  <div class="scenario-box" style="margin-bottom: 8px;">
+    <strong>1. Care at the Gate (Delays over 2 hours on flights under 1,500 km):</strong> The airline <strong>has to</strong> hand out free food and drink vouchers (€15), offer two free phone calls or emails, and put passengers up in a hotel (with transport) if the flight moves to the next day.
+  </div>
+  <div class="scenario-box">
+    <strong>2. €250 Cash Compensation (Delays of 3+ hours on arrival):</strong> A technical valve fault is <strong>not</strong> “extraordinary weather”, so passengers qualify for €250. <strong>However:</strong> passengers <strong>must</strong> claim online after the trip — gate staff are <strong>not allowed to</strong> hand out cash at the boarding gate.
+  </div>
+
+  <h3>Roleplay: Sorting Out Flight AF1420 (4 Minutes, Then Swap Roles)</h3>
+  <p>Work in pairs at Gate 14. Focus on staying calm, avoiding jargon, and explaining EU261 rules clearly.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 50%;">Role A: Ground Staff (Passenger Service)</th>
+        <th style="width: 50%;">Role B: Frustrated Business Traveller</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <strong>Your job:</strong> Stay polite, calm the passenger down, explain the delay honestly without blaming colleagues, hand out €15 meal vouchers, and explain how to claim €250 online after the flight.<br><br>
+          <strong>Helpful starters:</strong><br>
+          <em>“I completely understand why you’re frustrated—let me sort this out for you.”</em><br>
+          <em>“Under EU261, we’re handing out €15 meal vouchers right now.”</em><br>
+          <em>“We aren’t allowed to give out cash at the gate, but you can claim €250 online.”</em>
+        </td>
+        <td>
+          <strong>Your job:</strong> You have a vital meeting in Paris tomorrow morning and might miss your connection. Demand €250 cash now, ask to move to another airline, and ask who pays if you get stuck overnight.<br><br>
+          <strong>Helpful starters:</strong><br>
+          <em>“This hold-up is unacceptable—I’m going to miss my connection!”</em><br>
+          <em>“Under EU rules, you owe me €250. Why can’t you pay me now?”</em><br>
+          <em>“Can you put me on another airline leaving in 45 minutes?”</em>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="q-block">
+    <div class="q-label"><strong>Our 3-Point Gate Announcement:</strong> Write 3 short, calm sentences to read out to Gate 14:</div>
+    <div class="write-lines">
+      <div class="write-line"></div>
+      <div class="write-line"></div>
+    </div>
+  </div>
+
+  <h2>5. Station Mini-Debate: Alcohol Ban in Airports</h2>
+  <p><strong>Groups of 4 (Committee Meeting):</strong> <em>“All airports should ban alcohol sales in departure lounges and on flights under 3 hours.”</em> Pick roles: <strong>Airport Director</strong> &middot; <strong>Airline Manager</strong> &middot; <strong>ATC Supervisor</strong> &middot; <strong>Passenger Rights Rep</strong>. Prepare a <strong>60-second spoken pitch</strong>.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 28%;">Briefing Step</th>
+        <th>How to Say It Clearly (60-Second Structure)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. State your view</strong></td>
+        <td><em>“On balance, our group thinks airports should…” / “We’re against a total ban because…”</em></td>
+      </tr>
+      <tr>
+        <td><strong>2. Give real evidence</strong></td>
+        <td><em>“Over 70% of cabin problems start with too much alcohol before boarding, which holds up flights…”</em></td>
+      </tr>
+      <tr>
+        <td><strong>3. Answer the other side</strong></td>
+        <td><em>“While a ban would cut bar income that pays for airport upkeep, safety still has to come first…”</em></td>
+      </tr>
+      <tr>
+        <td><strong>4. Suggest a practical fix</strong></td>
+        <td><em>“Instead of a total ban, we suggest scanning boarding passes to cap drinks at two per person.”</em></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="q-block">
+    <div class="q-label">Team 60-second pitch notes:</div>
+    <div class="write-lines">
+      <div class="write-line"></div>
+      <div class="write-line"></div>
+    </div>
+  </div>
+
+  <h2>6. Vocabulary, Word Stress &amp; Session Wrap-Up</h2>
+
+  <h3>Quick Spoken Check (Around the Room)</h3>
+  <p>Before wrapping up, everyone explains <strong>one term</strong> in their own words (<em>Unruly Passenger, Extra Fees / Ancillary Revenue, EU261, Airside</em>) or says <strong>one airport rule</strong> using a modal verb and a phrasal verb naturally.</p>
+
+  <h3>Word Stress &amp; Pronunciation Check</h3>
+  <p>Practice these high-frequency aviation words out loud with your partner. Hit the <span class="stress">highlighted syllable</span> clearly:</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 24%;">Word</th>
+        <th style="width: 28%;">Syllable Stress</th>
+        <th>Plain-English Meaning</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>ancillary</strong></td>
+        <td>an-<span class="stress">CIL</span>-la-ry (4)</td>
+        <td>Extra paid add-ons (cabin bags, seat choice, onboard food).</td>
+      </tr>
+      <tr>
+        <td><strong>prohibited</strong></td>
+        <td>pro-<span class="stress">HI</span>-bi-ted (4)</td>
+        <td>Strictly banned / not allowed by airport rules.</td>
+      </tr>
+      <tr>
+        <td><strong>allocation</strong></td>
+        <td>al-lo-<span class="stress">CA</span>-tion (4)</td>
+        <td>Assigning a parking stand, gate, or takeoff slot.</td>
+      </tr>
+      <tr>
+        <td><strong>biometric</strong></td>
+        <td>bio-<span class="stress">ME</span>-tric (4)</td>
+        <td>Using face or fingerprint scans at automated boarding gates.</td>
+      </tr>
+      <tr>
+        <td><strong>compensation</strong></td>
+        <td>com-pen-<span class="stress">SA</span>-tion (4)</td>
+        <td>Money paid back to passengers after a long delay or cancellation.</td>
+      </tr>
+      <tr>
+        <td><strong>connection</strong></td>
+        <td>con-<span class="stress">NEC</span>-tion (3)</td>
+        <td>A second flight a passenger catches after landing.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Self-Check Before You Leave</h3>
+  <p>Tick the ideas you can now explain out loud in plain English without checking your notes:</p>
+  <ul class="checklist">
+    <li>&#9744; Landside vs. Airside, Airline vs. Airport, and Scheduled vs. Charter</li>
+    <li>&#9744; Everyday phrasal verbs: <em>hold up, call off, sort out, calm down, deal with, put on</em></li>
+    <li>&#9744; Modals for strict rules (<em>must</em>), bans (<em>must not</em>), permission (<em>can</em>), and advice (<em>should</em>)</li>
+    <li>&#9744; Explaining EU261 meal vouchers vs. online €250 claims calmly at the gate</li>
+    <li>&#9744; Giving a 60-second group view on an airport policy debate</li>
+    <li>&#9744; Pronouncing <em>ancillary, prohibited, allocation,</em> and <em>biometric</em> with the right stress</li>
+  </ul>
+
+  <div class="q-block">
+    <div class="q-label"><strong>Portfolio Exit Ticket:</strong> Write <strong>2 useful phrases</strong> you spoke today, <strong>3 phrasal verbs</strong> to remember, and <strong>1 speaking goal</strong> for Session 2:</div>
+    <div class="write-lines">
+      <div class="write-line"></div>
+      <div class="write-line"></div>
+    </div>
+  </div>
+
+</body>
+</html>

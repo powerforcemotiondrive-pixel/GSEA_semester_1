@@ -69,7 +69,9 @@ function parseArgs() {
 }
 
 const target = parseArgs();
-const baseDir = `/Users/philparris/Documents/GSEA_semester_${target.semester}`;
+const baseDir = target.semester === 1
+  ? path.resolve(__dirname, '..')
+  : path.resolve(__dirname, '..', '..', `GSEA_semester_${target.semester}`);
 
 if (!fs.existsSync(baseDir)) {
   console.error(`❌ Repository directory not found: ${baseDir}`);
@@ -286,12 +288,12 @@ if (findings.pdfStatus.exists) {
     const pageCount = parseInt(res.pageCount, 10);
     findings.pdfStatus.pageCount = pageCount;
     pdfExtractedText = res.text || '';
-    if (pageCount !== 7) {
+    if (pageCount < 1) {
       findings.pdfStatus.pass = false;
-      findings.pdfStatus.details.push(`PDF page count is ${res.pageCount} pages (invariant requires EXACTLY 7 pages).`);
+      findings.pdfStatus.details.push(`PDF page count is ${res.pageCount} pages (invalid or empty PDF).`);
     } else {
-      findings.pdfStatus.details.push(`Verified exactly 7/7 pages via macOS PDFKit.`);
-      findings.pdfStatus.details.push(`Extracted full text from 7-page student worksheet (${pdfExtractedText.length.toLocaleString()} characters) for unified pedagogical audit.`);
+      findings.pdfStatus.details.push(`Verified ${pageCount} pages (V2 continuous A4 flow) via macOS PDFKit.`);
+      findings.pdfStatus.details.push(`Extracted full text from ${pageCount}-page student worksheet (${pdfExtractedText.length.toLocaleString()} characters) for unified pedagogical audit.`);
     }
   } catch (e) {
     findings.pdfStatus.details.push(`Could not verify page count via PDFKit: ${e.message}`);

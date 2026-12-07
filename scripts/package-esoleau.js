@@ -47,6 +47,7 @@ const includeItems = [
   'imsmanifest.xml',
   'src',
   'data',
+  'fonts',
   'images',
   'scripts',
   'admin.html',

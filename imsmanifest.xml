@@ -98,6 +98,14 @@
       <file href="presentation.html"/>
       <!-- Compiled Tailwind CSS stylesheet -->
       <file href="output.css"/>
+      <!-- Bundled IBM Plex Webfonts -->
+      <file href="fonts/ibm-plex-sans-latin-400-normal.woff2"/>
+      <file href="fonts/ibm-plex-sans-latin-500-normal.woff2"/>
+      <file href="fonts/ibm-plex-sans-latin-600-normal.woff2"/>
+      <file href="fonts/ibm-plex-sans-latin-700-normal.woff2"/>
+      <file href="fonts/ibm-plex-mono-latin-400-normal.woff2"/>
+      <file href="fonts/ibm-plex-mono-latin-500-normal.woff2"/>
+      <file href="fonts/ibm-plex-mono-latin-600-normal.woff2"/>
       
       <!-- Structured Course Data Architecture -->
       <file href="data/course-data.js"/>
@@ -147,6 +155,7 @@
       <file href="images/ddrs_aas_mod3.jpg"/>
       <file href="images/turnaround_apron.jpg"/>
       <file href="images/enac_logo_white.png"/>
+      <file href="images/enac_rf_logo.png"/>
       <file href="images/urban_car_sprawl.jpg"/>
       <file href="images/urban_superblock.jpg"/>
       <file href="images/weather_heatwave_drought.jpg"/>
@@ -163,6 +172,8 @@
       <file href="images/job_trc.jpg"/>
       
       <!-- Student Worksheets & PDF Documents -->
+      <file href="docs/GSEA_S1_M1_AT_S1_Lesson_Worksheet.pdf"/>
+      <file href="docs/GSEA_S1_M1_AT_S2_Lesson_Worksheet.pdf"/>
       <file href="docs/GSEA_S1_M1_AG_S3_Lesson_Worksheet.pdf"/>
       <file href="docs/GSEA_S1_M1_AG_S4_Lesson_Worksheet.pdf"/>
       <file href="docs/GSEA_S1_M1_AT_S3_Lesson_Worksheet.pdf"/>

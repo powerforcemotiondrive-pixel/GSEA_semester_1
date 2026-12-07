@@ -2,1260 +2,1018 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Session 2 Lesson Worksheet - Aircraft Anatomy: Structure &amp; Systems</title>
+  <title>ENAC GSEA · Semester 1 AT · Module 2, Session 2 — Aircraft Anatomy: Structure &amp; Systems</title>
   <style>
+    @font-face {
+      font-family: 'IBM Plex Sans';
+      src: url('../fonts/ibm-plex-sans-latin-400-normal.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'IBM Plex Sans';
+      src: url('../fonts/ibm-plex-sans-latin-500-normal.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'IBM Plex Sans';
+      src: url('../fonts/ibm-plex-sans-latin-600-normal.woff2') format('woff2');
+      font-weight: 600;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'IBM Plex Sans';
+      src: url('../fonts/ibm-plex-sans-latin-700-normal.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'IBM Plex Mono';
+      src: url('../fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'IBM Plex Mono';
+      src: url('../fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'IBM Plex Mono';
+      src: url('../fonts/ibm-plex-mono-latin-600-normal.woff2') format('woff2');
+      font-weight: 600;
+      font-style: normal;
+    }
+
     @page {
-      size: A4 portrait;
-      margin: 10mm 12mm 12mm 12mm;
-      @bottom-right {
-        content: "Page " counter(page) " of " counter(pages);
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      size: A4;
+      margin: 14mm 16mm 18mm 16mm;
+      @bottom-left {
+        content: "ENAC GSEA · Département LH / LAN · Technical English (AT LV121E)";
+        font-family: "IBM Plex Sans", -apple-system, sans-serif;
         font-size: 8pt;
         color: #64748b;
-        font-weight: 700;
+        border-top: 1px solid #cbd5e1;
+        padding-top: 5px;
+        vertical-align: top;
       }
-      @bottom-left {
-        content: "ENAC • GSEA Semester 1 Technical English (AT • LV121E) • Phil PARRIS";
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        font-size: 7.5pt;
-        color: #94a3b8;
+      @bottom-center {
+        content: "";
+        border-top: 1px solid #cbd5e1;
+        padding-top: 5px;
+        vertical-align: top;
+      }
+      @bottom-right {
+        content: "Page " counter(page) " of " counter(pages);
+        font-family: "IBM Plex Sans", -apple-system, sans-serif;
+        font-size: 8pt;
+        color: #64748b;
+        border-top: 1px solid #cbd5e1;
+        padding-top: 5px;
+        vertical-align: top;
+        white-space: nowrap;
       }
     }
 
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+      border-radius: 0 !important;
     }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      font-size: 8pt;
-      line-height: 1.3;
-      color: #1e293b;
+    html, body {
+      margin: 0;
+      padding: 0;
       background: #ffffff;
+      color: #1e293b;
+      font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 9.2pt;
+      line-height: 1.42;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
 
-    .page {
-      page-break-after: always;
-      position: relative;
-      height: 100%;
-      overflow: hidden;
-    }
-
-    .page:last-child {
-      page-break-after: avoid;
-    }
-
+    /* Header (Page 1) */
     .doc-header {
-      border-bottom: 2px solid #0284c7;
-      padding-bottom: 4px;
-      margin-bottom: 6px;
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
+      gap: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #009FE3;
+      margin-bottom: 11px;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
-
-    .doc-header .agency {
-      font-size: 7.5pt;
-      font-weight: 800;
+    .kicker {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 8pt;
+      font-weight: 600;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: #0369a1;
+      color: #0284c7;
+      margin: 0 0 3px 0;
     }
-
-    .doc-header .ref {
-      font-size: 7pt;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-weight: 700;
-      color: #64748b;
-      background: #f1f5f9;
-      padding: 1.5px 5px;
-      border-radius: 4px;
-      border: 1px solid #e2e8f0;
-    }
-
     h1 {
-      font-size: 14pt;
-      font-weight: 900;
+      font-size: 17.5pt;
+      font-weight: 700;
       color: #0f172a;
-      letter-spacing: -0.3px;
+      margin: 0 0 2px 0;
+      letter-spacing: -0.015em;
+      line-height: 1.15;
+    }
+    .subtitle {
+      font-size: 9.2pt;
+      color: #475569;
+      margin: 0;
+    }
+    .enac-logo {
+      height: 38px;
+      width: auto;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    /* Callout Left-Bar & Orientation */
+    .scenario-box {
+      border-left: 3px solid #009FE3;
+      padding: 5px 12px;
+      margin-bottom: 10px;
+      font-size: 9.2pt;
+      color: #1e293b;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .scenario-box strong {
+      color: #0f172a;
+    }
+    .lesson-flow-note {
+      font-size: 8.6pt;
+      color: #1e293b;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      padding: 5px 10px;
+      margin-bottom: 10px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    /* Section Headings */
+    h2 {
+      font-size: 11.5pt;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 14px 0 6px 0;
+      padding-bottom: 3px;
+      border-bottom: 1px solid #e2e8f0;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-size: 9.6pt;
+      font-weight: 600;
+      color: #0284c7;
+      margin: 10px 0 4px 0;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    p {
+      margin: 0 0 6px 0;
+    }
+    ul, ol {
+      margin: 0 0 7px 0;
+      padding-left: 16px;
+    }
+    li {
+      margin-bottom: 3px;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0 10px 0;
+      font-size: 8.7pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    thead {
+      display: table-header-group;
+    }
+    tr {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    th {
+      background: #f0f9ff;
+      color: #0f172a;
+      font-weight: 600;
+      text-align: left;
+      padding: 5px 7px;
+      border: 1px solid #cbd5e1;
+      border-bottom: 1.5px solid #009FE3;
+    }
+    td {
+      padding: 5px 7px;
+      border: 1px solid #cbd5e1;
+      vertical-align: top;
+      color: #1e293b;
+    }
+    td strong {
+      color: #0f172a;
+    }
+
+    /* Diagram Frame */
+    .diagram-card {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      padding: 8px 10px 6px 10px;
+      margin: 6px 0 10px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .diagram-caption {
+      font-size: 8.2pt;
+      color: #475569;
+      margin: 5px 0 0 0;
+      padding-top: 5px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    /* Meta / Word Bank Strip */
+    .meta-strip {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 7.9pt;
+      color: #0f172a;
+      background: #f0f9ff;
+      border: 1px solid #cbd5e1;
+      padding: 6px 9px;
+      margin: 6px 0 9px 0;
+      line-height: 1.45;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .key-strip {
+      font-size: 8pt;
+      color: #334155;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 5px 8px;
+      margin: 5px 0 10px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    /* Write-in Lines */
+    .write-lines {
+      margin: 3px 0 8px 0;
+    }
+    .write-line {
+      height: 17px;
+      border-bottom: 1px solid #94a3b8;
+      width: 100%;
+    }
+    .q-block {
+      margin-bottom: 7px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .q-label {
+      font-size: 9pt;
+      color: #0f172a;
       margin-bottom: 2px;
     }
 
-    .subtitle {
-      font-size: 8.5pt;
-      font-weight: 600;
-      color: #475569;
-      margin-bottom: 7px;
+    /* Inline Blanks */
+    .blank {
+      display: inline-block;
+      width: 92px;
+      border-bottom: 1px solid #475569;
+      margin: 0 3px;
+    }
+    .blank-sm {
+      display: inline-block;
+      width: 118px;
+      border-bottom: 1px solid #0284c7;
+      margin-left: 4px;
     }
 
-    .badge-bar {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 7px;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-size: 7pt;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
-    }
-
-    .badge-blue { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
-    .badge-slate { background: #f1f5f9; color: #334155; border: 1px solid #e2e8f0; }
-    .badge-amber { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
-    .badge-indigo { background: #e0e7ff; color: #3730a3; border: 1px solid #c7d2fe; }
-    .badge-emerald { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
-
-    .card {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      padding: 7px 9px;
-      margin-bottom: 6px;
-    }
-
-    .card-title {
-      font-size: 8.5pt;
-      font-weight: 800;
-      color: #0f172a;
-      margin-bottom: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid #f1f5f9;
-      padding-bottom: 3px;
-    }
-
-    .card-title .tag {
-      font-size: 6.5pt;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-weight: 700;
-      color: #64748b;
-      text-transform: uppercase;
-    }
-
-    .prompt-box {
-      background: #f8fafc;
-      border-left: 3px solid #0284c7;
-      padding: 5px 8px;
-      border-radius: 0 4px 4px 0;
-      margin-bottom: 5px;
-      font-size: 7.5pt;
-    }
-
-    .prompt-box.amber {
-      border-left-color: #f59e0b;
-      background: #fffbeb;
-    }
-
-    .prompt-box.emerald {
-      border-left-color: #10b981;
-      background: #ecfdf5;
-    }
-
+    /* Grids & Cards */
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 7px;
+      gap: 8px;
+      margin: 6px 0 9px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
-
     .grid-3 {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
-      gap: 6px;
+      gap: 8px;
+      margin: 6px 0 9px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
-
     .grid-4 {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr 1fr;
-      gap: 5px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin: 6px 0 9px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
-
-    .grid-6 {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 5px;
-    }
-
-    table.tech-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 7.2pt;
-      margin-top: 4px;
-    }
-
-    table.tech-table th {
-      background: #f1f5f9;
-      color: #334155;
-      font-weight: 800;
-      text-align: left;
-      padding: 3.5px 5px;
+    .info-card {
       border: 1px solid #cbd5e1;
+      padding: 7px 9px;
+      background: #ffffff;
+    }
+    .info-card-accent {
+      border: 1px solid #cbd5e1;
+      border-top: 2px solid #009FE3;
+      padding: 7px 9px;
+      background: #ffffff;
+    }
+    .card-tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 7.4pt;
+      font-weight: 600;
       text-transform: uppercase;
-      font-size: 6.5pt;
-      letter-spacing: 0.3px;
+      color: #0284c7;
+      margin-bottom: 3px;
+      display: block;
+    }
+    .card-q {
+      font-size: 8.8pt;
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 3px;
+      line-height: 1.32;
+    }
+    .card-body {
+      font-size: 8.2pt;
+      color: #475569;
+      line-height: 1.36;
     }
 
-    table.tech-table td {
-      padding: 3.5px 5px;
-      border: 1px solid #e2e8f0;
-      vertical-align: top;
+    /* Taboo Cards */
+    .taboo-card {
+      border: 1px solid #cbd5e1;
+      padding: 6px 7px;
+      background: #ffffff;
+      font-size: 8.2pt;
     }
-
-    table.tech-table tr:nth-child(even) {
-      background: #f8fafc;
+    .taboo-term {
+      font-weight: 700;
+      color: #0f172a;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 2px;
+      margin-bottom: 3px;
     }
-
-    .callout-box {
-      border: 1px dashed #94a3b8;
-      border-radius: 5px;
-      padding: 6px 8px;
-      background: #fcfcfd;
-      margin-top: 5px;
-    }
-
-    .write-in-line {
-      border-bottom: 1px solid #94a3b8;
-      height: 14px;
-      margin: 2px 0;
-    }
-
-    .key-term {
-      font-weight: 800;
-      color: #0369a1;
-    }
-
-    .page-footer-note {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      font-size: 6.8pt;
+    .taboo-ban {
+      font-size: 7.6pt;
       color: #64748b;
-      display: flex;
-      justify-content: space-between;
-      border-top: 1px solid #e2e8f0;
-      padding-top: 3px;
+      line-height: 1.3;
+    }
+
+    /* Starters & Checklist */
+    .starters {
+      font-size: 8.7pt;
+      color: #334155;
+      margin: 5px 0 8px 0;
+      line-height: 1.44;
+    }
+    .starters strong {
+      color: #0284c7;
+    }
+    .stress {
+      color: #0284c7;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+    .checklist {
+      list-style: none;
+      padding-left: 0;
+      margin: 5px 0 9px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .checklist li {
+      margin-bottom: 4px;
+      font-size: 8.9pt;
+    }
+    .check-row {
+      padding: 3px 0;
+      border-bottom: 1px dashed #cbd5e1;
+      font-size: 8.2pt;
+    }
+    .check-row:last-child {
+      border-bottom: none;
+    }
+    .check-sub {
+      color: #475569;
+      font-size: 7.7pt;
     }
   </style>
 </head>
 <body>
 
-  <!-- ==========================================
-       PAGE 1: OVERVIEW, WARM-UP & ENTRY CHECK
-       ========================================== -->
-  <div class="page">
-    <div class="doc-header">
-      <span class="agency">École Nationale de l'Aviation Civile • Flight Crew &amp; Maintenance Training</span>
-      <span class="ref">REF: GSEA-S1-M2-AT-S2 • WORKSHEET</span>
+  <header class="doc-header">
+    <div>
+      <p class="kicker">ENAC GSEA · SEMESTER 1 AT (LV121E) · MODULE 2, SESSION 2</p>
+      <h1>Aircraft Anatomy: Structure &amp; Systems</h1>
+      <p class="subtitle">External Airframe Parts, Flight Controls &amp; Pre-Flight Walkaround English</p>
     </div>
+    <img class="enac-logo" src="../images/enac_rf_logo.png" alt="ENAC — République Française">
+  </header>
 
-    <h1>Aircraft Anatomy: Structure &amp; Systems</h1>
-    <div class="subtitle">Session 2 Student Worksheet: External Airframe Components, Control Surfaces &amp; Systems Inspection</div>
+  <div class="scenario-box">
+    <strong>Session Goal:</strong> In this class, you will name 12 key external airframe parts on a blueprint, explain how primary and secondary flight controls move an aircraft, spot common technical mistakes, and run a clear spoken walkaround briefing in B2 English.
+  </div>
 
-    <div class="badge-bar">
-      <span class="badge badge-blue">Target: CEFR B2 Communicative English</span>
-      <span class="badge badge-slate">Role: Flight Operations / Line Maintenance Specialist</span>
-      <span class="badge badge-amber">Standard 2-Hour University Block</span>
-      <span class="badge badge-indigo">Track: AT (LV121E)</span>
+  <div class="lesson-flow-note">
+    <strong>How we work each lesson:</strong> In each class, we will go through this Lesson Worksheet (PDF), practise the recommended Vocabulary, and explore the Additional Materials in the portal.
+  </div>
+
+  <h2>1. Warm-Up &amp; Session 1 Review</h2>
+
+  <h3>A. Weekly Maintenance Headlines (Pair Discussion)</h3>
+  <ul>
+    <li>Airbus fits lightweight 3D-printed titanium hydraulic brackets on A350 deliveries to cut empty weight.</li>
+    <li>EASA issues an Airworthiness Directive requiring ultrasonic checks on horizontal stabilizer hinge pins.</li>
+    <li>A ground service truck clips an engine cowl during turnaround; maintenance specialists inspect the pylon mounts for hidden shear damage.</li>
+  </ul>
+  <p class="starters">
+    <strong>Speaking frame:</strong> <em>"In my view, headline #… carries the biggest hidden risk because…"</em>
+  </p>
+
+  <h3>B. Session 1 Aerodynamics Quick Check (Discuss in Pairs, Then Note)</h3>
+  <div class="grid-2">
+    <div class="info-card">
+      <span class="card-tag">Q1 · Roll &amp; Wing Location</span>
+      <div class="card-q">Which surface controls roll, and where is it fitted on the wing?</div>
+      <div class="card-body"><em>"Roll is controlled by the…, which sit on the outer…"</em></div>
+      <div class="write-lines"><div class="write-line"></div></div>
     </div>
-
-    <!-- Background & Objectives -->
-    <div class="card">
-      <div class="card-title">
-        <span>Course Background &amp; Core Learning Objectives</span>
-        <span class="tag">Pedagogical Framework</span>
-      </div>
-      <p style="font-size: 7.5pt; color: #334155; margin-bottom: 4px;">
-        Commercial transport aircraft integrate complex aerodynamic, mechanical, and electronic assemblies. This worksheet develops the communicative competencies required to identify external components, deploy spatial prepositions, detect technical fallacies, and conduct professional spoken walkaround briefings.
-      </p>
-      <div class="grid-2" style="font-size: 7.2pt; color: #475569;">
-        <div>
-          <strong>• Objective 1:</strong> Accurately name 18 external and internal airframe components from dorsal/side blueprints.<br>
-          <strong>• Objective 2:</strong> Master spatial prepositions (<em>forward of, aft of, inboard, outboard, flush-mounted</em>).
-        </div>
-        <div>
-          <strong>• Objective 3:</strong> Collaborative blackboard sketching and in-flight technical walkaround presentation.<br>
-          <strong>• Objective 4:</strong> Spot aerodynamic misconceptions and articulate verbal corrections in clear B2 English.
-        </div>
-      </div>
+    <div class="info-card">
+      <span class="card-tag">Q2 · Slats vs. Flaps</span>
+      <div class="card-q">How do leading-edge slats differ from trailing-edge flaps?</div>
+      <div class="card-body"><em>"While slats extend forward to delay stall, flaps move aft to…"</em></div>
+      <div class="write-lines"><div class="write-line"></div></div>
     </div>
-
-    <!-- Part 1: Warm-Up & Maintenance Headlines -->
-    <div class="card">
-      <div class="card-title">
-        <span>Part 1: Communication Warm-Up &amp; Maintenance News Scan</span>
-        <span class="tag">Opening Discussion</span>
-      </div>
-      <div class="prompt-box amber">
-        <strong>Weekly Maintenance &amp; Structural News Headlines:</strong>
-        <ul style="margin-left: 14px; margin-top: 2px; list-style-type: square; line-height: 1.25;">
-          <li>Airbus introduces lightweight titanium 3D-printed hydraulic brackets to save structural empty weight on A350 deliveries.</li>
-          <li>EASA issues an Airworthiness Directive mandating ultrasonic non-destructive testing (NDT) on horizontal stabilizer pins.</li>
-          <li>Ground service vehicle strikes engine nacelle cowl during turnaround; maintenance specialists must inspect pylon mounts for hidden shear deformation.</li>
-        </ul>
-      </div>
-      <p style="font-size: 7.2pt; color: #334155;">
-        <strong>Warm-Up Speaking Task:</strong> In pairs, discuss which of the three events presents the most immediate risk of hidden structural fatigue. Use this spoken frame: <em>"In my assessment, headline #... is most critical because concealed structural damage could lead to..."</em>
-      </p>
+    <div class="info-card">
+      <span class="card-tag">Q3 · Pitot-Static Heating</span>
+      <div class="card-q">Why are pitot tubes and static ports electrically heated in flight?</div>
+      <div class="card-body"><em>"Heating is vital because ice build-up would block…"</em></div>
+      <div class="write-lines"><div class="write-line"></div></div>
     </div>
-
-    <!-- Diagnostic Entry Spot-Check -->
-    <div class="card">
-      <div class="card-title">
-        <span>Session 1 Aerodynamics Review &amp; Entry Spot-Check</span>
-        <span class="tag">Oral Diagnostic</span>
-      </div>
-      <p style="font-size: 7.2pt; color: #475569; margin-bottom: 4px;">
-        Discuss each question orally with your wingman using the mandatory communicative sentence stem before reviewing technical answers.
-      </p>
-      <div class="grid-2">
-        <div class="prompt-box">
-          <strong>Q1. Roll Control &amp; Wing Location:</strong><br>
-          <em>Explain which control surface controls roll, and describe its location on the wing.</em><br>
-          <span style="font-family: ui-monospace; font-size: 6.8pt; color: #0369a1;">Useful Phrases: "Roll is commanded by the ailerons, which are hinged to the outer trailing edges..."</span>
-          <div class="write-in-line" style="margin-top: 4px;"></div>
-        </div>
-        <div class="prompt-box">
-          <strong>Q2. Slats vs. Flaps Operational Purpose:</strong><br>
-          <em>Compare and contrast the operational differences between leading-edge slats and trailing-edge flaps.</em><br>
-          <span style="font-family: ui-monospace; font-size: 6.8pt; color: #0369a1;">Useful Phrases: "While slats extend from the leading edge to delay stall, flaps extend rearward to..."</span>
-          <div class="write-in-line" style="margin-top: 4px;"></div>
-        </div>
-        <div class="prompt-box">
-          <strong>Q3. Pitot-Static Electrical Heating:</strong><br>
-          <em>Explain why pitot tubes and static ports are heated electrically in flight.</em><br>
-          <span style="font-family: ui-monospace; font-size: 6.8pt; color: #0369a1;">Useful Phrases: "Electrical heating is essential because atmospheric ice accumulation would cause..."</span>
-          <div class="write-in-line" style="margin-top: 4px;"></div>
-        </div>
-        <div class="prompt-box">
-          <strong>Q4. Radome &amp; Avionics Protection:</strong><br>
-          <em>Describe what the radome is, and explain which sensitive equipment it protects.</em><br>
-          <span style="font-family: ui-monospace; font-size: 6.8pt; color: #0369a1;">Useful Phrases: "The radome is a dielectric composite nose cone that houses the weather radar antenna..."</span>
-          <div class="write-in-line" style="margin-top: 4px;"></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="page-footer-note">
-      <span>Part 1 • Warm-Up &amp; Diagnostic Review</span>
-      <span>ENAC Technical English • LV121E</span>
+    <div class="info-card">
+      <span class="card-tag">Q4 · Radome Function</span>
+      <div class="card-q">What is the radome, and what sensitive equipment does it protect?</div>
+      <div class="card-body"><em>"The radome is a composite nose cone that houses…"</em></div>
+      <div class="write-lines"><div class="write-line"></div></div>
     </div>
   </div>
 
-  <!-- ==========================================
-       PAGE 2: VIDEO LAB & TECHNICAL DEBRIEF
-       ========================================== -->
-  <div class="page">
-    <div class="doc-header">
-      <span class="agency">ENAC • Flight Systems &amp; Avionics Laboratory</span>
-      <span class="ref">REF: GSEA-S1-M2-AT-S2 • PAGE 2/7</span>
+  <h2>2. Video Lab: Flight Controls &amp; Three Axes of Flight</h2>
+
+  <div class="diagram-card">
+    <svg viewBox="0 0 840 185" style="width:100%; height:auto; display:block;" xmlns="http://www.w3.org/2000/svg">
+      <!-- Panel 1: ROLL -->
+      <rect x="4" y="4" width="268" height="177" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+      <rect x="4" y="4" width="268" height="24" fill="#f0f9ff" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="14" y="20" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#0284c7">01 · ROLL (LONGITUDINAL AXIS)</text>
+      <!-- Front-facing aircraft silhouette -->
+      <line x1="36" y1="104" x2="240" y2="104" stroke="#475569" stroke-width="1.3" stroke-dasharray="4 3"/>
+      <polygon points="44,104 138,99 232,104 138,108" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/>
+      <circle cx="138" cy="104" r="11" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+      <line x1="138" y1="93" x2="138" y2="70" stroke="#0f172a" stroke-width="1.8"/>
+      <circle cx="96" cy="113" r="6" fill="#f0f9ff" stroke="#475569" stroke-width="1.3"/>
+      <circle cx="180" cy="113" r="6" fill="#f0f9ff" stroke="#475569" stroke-width="1.3"/>
+      <!-- Highlighted Ailerons -->
+      <rect x="48" y="101" width="26" height="5" fill="#009FE3"/>
+      <rect x="202" y="101" width="26" height="5" fill="#009FE3"/>
+      <!-- Roll curved arrows -->
+      <path d="M 55 82 A 40 40 0 0 1 78 66" fill="none" stroke="#009FE3" stroke-width="1.8"/>
+      <polygon points="55,82 52,74 60,77" fill="#009FE3"/>
+      <path d="M 221 126 A 40 40 0 0 1 198 142" fill="none" stroke="#009FE3" stroke-width="1.8"/>
+      <polygon points="221,126 224,134 216,131" fill="#009FE3"/>
+      <text x="138" y="164" font-family="IBM Plex Sans, sans-serif" font-size="9.5" font-weight="600" fill="#0f172a" text-anchor="middle">Commanded by Ailerons (+ Roll Spoilers)</text>
+
+      <!-- Panel 2: PITCH -->
+      <rect x="286" y="4" width="268" height="177" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+      <rect x="286" y="4" width="268" height="24" fill="#f0f9ff" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="296" y="20" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#0284c7">02 · PITCH (LATERAL AXIS)</text>
+      <!-- Side-view aircraft silhouette -->
+      <path d="M 326 105 Q 345 92 374 92 L 486 94 L 512 66 L 522 66 L 510 98 L 516 106 L 352 109 Q 332 109 326 105 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/>
+      <polygon points="398,104 438,104 426,113 402,113" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+      <!-- Highlighted Elevator -->
+      <rect x="498" y="99" width="22" height="6" fill="#009FE3"/>
+      <!-- CG Lateral Axis Marker -->
+      <circle cx="418" cy="101" r="4" fill="#009FE3"/>
+      <line x1="312" y1="101" x2="532" y2="101" stroke="#475569" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <!-- Pitch arrows -->
+      <path d="M 322 86 Q 312 101 322 118" fill="none" stroke="#009FE3" stroke-width="1.8"/>
+      <polygon points="322,86 316,92 325,94" fill="#009FE3"/>
+      <polygon points="322,118 316,112 325,110" fill="#009FE3"/>
+      <text x="420" y="164" font-family="IBM Plex Sans, sans-serif" font-size="9.5" font-weight="600" fill="#0f172a" text-anchor="middle">Commanded by Elevators (Nose Up / Down)</text>
+
+      <!-- Panel 3: YAW -->
+      <rect x="568" y="4" width="268" height="177" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+      <rect x="568" y="4" width="268" height="24" fill="#f0f9ff" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="578" y="20" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#0284c7">03 · YAW (VERTICAL AXIS)</text>
+      <!-- Top-down aircraft silhouette -->
+      <path d="M 702 44 Q 710 44 710 64 L 710 132 L 702 146 L 694 132 L 694 64 Q 694 44 702 44 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/>
+      <polygon points="694,82 624,104 624,111 694,101" fill="#f8fafc" stroke="#0f172a" stroke-width="1.4"/>
+      <polygon points="710,82 780,104 780,111 710,101" fill="#f8fafc" stroke="#0f172a" stroke-width="1.4"/>
+      <polygon points="696,128 666,139 666,144 696,139" fill="#f8fafc" stroke="#0f172a" stroke-width="1.3"/>
+      <polygon points="708,128 738,139 738,144 708,139" fill="#f8fafc" stroke="#0f172a" stroke-width="1.3"/>
+      <!-- Highlighted Rudder -->
+      <rect x="700" y="130" width="4" height="16" fill="#009FE3"/>
+      <!-- Vertical axis dot -->
+      <circle cx="702" cy="94" r="4" fill="#009FE3"/>
+      <!-- Yaw curved arrows -->
+      <path d="M 672 56 Q 702 46 732 56" fill="none" stroke="#009FE3" stroke-width="1.8"/>
+      <polygon points="672,56 679,50 680,58" fill="#009FE3"/>
+      <polygon points="732,56 725,50 724,58" fill="#009FE3"/>
+      <text x="702" y="164" font-family="IBM Plex Sans, sans-serif" font-size="9.5" font-weight="600" fill="#0f172a" text-anchor="middle">Commanded by Rudder (Nose Left / Right)</text>
+    </svg>
+    <p class="diagram-caption"><strong>Figure 1 — Three Axes of Flight:</strong> Modern jetliners translate pilot inputs through Fly-By-Wire computers and triple-redundant hydraulics. Above 250 kt, outboard ailerons lock out to stop wing twist, leaving roll to inboard ailerons and spoilers.</p>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 22%;">Control Group</th>
+        <th style="width: 34%;">Power &amp; Backup</th>
+        <th style="width: 44%;">What It Does</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Primary Controls</strong></td>
+        <td>Triple hydraulic circuits (Green / Blue / Yellow)</td>
+        <td>Controls Roll, Pitch, and Yaw continuously via ailerons, elevators, and rudder.</td>
+      </tr>
+      <tr>
+        <td><strong>Secondary Controls</strong></td>
+        <td>Hydraulic motors and screwjack actuators</td>
+        <td>Adds lift for takeoff/landing (flaps, slats) and dumps lift on touchdown (spoilers).</td>
+      </tr>
+      <tr>
+        <td><strong>Emergency Backup</strong></td>
+        <td>Ram Air Turbine (RAT) + hydraulic accumulators</td>
+        <td>Drops into the airflow automatically if all engine pumps and generators fail.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Guided Viewing Questions &amp; Pair Briefing</h3>
+  <div class="q-block">
+    <div class="q-label"><strong>1.</strong> Why do airliners lock out their outboard ailerons during high-speed cruise?</div>
+    <div class="write-lines"><div class="write-line"></div></div>
+  </div>
+  <div class="q-block">
+    <div class="q-label"><strong>2.</strong> How do leading-edge slats delay stall at high angles of attack?</div>
+    <div class="write-lines"><div class="write-line"></div></div>
+  </div>
+  <div class="q-block">
+    <div class="q-label"><strong>3.</strong> What emergency device drops into the airflow if all engine hydraulic pumps fail?</div>
+    <div class="write-lines"><div class="write-line"></div></div>
+  </div>
+  <p class="starters">
+    <strong>Pair Task:</strong> Explain to your partner how a pilot banks into a smooth turn using both ailerons and roll spoilers without causing adverse yaw.
+  </p>
+
+  <h2>3. Aircraft Blueprint Labeling Lab &amp; Spatial Prepositions</h2>
+
+  <div class="diagram-card">
+    <svg viewBox="0 0 840 420" style="width:100%; height:auto; display:block;" xmlns="http://www.w3.org/2000/svg">
+      <!-- Subtle Blueprint Grid -->
+      <line x1="420" y1="14" x2="420" y2="406" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>
+      <line x1="120" y1="210" x2="720" y2="210" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>
+      <circle cx="420" cy="210" r="115" fill="none" stroke="#f1f5f9" stroke-width="1"/>
+      <circle cx="420" cy="210" r="185" fill="none" stroke="#f1f5f9" stroke-width="1"/>
+
+      <!-- Horizontal Stabilizers -->
+      <polygon points="407,338 292,366 294,379 410,374" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/>
+      <polygon points="340,369 294,379 340,377 410,374" fill="#f0f9ff" stroke="#475569" stroke-width="1"/>
+      <polygon points="433,338 548,366 546,379 430,374" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/>
+      <polygon points="500,369 546,379 500,377 430,374" fill="#f0f9ff" stroke="#475569" stroke-width="1"/>
+
+      <!-- Left Main Wing -->
+      <polygon points="402,155 118,236 118,252 310,247 402,243" fill="#f8fafc" stroke="#0f172a" stroke-width="1.6"/>
+      <!-- Left Leading-Edge Slats -->
+      <polygon points="402,155 118,236 120,242 402,163" fill="#e0f2fe" stroke="#0284c7" stroke-width="1"/>
+      <!-- Left Trailing-Edge Flaps -->
+      <polygon points="402,243 310,247 308,236 402,232" fill="#f0f9ff" stroke="#475569" stroke-width="1"/>
+      <!-- Left Aileron -->
+      <polygon points="222,249 118,252 121,244 222,242" fill="#e0f2fe" stroke="#475569" stroke-width="1"/>
+      <!-- Left Spoilers -->
+      <rect x="235" y="226" width="54" height="11" transform="rotate(6 262 231)" fill="#ffffff" stroke="#475569" stroke-width="1"/>
+      <!-- Left Winglet -->
+      <path d="M 118,230 L 111,218 L 118,252 Z" fill="#009FE3" stroke="#0f172a" stroke-width="1"/>
+
+      <!-- Right Main Wing -->
+      <polygon points="438,155 722,236 722,252 530,247 438,243" fill="#f8fafc" stroke="#0f172a" stroke-width="1.6"/>
+      <!-- Right Leading-Edge Slats -->
+      <polygon points="438,155 722,236 720,242 438,163" fill="#e0f2fe" stroke="#0284c7" stroke-width="1"/>
+      <!-- Right Trailing-Edge Flaps -->
+      <polygon points="438,243 530,247 532,236 438,232" fill="#f0f9ff" stroke="#475569" stroke-width="1"/>
+      <!-- Right Aileron -->
+      <polygon points="618,249 722,252 719,244 618,242" fill="#e0f2fe" stroke="#475569" stroke-width="1"/>
+      <!-- Right Spoilers -->
+      <rect x="551" y="226" width="54" height="11" transform="rotate(-6 578 231)" fill="#ffffff" stroke="#475569" stroke-width="1"/>
+      <!-- Right Winglet -->
+      <path d="M 722,230 L 729,218 L 722,252 Z" fill="#009FE3" stroke="#0f172a" stroke-width="1"/>
+
+      <!-- Turbofan Engines & Pylons -->
+      <rect x="292" y="156" width="7" height="24" fill="#cbd5e1" stroke="#475569" stroke-width="1"/>
+      <rect x="281" y="174" width="29" height="52" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+      <ellipse cx="295.5" cy="174" rx="12" ry="4" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.2"/>
+      <polygon points="288,226 303,226 295.5,236" fill="#cbd5e1" stroke="#475569" stroke-width="1"/>
+
+      <rect x="541" y="156" width="7" height="24" fill="#cbd5e1" stroke="#475569" stroke-width="1"/>
+      <rect x="530" y="174" width="29" height="52" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+      <ellipse cx="544.5" cy="174" rx="12" ry="4" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.2"/>
+      <polygon points="537,226 552,226 544.5,236" fill="#cbd5e1" stroke="#475569" stroke-width="1"/>
+
+      <!-- Fuselage & Empennage -->
+      <path d="M 402,72 Q 420,28 438,72 L 438,336 Q 420,382 402,336 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+      <!-- Radome Seam -->
+      <path d="M 404,72 Q 420,78 436,72" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="2 2"/>
+      <!-- Cockpit Windows -->
+      <polygon points="408,78 414,75 420,76 426,75 432,78 430,83 420,81 410,83" fill="#0f172a"/>
+      <!-- Main Gear Bay Outline (subtle dashed) -->
+      <rect x="424" y="216" width="11" height="16" fill="#f0f9ff" stroke="#0284c7" stroke-width="1" stroke-dasharray="2 2"/>
+      <!-- Vertical Fin & Rudder -->
+      <polygon points="417,310 423,310 422,380 418,380" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.2"/>
+      <polygon points="418,348 422,348 421,380 419,380" fill="#009FE3" stroke="#0f172a" stroke-width="1"/>
+
+      <!-- Leader Lines (Left: non-crossing) -->
+      <g stroke="#475569" stroke-width="1.1" fill="none">
+        <path d="M 420,52 L 180,42 L 56,42"/>
+        <path d="M 402,90 L 180,102 L 56,102"/>
+        <path d="M 420,132 L 180,162 L 56,162"/>
+        <path d="M 295,198 L 180,222 L 56,222"/>
+        <path d="M 218,210 L 160,282 L 56,282"/>
+        <path d="M 262,232 L 180,342 L 56,342"/>
+
+        <!-- Leader Lines (Right: non-crossing) -->
+        <path d="M 435,224 L 660,102 L 784,102"/>
+        <path d="M 725,232 L 745,162 L 784,162"/>
+        <path d="M 665,246 L 735,222 L 784,222"/>
+        <path d="M 495,241 L 660,282 L 784,282"/>
+        <path d="M 505,362 L 660,342 L 784,342"/>
+        <path d="M 420,364 L 660,396 L 784,396"/>
+      </g>
+
+      <!-- Target Pin Dots -->
+      <g fill="#009FE3" stroke="#ffffff" stroke-width="1.4">
+        <circle cx="420" cy="52" r="4"/>
+        <circle cx="402" cy="90" r="4"/>
+        <circle cx="420" cy="132" r="4"/>
+        <circle cx="295" cy="198" r="4"/>
+        <circle cx="218" cy="210" r="4"/>
+        <circle cx="262" cy="232" r="4"/>
+        <circle cx="435" cy="224" r="4"/>
+        <circle cx="725" cy="232" r="4"/>
+        <circle cx="665" cy="246" r="4"/>
+        <circle cx="495" cy="241" r="4"/>
+        <circle cx="505" cy="362" r="4"/>
+        <circle cx="420" cy="364" r="4"/>
+      </g>
+
+      <!-- Numbered Square Badges (01-12) -->
+      <g font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#ffffff" text-anchor="middle">
+        <!-- Left Badges -->
+        <rect x="24" y="30" width="32" height="24" fill="#0f172a"/><text x="40" y="46">01</text>
+        <rect x="24" y="90" width="32" height="24" fill="#0f172a"/><text x="40" y="106">02</text>
+        <rect x="24" y="150" width="32" height="24" fill="#0f172a"/><text x="40" y="166">03</text>
+        <rect x="24" y="210" width="32" height="24" fill="#0f172a"/><text x="40" y="226">08</text>
+        <rect x="24" y="270" width="32" height="24" fill="#0f172a"/><text x="40" y="286">04</text>
+        <rect x="24" y="330" width="32" height="24" fill="#0f172a"/><text x="40" y="346">07</text>
+
+        <!-- Right Badges -->
+        <rect x="784" y="90" width="32" height="24" fill="#0f172a"/><text x="800" y="106">09</text>
+        <rect x="784" y="150" width="32" height="24" fill="#0f172a"/><text x="800" y="166">12</text>
+        <rect x="784" y="210" width="32" height="24" fill="#0f172a"/><text x="800" y="226">06</text>
+        <rect x="784" y="270" width="32" height="24" fill="#0f172a"/><text x="800" y="286">05</text>
+        <rect x="784" y="330" width="32" height="24" fill="#0f172a"/><text x="800" y="346">11</text>
+        <rect x="784" y="384" width="32" height="24" fill="#0f172a"/><text x="800" y="400">10</text>
+      </g>
+    </svg>
+    <p class="diagram-caption"><strong>Figure 2 — Commercial Jetliner External Checkpoints:</strong> Match each numbered pin <strong>01–12</strong> with the Word Bank below, then note its walkaround check.</p>
+  </div>
+
+  <div class="meta-strip">
+    <strong>Word Bank:</strong> Radome (Nose Cone) · Pitot-Static Probes · Fuselage Shell · Leading-Edge Slats · Trailing-Edge Flaps · Ailerons · Spoilers &amp; Speedbrakes · Nacelle &amp; Engine Pylon · Landing Gear · Vertical Fin &amp; Rudder · Horizontal Stabilizer &amp; Elevators · Winglets / Sharklets
+  </div>
+
+  <div class="grid-2">
+    <div class="info-card">
+      <div class="check-row"><strong>[01]</strong> <span class="blank-sm"></span><br><span class="check-sub">Nose apex · Check: composite radar dome</span></div>
+      <div class="check-row"><strong>[02]</strong> <span class="blank-sm"></span><br><span class="check-sub">Forward fuselage · Check: clear ports &amp; heat</span></div>
+      <div class="check-row"><strong>[03]</strong> <span class="blank-sm"></span><br><span class="check-sub">Main body · Check: skin, rivets &amp; doors</span></div>
+      <div class="check-row"><strong>[04]</strong> <span class="blank-sm"></span><br><span class="check-sub">Wing front edge · Check: tracks &amp; anti-ice</span></div>
+      <div class="check-row"><strong>[05]</strong> <span class="blank-sm"></span><br><span class="check-sub">Inboard rear wing · Check: track rollers</span></div>
+      <div class="check-row"><strong>[06]</strong> <span class="blank-sm"></span><br><span class="check-sub">Outboard rear wing · Check: free roll hinge</span></div>
     </div>
-
-    <h1>Part 2: Interactive Video Lab — Aircraft Systems &amp; Anatomy</h1>
-    <div class="subtitle">Multi-Column Noticeboard: Flight Control Architecture, Hydraulic Actuation &amp; Redundancy</div>
-
-    <!-- Noticeboard Layout -->
-    <div class="grid-2" style="gap: 8px;">
-      <!-- Left Column: Video Summary & Case Study -->
-      <div class="card" style="margin-bottom: 0;">
-        <div class="card-title">
-          <span>Technical Document &amp; Video Case Study</span>
-          <span class="tag">Technical Systems Briefing</span>
-        </div>
-        <div class="prompt-box" style="margin-bottom: 6px;">
-          <strong>Case Study Overview: Modern Airliner Flight Controls</strong><br>
-          Commercial transport aircraft (such as the Airbus A320 and Boeing 777) utilize Fly-By-Wire (FBW) systems to translate pilot stick inputs into digital actuator commands. Primary control surfaces (ailerons, elevators, rudder) deflect to control the aircraft about its three axes, powered by triple-redundant hydraulic circuits.
-        </div>
-        
-        <table class="tech-table" style="margin-bottom: 6px;">
-          <thead>
-            <tr>
-              <th>System</th>
-              <th>Actuation Power</th>
-              <th>Operational Function</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Primary Controls</strong></td>
-              <td>Triple Hydraulic Redundancy (Green/Blue/Yellow)</td>
-              <td>Continuous attitude control (Roll, Pitch, Yaw) via ailerons, elevators, rudder.</td>
-            </tr>
-            <tr>
-              <td><strong>Secondary Controls</strong></td>
-              <td>Hydraulic Power Units + Screwjack Motors</td>
-              <td>High-lift augmentation (flaps, slats) and lift-dumping/speed braking (spoilers).</td>
-            </tr>
-            <tr>
-              <td><strong>Emergency Backup</strong></td>
-              <td>Ram Air Turbine (RAT) + Accumulators</td>
-              <td>Deploys automatically if all engine generators and hydraulic pumps fail.</td>
-            </tr>
-          </tbody>
-        </table>
-
-        <div class="prompt-box amber">
-          <strong>Key Systems Takeaway:</strong> Inboard vs. Outboard Ailerons: At high cruise speeds (above 250 kt), outboard ailerons are locked out to prevent aerodynamic wing twisting (aeroelastic torsion); roll is commanded solely by inboard ailerons and roll spoilers.
-        </div>
-      </div>
-
-      <!-- Right Column: Guided Discussion & Spoken Analysis -->
-      <div class="card" style="margin-bottom: 0;">
-        <div class="card-title">
-          <span>Guided Viewing Discussion &amp; Spoken Briefing</span>
-          <span class="tag">Oral Analysis</span>
-        </div>
-        <p style="font-size: 7.2pt; color: #475569; margin-bottom: 5px;">
-          Watch the video analysis in the learning deck. In pairs, discuss the following three operational questions:
-        </p>
-
-        <div class="prompt-box" style="margin-bottom: 6px;">
-          <strong>Q1. Aileron High-Speed Lockout:</strong><br>
-          <em>Why do commercial jetliners disable or lock out their outboard ailerons during high-speed cruise flight?</em><br>
-          <div class="write-in-line" style="margin-top: 4px;"></div>
-          <div class="write-in-line"></div>
-        </div>
-
-        <div class="prompt-box" style="margin-bottom: 6px;">
-          <strong>Q2. Boundary Layer Slot Effect:</strong><br>
-          <em>How do leading-edge slats delay aerodynamic stall at high angles of attack during approach?</em><br>
-          <div class="write-in-line" style="margin-top: 4px;"></div>
-          <div class="write-in-line"></div>
-        </div>
-
-        <div class="prompt-box" style="margin-bottom: 6px;">
-          <strong>Q3. Total Hydraulic Depressurization:</strong><br>
-          <em>What safety mechanism automatically deploys into the slipstream if an aircraft loses all engine hydraulic pumps?</em><br>
-          <div class="write-in-line" style="margin-top: 4px;"></div>
-          <div class="write-in-line"></div>
-        </div>
-
-        <div class="callout-box" style="font-size: 7pt; color: #1e293b;">
-          <strong>Vocabulary Spotlight:</strong> <em>Boundary Layer Re-energization</em> • <em>Differential Aileron Travel</em> • <em>Ram Air Turbine (RAT)</em> • <em>Fly-by-Wire Actuator</em>
-        </div>
-      </div>
-    </div>
-
-    <!-- Active Listening Rubric for Video Briefing -->
-    <div class="card" style="margin-top: 6px;">
-      <div class="card-title">
-        <span>Spoken Briefing: Video Takeaways &amp; Systems Summary</span>
-        <span class="tag">Student Presentation</span>
-      </div>
-      <p style="font-size: 7.2pt; color: #334155;">
-        <strong>Pair Task:</strong> Student A briefs Student B on how a pilot commands a banked turn using both ailerons and roll spoilers without causing adverse yaw. Student B verifies that technical terminology (<em>differential deflection, lift dump, coordinated turn</em>) is used correctly.
-      </p>
-    </div>
-
-    <div class="page-footer-note">
-      <span>Part 2 • Video Lab &amp; Systems Architecture</span>
-      <span>ENAC Technical English • LV121E</span>
+    <div class="info-card">
+      <div class="check-row"><strong>[07]</strong> <span class="blank-sm"></span><br><span class="check-sub">Upper wing · Check: flush seals &amp; actuators</span></div>
+      <div class="check-row"><strong>[08]</strong> <span class="blank-sm"></span><br><span class="check-sub">Underwing mount · Check: cowl latches &amp; FOD</span></div>
+      <div class="check-row"><strong>[09]</strong> <span class="blank-sm"></span><br><span class="check-sub">Wing box &amp; nose bay · Check: oleo &amp; brakes</span></div>
+      <div class="check-row"><strong>[10]</strong> <span class="blank-sm"></span><br><span class="check-sub">Tail vertical fin · Check: yaw travel &amp; wicks</span></div>
+      <div class="check-row"><strong>[11]</strong> <span class="blank-sm"></span><br><span class="check-sub">Tailplane · Check: pitch trim jackscrew</span></div>
+      <div class="check-row"><strong>[12]</strong> <span class="blank-sm"></span><br><span class="check-sub">Wingtip · Check: vortex fin &amp; nav lights</span></div>
     </div>
   </div>
 
-  <!-- ==========================================
-       PAGE 3: IN-FLIGHT BLUEPRINT LABELING LAB
-       ========================================== -->
-  <div class="page">
-    <div class="doc-header">
-      <span class="agency">ENAC • Airframe Systems &amp; Technical Operations</span>
-      <span class="ref">REF: GSEA-S1-M2-AT-S2 • PAGE 3/7</span>
+  <div class="key-strip">
+    <strong>Self-Check Key:</strong> [01] Radome · [02] Pitot-Static Probes · [03] Fuselage Shell · [04] Leading-Edge Slats · [05] Trailing-Edge Flaps · [06] Ailerons · [07] Spoilers · [08] Nacelle &amp; Pylon · [09] Landing Gear · [10] Vertical Fin &amp; Rudder · [11] Horizontal Stabilizer &amp; Elevators · [12] Winglets
+  </div>
+
+  <h3>Spatial Prepositions (Use These When Describing Locations)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 24%;">Axis</th>
+        <th style="width: 76%;">Key Expressions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Nose-to-Tail (Longitudinal)</strong></td>
+        <td><em>forward of</em> / <em>ahead of</em> · <em>aft of</em> / <em>behind</em> · <em>at the mid-fuselage section</em></td>
+      </tr>
+      <tr>
+        <td><strong>Wing Span (Lateral)</strong></td>
+        <td><em>inboard</em> (closer to the body) · <em>outboard</em> (towards the wingtip) · <em>leading vs. trailing edge</em></td>
+      </tr>
+      <tr>
+        <td><strong>Mounting &amp; Fit</strong></td>
+        <td><em>mounted flush with the skin</em> · <em>hinged to the rear spar</em> · <em>hung under the wing on pylons</em></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>3-Person Blackboard Challenge &amp; Reference Tables</h3>
+  <p>Form a group of three at the whiteboard to sketch, label, and brief the class:</p>
+
+  <div class="grid-3">
+    <div class="info-card-accent">
+      <span class="card-tag">Student A · Draftsperson</span>
+      <div class="card-body">Draw a clean side view and top-down view of a twin-engine airliner (wings, engines, fuselage, and tail).</div>
     </div>
-
-    <h1>Part 3: Large In-Flight Aircraft Diagram Labeling Lab</h1>
-    <div class="subtitle">Twin-Engine Commercial Jetliner: External Component Mapping &amp; Functional Identification</div>
-
-    <!-- Blueprint Visual Scan Card -->
-    <div class="card" style="padding: 5px 7px; margin-bottom: 5px;">
-      <div class="card-title" style="margin-bottom: 3px;">
-        <span>Commercial Transport Aircraft: 12 Key Structural Checkpoints</span>
-        <span class="tag">In-Flight Dorsal Blueprint</span>
-      </div>
-      <p style="font-size: 7pt; color: #334155; margin-bottom: 4px;">
-        Examine the in-flight dorsal planform of the aircraft below. Identify each numbered checkpoint <strong>[01]</strong> to <strong>[12]</strong> and match it with the component name, spatial position, and pre-flight inspection criteria in the matching lab below:
-      </p>
-
-      <!-- High-Precision SVG Planform Blueprint -->
-      <div style="background: #0f172a; border-radius: 6px; padding: 4px; border: 1px solid #334155;">
-        <svg viewBox="0 0 920 545" style="width: 100%; max-height: 220px; display: block; margin: 0 auto;" xmlns="http://www.w3.org/2000/svg">
-          <!-- Background Blueprint Guide Lines -->
-          <g opacity="0.18">
-            <circle cx="460" cy="275" r="140" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>
-            <circle cx="460" cy="275" r="230" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>
-            <line x1="460" y1="20" x2="460" y2="525" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>
-            <line x1="70" y1="275" x2="850" y2="275" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>
-          </g>
-
-          <!-- Horizontal Stabilizers (Tailplane) -->
-          <g id="svg-horizontal-stabilizers">
-            <polygon points="446,438 290,472 292,488 450,482" fill="#334155" stroke="#64748b" stroke-width="1.5"/>
-            <polygon points="350,478 292,488 350,487 450,482" fill="#475569" stroke="#94a3b8" stroke-width="1"/>
-            <polygon points="474,438 630,472 628,488 470,482" fill="#334155" stroke="#64748b" stroke-width="1.5"/>
-            <polygon points="570,478 628,488 570,487 470,482" fill="#475569" stroke="#94a3b8" stroke-width="1"/>
-          </g>
-
-          <!-- Main Wings -->
-          <g id="svg-wings">
-            <polygon points="440,215 105,308 105,328 330,322 440,318" fill="#334155" stroke="#475569" stroke-width="2"/>
-            <polygon points="440,215 105,308 107,314 440,224" fill="#64748b" stroke="#38bdf8" stroke-width="1"/>
-            <polygon points="440,318 330,322 328,310 440,305" fill="#475569" stroke="#94a3b8" stroke-width="1"/>
-            <polygon points="225,324 105,328 108,319 225,316" fill="#64748b" stroke="#94a3b8" stroke-width="1"/>
-            <rect x="250" y="296" width="60" height="15" transform="rotate(7 280 300)" fill="#1e293b" stroke="#94a3b8" stroke-width="1" rx="2"/>
-            <path d="M 105,300 L 98,285 L 105,328 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="1.5"/>
-
-            <polygon points="480,215 815,308 815,328 590,322 480,318" fill="#334155" stroke="#475569" stroke-width="2"/>
-            <polygon points="480,215 815,308 813,314 480,224" fill="#64748b" stroke="#38bdf8" stroke-width="1"/>
-            <polygon points="480,318 590,322 592,310 480,305" fill="#475569" stroke="#94a3b8" stroke-width="1"/>
-            <polygon points="695,324 815,328 812,319 695,316" fill="#64748b" stroke="#94a3b8" stroke-width="1"/>
-            <rect x="610" y="296" width="60" height="15" transform="rotate(-7 640 300)" fill="#1e293b" stroke="#94a3b8" stroke-width="1" rx="2"/>
-            <path d="M 815,300 L 822,285 L 815,328 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="1.5"/>
-          </g>
-
-          <!-- Turbofan Engines & Pylons -->
-          <g id="svg-engines">
-            <rect x="325" y="215" width="8" height="30" fill="#475569" rx="2"/>
-            <rect x="312" y="235" width="34" height="62" rx="12" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
-            <ellipse cx="329" cy="235" rx="14" ry="5" fill="#0f172a" stroke="#60a5fa" stroke-width="1.5"/>
-            <polygon points="320,297 338,297 329,308" fill="#f59e0b"/>
-            
-            <rect x="587" y="215" width="8" height="30" fill="#475569" rx="2"/>
-            <rect x="574" y="235" width="34" height="62" rx="12" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
-            <ellipse cx="591" cy="235" rx="14" ry="5" fill="#0f172a" stroke="#60a5fa" stroke-width="1.5"/>
-            <polygon points="582,297 600,297 591,308" fill="#f59e0b"/>
-          </g>
-
-          <!-- Fuselage Main Body & Empennage -->
-          <g id="svg-fuselage">
-            <path d="M 440,95 Q 460,45 480,95 L 480,435 Q 460,488 440,435 Z" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
-            <path d="M 442,95 Q 460,102 478,95" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="2 2"/>
-            <polygon points="447,102 453,99 460,100 467,99 473,102 471,108 460,106 449,108" fill="#38bdf8"/>
-            <line x1="460" y1="95" x2="460" y2="440" stroke="#334155" stroke-width="1" stroke-dasharray="3 3"/>
-            <polygon points="457,400 463,400 462,485 458,485" fill="#475569" stroke="#94a3b8" stroke-width="1"/>
-            <polygon points="458,445 462,445 461,485 459,485" fill="#f8fafc" stroke="#f59e0b" stroke-width="1.5"/>
-            <circle cx="460" cy="488" r="3.5" fill="#f59e0b" stroke="#d97706" stroke-width="1"/>
-          </g>
-
-          <!-- Leader Lines to Callouts -->
-          <g stroke="#94a3b8" stroke-width="1.2" fill="none" opacity="0.85">
-            <path d="M 460,68 L 300,47 L 220,47"/>
-            <path d="M 440,115 L 290,107 L 220,107"/>
-            <path d="M 460,165 L 300,167 L 220,167"/>
-            <path d="M 329,255 L 260,227 L 220,227"/>
-            <path d="M 260,260 L 250,287 L 220,287"/>
-            <path d="M 280,305 L 260,347 L 220,347"/>
-            
-            <path d="M 460,310 L 630,227 L 700,227"/>
-            <path d="M 818,298 L 780,287 L 700,287"/>
-            <path d="M 750,324 L 740,347 L 700,347"/>
-            <path d="M 535,320 L 640,407 L 700,407"/>
-            <path d="M 555,465 L 640,467 L 700,467"/>
-            <path d="M 460,465 L 630,522 L 700,522"/>
-          </g>
-
-          <!-- Target Pin Dots on Aircraft Surface -->
-          <g fill="#38bdf8" stroke="#ffffff" stroke-width="1.5">
-            <circle cx="460" cy="68" r="4.5"/>
-            <circle cx="440" cy="115" r="4.5"/>
-            <circle cx="460" cy="165" r="4.5"/>
-            <circle cx="329" cy="255" r="4.5"/>
-            <circle cx="260" cy="260" r="4.5"/>
-            <circle cx="280" cy="305" r="4.5"/>
-            <circle cx="460" cy="310" r="4.5"/>
-            <circle cx="818" cy="298" r="4.5"/>
-            <circle cx="750" cy="324" r="4.5"/>
-            <circle cx="535" cy="320" r="4.5"/>
-            <circle cx="555" cy="465" r="4.5"/>
-            <circle cx="460" cy="465" r="4.5"/>
-          </g>
-
-          <!-- 12 Callout Badges -->
-          <!-- LEFT BADGES -->
-          <g>
-            <rect x="25" y="27" width="190" height="38" rx="6" fill="#1e293b" stroke="#475569" stroke-width="1.2"/>
-            <rect x="31" y="32" width="24" height="26" rx="4" fill="#4f46e5"/>
-            <text x="43" y="49" font-family="sans-serif" font-size="11" font-weight="900" fill="#ffffff" text-anchor="middle">01</text>
-            <text x="62" y="44" font-family="sans-serif" font-size="10" font-weight="700" fill="#f8fafc">Radome (Nose Cone)</text>
-            <text x="62" y="56" font-family="sans-serif" font-size="8" fill="#94a3b8">Weather Radar Housing</text>
-          </g>
-          <g>
-            <rect x="25" y="87" width="190" height="38" rx="6" fill="#1e293b" stroke="#475569" stroke-width="1.2"/>
-            <rect x="31" y="92" width="24" height="26" rx="4" fill="#4f46e5"/>
-            <text x="43" y="109" font-family="sans-serif" font-size="11" font-weight="900" fill="#ffffff" text-anchor="middle">02</text>
-            <text x="62" y="104" font-family="sans-serif" font-size="10" font-weight="700" fill="#f8fafc">Pitot-Static Probes</text>
-            <text x="62" y="116" font-family="sans-serif" font-size="8" fill="#94a3b8">Ram &amp; Static Pressure Ports</text>
-          </g>
-          <g>
-            <rect x="25" y="147" width="190" height="38" rx="6" fill="#1e293b" stroke="#475569" stroke-width="1.2"/>
-            <rect x="31" y="152" width="24" height="26" rx="4" fill="#4f46e5"/>
-            <text x="43" y="169" font-family="sans-serif" font-size="11" font-weight="900" fill="#ffffff" text-anchor="middle">03</text>
-            <text x="62" y="164" font-family="sans-serif" font-size="10" font-weight="700" fill="#f8fafc">Fuselage Shell</text>
-            <text x="62" y="176" font-family="sans-serif" font-size="8" fill="#94a3b8">Pressurized Cabin &amp; Cargo</text>
-          </g>
-          <g>
-            <rect x="25" y="207" width="190" height="38" rx="6" fill="#1e293b" stroke="#475569" stroke-width="1.2"/>
-            <rect x="31" y="212" width="24" height="26" rx="4" fill="#4f46e5"/>
-            <text x="43" y="229" font-family="sans-serif" font-size="11" font-weight="900" fill="#ffffff" text-anchor="middle">08</text>
-            <text x="62" y="224" font-family="sans-serif" font-size="9.5" font-weight="700" fill="#f8fafc">Nacelle &amp; Engine Pylon</text>
-            <text x="62" y="236" font-family="sans-serif" font-size="8" fill="#94a3b8">Turbofan Housing &amp; Mount</text>
-          </g>
-          <g>
-            <rect x="25" y="267" width="190" height="38" rx="6" fill="#1e293b" stroke="#475569" stroke-width="1.2"/>
-            <rect x="31" y="272" width="24" height="26" rx="4" fill="#4f46e5"/>
-            <text x="43" y="289" font-family="sans-serif" font-size="11" font-weight="900" fill="#ffffff" text-anchor="middle">04</text>
-            <text x="62" y="284" font-family="sans-serif" font-size="10" font-weight="700" fill="#f8fafc">Leading-Edge Slats</text>
-            <text x="62" y="296" font-family="sans-serif" font-size="8" fill="#94a3b8">Camber Augmentation &amp; Stall Delay</text>
-          </g>
-          <g>
-            <rect x="25" y="327" width="190" height="38" rx="6" fill="#1e293b" stroke="#475569" stroke-width="1.2"/>
-            <rect x="31" y="332" width="24" height="26" rx="4" fill="#4f46e5"/>
-            <text x="43" y="349" font-family="sans-serif" font-size="11" font-weight="900" fill="#ffffff" text-anchor="middle">07</text>
-            <text x="62" y="344" font-family="sans-serif" font-size="9.5" font-weight="700" fill="#f8fafc">Spoilers &amp; Speedbrakes</text>
-            <text x="62" y="356" font-family="sans-serif" font-size="8" fill="#94a3b8">Lift Dumping &amp; Roll Assist</text>
-          </g>
-
-          <!-- RIGHT BADGES -->
-          <g>
-            <rect x="705" y="207" width="190" height="38" rx="6" fill="#1e293b" stroke="#475569" stroke-width="1.2"/>
-            <rect x="711" y="212" width="24" height="26" rx="4" fill="#4f46e5"/>
-            <text x="723" y="229" font-family="sans-serif" font-size="11" font-weight="900" fill="#ffffff" text-anchor="middle">09</text>
-            <text x="742" y="224" font-family="sans-serif" font-size="9.5" font-weight="700" fill="#f8fafc">Main &amp; Nose Landing Gear</text>
-            <text x="742" y="236" font-family="sans-serif" font-size="8" fill="#94a3b8">Oleo-Pneumatic Struts</text>
-          </g>
-          <g>
-            <rect x="705" y="267" width="190" height="38" rx="6" fill="#1e293b" stroke="#475569" stroke-width="1.2"/>
-            <rect x="711" y="272" width="24" height="26" rx="4" fill="#4f46e5"/>
-            <text x="723" y="289" font-family="sans-serif" font-size="11" font-weight="900" fill="#ffffff" text-anchor="middle">12</text>
-            <text x="742" y="284" font-family="sans-serif" font-size="10" font-weight="700" fill="#f8fafc">Winglets / Sharklets</text>
-            <text x="742" y="296" font-family="sans-serif" font-size="8" fill="#94a3b8">Vortex Induced Drag Mitigation</text>
-          </g>
-          <g>
-            <rect x="705" y="327" width="190" height="38" rx="6" fill="#1e293b" stroke="#475569" stroke-width="1.2"/>
-            <rect x="711" y="332" width="24" height="26" rx="4" fill="#4f46e5"/>
-            <text x="723" y="349" font-family="sans-serif" font-size="11" font-weight="900" fill="#ffffff" text-anchor="middle">06</text>
-            <text x="742" y="344" font-family="sans-serif" font-size="10" font-weight="700" fill="#f8fafc">Ailerons</text>
-            <text x="742" y="356" font-family="sans-serif" font-size="8" fill="#94a3b8">Differential Deflection Roll</text>
-          </g>
-          <g>
-            <rect x="705" y="387" width="190" height="38" rx="6" fill="#1e293b" stroke="#475569" stroke-width="1.2"/>
-            <rect x="711" y="392" width="24" height="26" rx="4" fill="#4f46e5"/>
-            <text x="723" y="409" font-family="sans-serif" font-size="11" font-weight="900" fill="#ffffff" text-anchor="middle">05</text>
-            <text x="742" y="404" font-family="sans-serif" font-size="10" font-weight="700" fill="#f8fafc">Trailing-Edge Flaps</text>
-            <text x="742" y="416" font-family="sans-serif" font-size="8" fill="#94a3b8">Camber Augmentation for Landing</text>
-          </g>
-          <g>
-            <rect x="705" y="447" width="190" height="38" rx="6" fill="#1e293b" stroke="#475569" stroke-width="1.2"/>
-            <rect x="711" y="452" width="24" height="26" rx="4" fill="#4f46e5"/>
-            <text x="723" y="469" font-family="sans-serif" font-size="11" font-weight="900" fill="#ffffff" text-anchor="middle">11</text>
-            <text x="742" y="464" font-family="sans-serif" font-size="9.5" font-weight="700" fill="#f8fafc">Horizontal Stabilizer &amp; Elevators</text>
-            <text x="742" y="476" font-family="sans-serif" font-size="8" fill="#94a3b8">Longitudinal Pitch Control</text>
-          </g>
-          <g>
-            <rect x="705" y="500" width="190" height="38" rx="6" fill="#1e293b" stroke="#475569" stroke-width="1.2"/>
-            <rect x="711" y="505" width="24" height="26" rx="4" fill="#4f46e5"/>
-            <text x="723" y="522" font-family="sans-serif" font-size="11" font-weight="900" fill="#ffffff" text-anchor="middle">10</text>
-            <text x="742" y="517" font-family="sans-serif" font-size="10" font-weight="700" fill="#f8fafc">Vertical Fin &amp; Rudder</text>
-            <text x="742" y="529" font-family="sans-serif" font-size="8" fill="#94a3b8">Directional Yaw Stability</text>
-          </g>
-        </svg>
-      </div>
+    <div class="info-card-accent">
+      <span class="card-tag">Student B · Systems Lead</span>
+      <div class="card-body">Add leader lines and label all 12 parts: radome, pitot probes, slats, flaps, ailerons, spoilers, engines, gear, fin, rudder, tailplane, and APU.</div>
     </div>
-
-    <!-- Student Matching & Pre-Flight Checkpoint Lab -->
-    <div class="card" style="padding: 5px 7px; margin-bottom: 5px;">
-      <div class="card-title" style="margin-bottom: 3px;">
-        <span>Component Matching Lab: Airframe Location &amp; Pre-Flight Checkpoints</span>
-        <span class="tag">Student Write-In Activity</span>
-      </div>
-
-      <div class="prompt-box" style="margin-bottom: 4px; padding: 3px 6px;">
-        <strong style="font-size: 7pt; color: #0369a1;">Word Bank:</strong>
-        <span style="font-family: ui-monospace; font-size: 6.8pt; color: #334155; line-height: 1.25;">
-          Radome (Nose Cone) • Pitot-Static Probes • Fuselage Shell • Leading-Edge Slats • Trailing-Edge Flaps • Ailerons • Spoilers &amp; Speedbrakes • Nacelle &amp; Engine Pylon • Landing Gear • Vertical Fin &amp; Rudder • Horizontal Stabilizer &amp; Elevators • Winglets / Sharklets
-        </span>
-      </div>
-
-      <!-- 2-Column Student Matching Grid -->
-      <div class="grid-2" style="font-size: 6.8pt; gap: 4px;">
-        <!-- Left Column: Pins 01-06 -->
-        <div style="border: 1px solid #e2e8f0; border-radius: 4px; padding: 4px;">
-          <div style="border-bottom: 1px dashed #cbd5e1; padding-bottom: 2.5px; margin-bottom: 2.5px;">
-            <strong>[01]</strong> <span style="display:inline-block; width: 110px; border-bottom: 1px solid #0284c7;"></span><br>
-            <span style="color:#64748b;">• Location: Forward fuselage apex • Check: Weather radar dielectric housing</span>
-          </div>
-          <div style="border-bottom: 1px dashed #cbd5e1; padding-bottom: 2.5px; margin-bottom: 2.5px;">
-            <strong>[02]</strong> <span style="display:inline-block; width: 110px; border-bottom: 1px solid #0284c7;"></span><br>
-            <span style="color:#64748b;">• Location: Forward side fuselage • Check: Clear orifices &amp; electric heating</span>
-          </div>
-          <div style="border-bottom: 1px dashed #cbd5e1; padding-bottom: 2.5px; margin-bottom: 2.5px;">
-            <strong>[03]</strong> <span style="display:inline-block; width: 110px; border-bottom: 1px solid #0284c7;"></span><br>
-            <span style="color:#64748b;">• Location: Central semi-monocoque • Check: Cabin skin, rivets &amp; doors</span>
-          </div>
-          <div style="border-bottom: 1px dashed #cbd5e1; padding-bottom: 2.5px; margin-bottom: 2.5px;">
-            <strong>[04]</strong> <span style="display:inline-block; width: 110px; border-bottom: 1px solid #0284c7;"></span><br>
-            <span style="color:#64748b;">• Location: Outboard &amp; inboard front wing • Check: Slat tracks &amp; anti-ice seals</span>
-          </div>
-          <div style="border-bottom: 1px dashed #cbd5e1; padding-bottom: 2.5px; margin-bottom: 2.5px;">
-            <strong>[05]</strong> <span style="display:inline-block; width: 110px; border-bottom: 1px solid #0284c7;"></span><br>
-            <span style="color:#64748b;">• Location: Inboard wing trailing edge • Check: Camber flap track rollers</span>
-          </div>
-          <div>
-            <strong>[06]</strong> <span style="display:inline-block; width: 110px; border-bottom: 1px solid #0284c7;"></span><br>
-            <span style="color:#64748b;">• Location: Outboard wing trailing edge • Check: Differential roll hinge freedom</span>
-          </div>
-        </div>
-
-        <!-- Right Column: Pins 07-12 -->
-        <div style="border: 1px solid #e2e8f0; border-radius: 4px; padding: 4px;">
-          <div style="border-bottom: 1px dashed #cbd5e1; padding-bottom: 2.5px; margin-bottom: 2.5px;">
-            <strong>[07]</strong> <span style="display:inline-block; width: 110px; border-bottom: 1px solid #0284c7;"></span><br>
-            <span style="color:#64748b;">• Location: Upper wing surface • Check: Flush actuator seals &amp; roll assist</span>
-          </div>
-          <div style="border-bottom: 1px dashed #cbd5e1; padding-bottom: 2.5px; margin-bottom: 2.5px;">
-            <strong>[08]</strong> <span style="display:inline-block; width: 110px; border-bottom: 1px solid #0284c7;"></span><br>
-            <span style="color:#64748b;">• Location: Underwing structural pylons • Check: Cowl latches &amp; FOD clearance</span>
-          </div>
-          <div style="border-bottom: 1px dashed #cbd5e1; padding-bottom: 2.5px; margin-bottom: 2.5px;">
-            <strong>[09]</strong> <span style="display:inline-block; width: 110px; border-bottom: 1px solid #0284c7;"></span><br>
-            <span style="color:#64748b;">• Location: Center wing box &amp; nose bay • Check: Oleo extension &amp; brake pins</span>
-          </div>
-          <div style="border-bottom: 1px dashed #cbd5e1; padding-bottom: 2.5px; margin-bottom: 2.5px;">
-            <strong>[10]</strong> <span style="display:inline-block; width: 110px; border-bottom: 1px solid #0284c7;"></span><br>
-            <span style="color:#64748b;">• Location: Tail empennage vertical spar • Check: Rudder yaw freedom &amp; static wicks</span>
-          </div>
-          <div style="border-bottom: 1px dashed #cbd5e1; padding-bottom: 2.5px; margin-bottom: 2.5px;">
-            <strong>[11]</strong> <span style="display:inline-block; width: 110px; border-bottom: 1px solid #0284c7;"></span><br>
-            <span style="color:#64748b;">• Location: Tail empennage horizontal plane • Check: Elevator pitch trim jackscrew</span>
-          </div>
-          <div>
-            <strong>[12]</strong> <span style="display:inline-block; width: 110px; border-bottom: 1px solid #0284c7;"></span><br>
-            <span style="color:#64748b;">• Location: Wingtip extremities • Check: Vortex drag reduction &amp; nav lights</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="prompt-box emerald" style="margin-top: 4px; padding: 2px 6px; font-size: 6.5pt;">
-        <strong>Self-Check Key:</strong> [01] Radome • [02] Pitot-Static Probes • [03] Fuselage Shell • [04] Leading-Edge Slats • [05] Trailing-Edge Flaps • [06] Ailerons • [07] Spoilers • [08] Nacelle &amp; Pylon • [09] Landing Gear • [10] Vertical Fin &amp; Rudder • [11] Horizontal Stabilizer &amp; Elevators • [12] Winglets
-      </div>
-    </div>
-
-    <!-- Spatial Prepositions Focus -->
-    <div class="card" style="padding: 4px 6px; margin-bottom: 0;">
-      <div class="card-title" style="margin-bottom: 2px;">
-        <span>Spatial Prepositions &amp; Technical Descriptors</span>
-        <span class="tag">Grammar in Context</span>
-      </div>
-      <div class="grid-3" style="font-size: 6.8pt; font-family: ui-monospace;">
-        <div class="prompt-box" style="margin-bottom: 0; padding: 2.5px 5px;">
-          <strong>Longitudinal Axis:</strong> <em>forward of / ahead of • aft of / rearward of • mid-fuselage section</em>
-        </div>
-        <div class="prompt-box" style="margin-bottom: 0; padding: 2.5px 5px;">
-          <strong>Lateral Wing Axis:</strong> <em>inboard (towards fuselage) • outboard (towards wingtip) • leading vs trailing edge</em>
-        </div>
-        <div class="prompt-box" style="margin-bottom: 0; padding: 2.5px 5px;">
-          <strong>Vertical / Mounting:</strong> <em>mounted flush with skin • hinged to rear spar • suspended from pylons</em>
-        </div>
-      </div>
-    </div>
-
-    <div class="page-footer-note">
-      <span>Part 3 • In-Flight Blueprint Labeling</span>
-      <span>ENAC Technical English • LV121E</span>
+    <div class="info-card-accent">
+      <span class="card-tag">Student C · Presenter</span>
+      <div class="card-body">Give a 90-second briefing explaining how primary controls and high-lift devices work, using spatial prepositions (e.g., <em>"Starting at the nose…", "Inboard of the ailerons you'll find…"</em>).</div>
     </div>
   </div>
 
-  <!-- ==========================================
-       PAGE 4: 3-PERSON BLACKBOARD CHALLENGE
-       ========================================== -->
-  <div class="page">
-    <div class="doc-header">
-      <span class="agency">ENAC • Collaborative Aeronautical Workshop</span>
-      <span class="ref">REF: GSEA-S1-M2-AT-S2 • PAGE 4/7</span>
-    </div>
-
-    <h1>Part 3 (Cont.): 3-Person Blackboard Drawing Challenge</h1>
-    <div class="subtitle">Collaborative Airframe Sketching, Component Labeling &amp; Technical Walkaround Briefing</div>
-
-    <div class="card">
-      <div class="card-title">
-        <span>Activity 3 Team Protocol: The 3-Person Board Challenge</span>
-        <span class="tag">Collaborative Spoken Simulation</span>
-      </div>
-      <p style="font-size: 7.3pt; color: #334155; margin-bottom: 6px;">
-        Form a group of three. Move to the classroom whiteboard or a large paper chart. You have 5 minutes to complete the three coordinated stages below:
-      </p>
-
-      <div class="grid-3">
-        <div class="card" style="border-top: 3px solid #0284c7; margin-bottom: 0;">
-          <strong style="color: #0369a1; font-size: 8pt;">Student A: The Draftsperson</strong>
-          <p style="font-size: 7pt; color: #475569; margin-top: 3px;">
-            Draw a clean side and dorsal (top-down) view of a twin-engine commercial airliner on the board. Include wings, engines, fuselage, horizontal stabilizer, and vertical fin.
-          </p>
-        </div>
-        <div class="card" style="border-top: 3px solid #f59e0b; margin-bottom: 0;">
-          <strong style="color: #b45309; font-size: 8pt;">Student B: The Systems Lead</strong>
-          <p style="font-size: 7pt; color: #475569; margin-top: 3px;">
-            Draw leader lines and label all 12 key components: Radome, Pitot probes, Slats, Flaps, Ailerons, Spoilers, Engines, Gear, Fin, Rudder, Horizontal Stabilizer, and APU.
-          </p>
-        </div>
-        <div class="card" style="border-top: 3px solid #10b981; margin-bottom: 0;">
-          <strong style="color: #047857; font-size: 8pt;">Student C: Spoken Presenter</strong>
-          <p style="font-size: 7pt; color: #475569; margin-top: 3px;">
-            Deliver a 90-second technical briefing to the class explaining how primary controls (roll/pitch/yaw) and high-lift devices operate using spatial prepositions.
-          </p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Airframe Specifications Reference Card -->
-    <div class="card">
-      <div class="card-title">
-        <span>Airframe Specifications &amp; Structural Materials</span>
-        <span class="tag">Technical Reference</span>
-      </div>
-      <div class="grid-2">
-        <div>
-          <table class="tech-table">
-            <thead>
-              <tr>
-                <th>Airframe Section</th>
-                <th>Primary Material</th>
-                <th>Structural Rationale</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Forward Radome</strong></td>
-                <td>Quartz / Glass Fiber Composite</td>
-                <td>Radio-frequency transparency for radar.</td>
-              </tr>
-              <tr>
-                <td><strong>Fuselage Crown</strong></td>
-                <td>Carbon-Fiber Reinforced Polymer (CFRP)</td>
-                <td>Fatigue and corrosion resistance; high strength.</td>
-              </tr>
-              <tr>
-                <td><strong>Wing Spars &amp; Skin</strong></td>
-                <td>Aluminum-Lithium Alloy / CFRP</td>
-                <td>High flexural strength to endure wing bending moments.</td>
-              </tr>
-              <tr>
-                <td><strong>Engine Pylon Mounts</strong></td>
-                <td>Forged Titanium Alloy</td>
-                <td>Extreme heat and shear stress tolerance.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div>
-          <table class="tech-table">
-            <thead>
-              <tr>
-                <th>Flight Control</th>
-                <th>Motion Axis</th>
-                <th>Cockpit Command Input</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Ailerons</strong></td>
-                <td>Longitudinal (Roll)</td>
-                <td>Sidestick / Control Wheel lateral deflection.</td>
-              </tr>
-              <tr>
-                <td><strong>Elevators</strong></td>
-                <td>Lateral (Pitch)</td>
-                <td>Control Column forward / backward displacement.</td>
-              </tr>
-              <tr>
-                <td><strong>Rudder</strong></td>
-                <td>Vertical / Normal (Yaw)</td>
-                <td>Left / Right Rudder Pedals on cockpit floor.</td>
-              </tr>
-              <tr>
-                <td><strong>Flaps &amp; Slats</strong></td>
-                <td>Wing Camber Modification</td>
-                <td>Center Pedestal Flap Control Lever (Detents 1-Full).</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-
-    <!-- Spoken Walkaround Briefing Notes -->
-    <div class="card">
-      <div class="card-title">
-        <span>Student Spoken Walkaround Script &amp; Notes</span>
-        <span class="tag">Drafting Space</span>
-      </div>
-      <div class="write-in-line" style="margin-top: 6px;"></div>
-      <div class="write-in-line"></div>
-      <div class="write-in-line"></div>
-      <div class="write-in-line"></div>
-    </div>
-
-    <div class="page-footer-note">
-      <span>Part 3 • Blackboard Drawing Challenge</span>
-      <span>ENAC Technical English • LV121E</span>
-    </div>
-  </div>
-
-  <!-- ==========================================
-       PAGE 5: TECHNICAL GAP-FILL CLINIC
-       ========================================== -->
-  <div class="page">
-    <div class="doc-header">
-      <span class="agency">ENAC • Technical Documentation &amp; Systems Inspection</span>
-      <span class="ref">REF: GSEA-S1-M2-AT-S2 • PAGE 5/7</span>
-    </div>
-
-    <h1>Part 4: Technical Gap-Fill Clinic: Flight Controls &amp; Pre-Flight Checks</h1>
-    <div class="subtitle">Contextualized Technical Reading: Aerodynamic Actuation &amp; Exterior Walkaround Inspection</div>
-
-    <!-- Text A -->
-    <div class="card">
-      <div class="card-title">
-        <span>Text A: Primary vs. Secondary Flight Controls &amp; High-Lift Devices</span>
-        <span class="tag">Reading Text • Aerodynamic Actuation</span>
-      </div>
-      
-      <div class="prompt-box" style="margin-bottom: 5px;">
-        <strong>Word Bank (Text A):</strong> 
-        <span style="font-family: ui-monospace; font-weight: 700; color: #0369a1;">
-          differentially • camber • longitudinal • attitude • spoilers • rudder
-        </span>
-      </div>
-
-      <p style="font-size: 7.4pt; color: #334155; line-height: 1.38; text-align: justify;">
-        Modern commercial transport aircraft rely on two primary categories of aerodynamic surfaces to maneuver safely throughout the flight envelope. Primary flight controls manage the aircraft's <strong>[1]</strong> <span style="display:inline-block; width: 85px; border-bottom: 1px solid #64748b;"></span> about its three axes. To control roll about the longitudinal axis, <strong>[2]</strong> <span style="display:inline-block; width: 85px; border-bottom: 1px solid #64748b;"></span> deflect <strong>[3]</strong> <span style="display:inline-block; width: 95px; border-bottom: 1px solid #64748b;"></span> on the outboard trailing edges of the wings. Pitch control about the lateral axis is governed by the elevators mounted to the horizontal stabilizer, ensuring <strong>[4]</strong> <span style="display:inline-block; width: 95px; border-bottom: 1px solid #64748b;"></span> stability. Directional yaw control about the normal axis is commanded by the <strong>[5]</strong> <span style="display:inline-block; width: 85px; border-bottom: 1px solid #64748b;"></span>, hinged to the vertical fin. Conversely, secondary flight controls such as leading-edge slats and trailing-edge flaps alter wing <strong>[6]</strong> <span style="display:inline-block; width: 85px; border-bottom: 1px solid #64748b;"></span> to generate the high lift required for low-speed takeoff and landing operations, while upper-wing <strong>[7]</strong> <span style="display:inline-block; width: 85px; border-bottom: 1px solid #64748b;"></span> deploy to dump lift and decelerate during rollout.
-      </p>
-
-      <div class="prompt-box emerald" style="margin-top: 5px; font-size: 7pt;">
-        <strong>Text A Self-Check:</strong> [1] attitude • [2] ailerons • [3] differentially • [4] longitudinal • [5] rudder • [6] camber • [7] spoilers
-      </div>
-    </div>
-
-    <!-- Text B -->
-    <div class="card">
-      <div class="card-title">
-        <span>Text B: Exterior Pre-Flight Walkaround &amp; Sensor Integrity</span>
-        <span class="tag">Reading Text • Ramp Inspection</span>
-      </div>
-
-      <div class="prompt-box" style="margin-bottom: 5px;">
-        <strong>Word Bank (Text B):</strong> 
-        <span style="font-family: ui-monospace; font-weight: 700; color: #0369a1;">
-          delamination • pitot-static • static wicks • hydraulic • radome • oleo-pneumatic
-        </span>
-      </div>
-
-      <p style="font-size: 7.4pt; color: #334155; line-height: 1.38; text-align: justify;">
-        Before every departure, the flight crew or licensed maintenance specialist must perform a rigorous 360-degree exterior walkaround. The inspection commences at the nose, verifying that the composite <strong>[1]</strong> <span style="display:inline-block; width: 85px; border-bottom: 1px solid #64748b;"></span> is free of bird strikes or hail damage and that all <strong>[2]</strong> <span style="display:inline-block; width: 95px; border-bottom: 1px solid #64748b;"></span> probes are clear of insect nests, ice, or protective covers. Moving aft along the fuselage, the technical officer inspects the nose gear assembly, ensuring the <strong>[3]</strong> <span style="display:inline-block; width: 105px; border-bottom: 1px solid #64748b;"></span> strut extension is within limits and shows no signs of <strong>[4]</strong> <span style="display:inline-block; width: 85px; border-bottom: 1px solid #64748b;"></span> fluid leakage. Along the wings, trailing-edge control surfaces must be checked for free movement, and flexible <strong>[5]</strong> <span style="display:inline-block; width: 95px; border-bottom: 1px solid #64748b;"></span> on the trailing edges and wingtips must be intact to dissipate electrical charges. Finally, composite panels must be visually scanned for impact cracks or composite <strong>[6]</strong> <span style="display:inline-block; width: 95px; border-bottom: 1px solid #64748b;"></span>.
-      </p>
-
-      <div class="prompt-box emerald" style="margin-top: 5px; font-size: 7pt;">
-        <strong>Text B Self-Check:</strong> [1] radome • [2] pitot-static • [3] oleo-pneumatic • [4] hydraulic • [5] static wicks • [6] delamination
-      </div>
-    </div>
-
-    <!-- Reading Aloud & Peer Feedback -->
-    <div class="card">
-      <div class="card-title">
-        <span>Oral Reading &amp; Peer Pronunciation Verification</span>
-        <span class="tag">Fluency Practice</span>
-      </div>
-      <p style="font-size: 7.2pt; color: #334155;">
-        Take turns reading Text A and Text B aloud with your partner. Verify natural sentence stress and correct pronunciation of multisyllabic terms: <em>differentially (/ˌdɪf.əˈren.ʃəl.i/), longitudinal (/ˌlɒŋ.ɡɪˈtjuː.dɪ.nəl/), delamination (/diːˌlæm.ɪˈneɪ.ʃən/)</em>.
-      </p>
-    </div>
-
-    <div class="page-footer-note">
-      <span>Part 4 • Technical Gap-Fill Clinic</span>
-      <span>ENAC Technical English • LV121E</span>
-    </div>
-  </div>
-
-  <!-- ==========================================
-       PAGE 6: TECHNICAL ERROR HUNTER (FACT VS FALLACY)
-       ========================================== -->
-  <div class="page">
-    <div class="doc-header">
-      <span class="agency">ENAC • Flight Safety &amp; Quality Assurance</span>
-      <span class="ref">REF: GSEA-S1-M2-AT-S2 • PAGE 6/7</span>
-    </div>
-
-    <h1>Part 5: Technical Error Hunter: Spotting Aircraft Anatomy Mistakes</h1>
-    <div class="subtitle">Partner Reading &amp; Error Identification: Challenging Fallacies with Precise Technical Corrections</div>
-
-    <div class="card">
-      <div class="card-title">
-        <span>Activity 5 Protocol &amp; Active Listening Rubric</span>
-        <span class="tag">Partner Interaction</span>
-      </div>
-      <div class="prompt-box amber">
-        <strong>Partner Protocol:</strong> Student A reads Statement 1 aloud. Student B listens actively (without looking at the text), identifies the technical error, explains *why* it is aerodynamically or mechanically wrong, and states the accurate correction. Then swap roles for each statement!
-      </div>
-    </div>
-
-    <!-- 8 Error Hunter Cards -->
-    <div class="grid-2">
-      <!-- S1 -->
-      <div class="card" style="margin-bottom: 4px;">
-        <strong style="color: #be123c; font-size: 7.5pt;">Statement 01: Ailerons &amp; Lift</strong>
-        <p style="font-size: 7.2pt; font-style: italic; color: #1e293b; margin: 2px 0;">"The aileron is there to produce lift during takeoff and initial climb."</p>
-        <div style="font-size: 6.8pt; color: #047857; background: #f0fdf4; padding: 3px 5px; border-radius: 4px; border: 1px solid #bbf7d0;">
-          <strong>Correction:</strong> Ailerons control roll by deflecting differentially (one up, one down); flaps and slats increase lift.
-        </div>
-      </div>
-
-      <!-- S2 -->
-      <div class="card" style="margin-bottom: 4px;">
-        <strong style="color: #be123c; font-size: 7.5pt;">Statement 02: Pitot Tube Function</strong>
-        <p style="font-size: 7.2pt; font-style: italic; color: #1e293b; margin: 2px 0;">"Pitot tubes measure static atmospheric pressure to calculate altitude."</p>
-        <div style="font-size: 6.8pt; color: #047857; background: #f0fdf4; padding: 3px 5px; border-radius: 4px; border: 1px solid #bbf7d0;">
-          <strong>Correction:</strong> Pitot tubes measure dynamic ram air pressure for airspeed; static ports measure altitude.
-        </div>
-      </div>
-
-      <!-- S3 -->
-      <div class="card" style="margin-bottom: 4px;">
-        <strong style="color: #be123c; font-size: 7.5pt;">Statement 03: APU Operational Role</strong>
-        <p style="font-size: 7.2pt; font-style: italic; color: #1e293b; margin: 2px 0;">"The APU in the tail cone provides supplementary thrust during climb."</p>
-        <div style="font-size: 6.8pt; color: #047857; background: #f0fdf4; padding: 3px 5px; border-radius: 4px; border: 1px solid #bbf7d0;">
-          <strong>Correction:</strong> The APU generates electrical power and pneumatic bleed air; it produces zero propulsive thrust.
-        </div>
-      </div>
-
-      <!-- S4 -->
-      <div class="card" style="margin-bottom: 4px;">
-        <strong style="color: #be123c; font-size: 7.5pt;">Statement 04: Leading-Edge Slats</strong>
-        <p style="font-size: 7.2pt; font-style: italic; color: #1e293b; margin: 2px 0;">"Leading-edge slats extend from the trailing edge to increase drag."</p>
-        <div style="font-size: 6.8pt; color: #047857; background: #f0fdf4; padding: 3px 5px; border-radius: 4px; border: 1px solid #bbf7d0;">
-          <strong>Correction:</strong> Slats extend from the leading edge to delay stall; flaps extend from the trailing edge.
-        </div>
-      </div>
-
-      <!-- S5 -->
-      <div class="card" style="margin-bottom: 4px;">
-        <strong style="color: #be123c; font-size: 7.5pt;">Statement 05: Rudder in Cruise Flight</strong>
-        <p style="font-size: 7.2pt; font-style: italic; color: #1e293b; margin: 2px 0;">"Pilots use the rudder pedals to steer and turn the plane during cruise."</p>
-        <div style="font-size: 6.8pt; color: #047857; background: #f0fdf4; padding: 3px 5px; border-radius: 4px; border: 1px solid #bbf7d0;">
-          <strong>Correction:</strong> Turns in flight are made by banking with ailerons; the rudder is used only to coordinate turns.
-        </div>
-      </div>
-
-      <!-- S6 -->
-      <div class="card" style="margin-bottom: 4px;">
-        <strong style="color: #be123c; font-size: 7.5pt;">Statement 06: Static Discharge Wicks</strong>
-        <p style="font-size: 7.2pt; font-style: italic; color: #1e293b; margin: 2px 0;">"Static discharge wicks are thick cables connected to fuel tankers."</p>
-        <div style="font-size: 6.8pt; color: #047857; background: #f0fdf4; padding: 3px 5px; border-radius: 4px; border: 1px solid #bbf7d0;">
-          <strong>Correction:</strong> Static wicks bleed electrical charges built up from air friction into the atmosphere during flight.
-        </div>
-      </div>
-
-      <!-- S7 -->
-      <div class="card" style="margin-bottom: 4px;">
-        <strong style="color: #be123c; font-size: 7.5pt;">Statement 07: Ground Spoilers Deployment</strong>
-        <p style="font-size: 7.2pt; font-style: italic; color: #1e293b; margin: 2px 0;">"Ground spoilers deploy during cruise to maintain top cruise speed."</p>
-        <div style="font-size: 6.8pt; color: #047857; background: #f0fdf4; padding: 3px 5px; border-radius: 4px; border: 1px solid #bbf7d0;">
-          <strong>Correction:</strong> Ground spoilers deploy on touchdown to dump lift and transfer weight to wheel brakes.
-        </div>
-      </div>
-
-      <!-- S8 -->
-      <div class="card" style="margin-bottom: 4px;">
-        <strong style="color: #be123c; font-size: 7.5pt;">Statement 08: Radome Material Composition</strong>
-        <p style="font-size: 7.2pt; font-style: italic; color: #1e293b; margin: 2px 0;">"The radome is made of thick titanium to protect against bird strikes."</p>
-        <div style="font-size: 6.8pt; color: #047857; background: #f0fdf4; padding: 3px 5px; border-radius: 4px; border: 1px solid #bbf7d0;">
-          <strong>Correction:</strong> Radomes must be dielectric composite (fiberglass/quartz); metal would block radar radio waves.
-        </div>
-      </div>
-    </div>
-
-    <!-- Student B / Peer Observer Active Listening Checklist -->
-    <div class="card" style="margin-top: 4px;">
-      <div class="card-title">
-        <span>Student B / Peer Observer Active Listening Checklist &amp; Evaluation Rubric</span>
-        <span class="tag">Peer Checklist</span>
-      </div>
-      <table class="tech-table">
+  <div class="grid-2">
+    <div>
+      <table>
         <thead>
           <tr>
-            <th>Evaluation Dimension</th>
-            <th>Observed Performance</th>
-            <th>Peer Observer Rating</th>
+            <th>Airframe Part</th>
+            <th>Main Material</th>
+            <th>Why It Is Used</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>Technical Error Detection</strong></td>
-            <td>Partner immediately identified the flawed concept without hesitation.</td>
-            <td>[ ] Mastered &nbsp;&nbsp; [ ] Needs Review</td>
+            <td><strong>Radome</strong></td>
+            <td>Fiberglass / quartz composite</td>
+            <td>Lets weather radar waves pass through cleanly.</td>
           </tr>
           <tr>
-            <td><strong>Aerodynamic Explanation</strong></td>
-            <td>Partner explained the physical reason <em>why</em> the statement is incorrect.</td>
-            <td>[ ] Mastered &nbsp;&nbsp; [ ] Needs Review</td>
+            <td><strong>Fuselage Crown</strong></td>
+            <td>Carbon-fiber composite (CFRP)</td>
+            <td>Resists fatigue and corrosion; keeps weight low.</td>
           </tr>
           <tr>
-            <td><strong>Spoken Delivery &amp; Terminology</strong></td>
-            <td>Partner used standard B2 aeronautical terms and professional syntax.</td>
-            <td>[ ] Mastered &nbsp;&nbsp; [ ] Needs Review</td>
+            <td><strong>Wing Spars &amp; Skin</strong></td>
+            <td>Aluminium-lithium / CFRP</td>
+            <td>Handles heavy bending loads in flight.</td>
+          </tr>
+          <tr>
+            <td><strong>Engine Pylons</strong></td>
+            <td>Forged titanium alloy</td>
+            <td>Withstands high heat and shear loads.</td>
           </tr>
         </tbody>
       </table>
     </div>
-
-    <div class="page-footer-note">
-      <span>Part 5 • Technical Error Hunter</span>
-      <span>ENAC Technical English • LV121E</span>
+    <div>
+      <table>
+        <thead>
+          <tr>
+            <th>Control Surface</th>
+            <th>Axis</th>
+            <th>Cockpit Input</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Ailerons</strong></td>
+            <td>Longitudinal (Roll)</td>
+            <td>Sidestick / wheel pushed left or right.</td>
+          </tr>
+          <tr>
+            <td><strong>Elevators</strong></td>
+            <td>Lateral (Pitch)</td>
+            <td>Stick / column pushed forward or pulled back.</td>
+          </tr>
+          <tr>
+            <td><strong>Rudder</strong></td>
+            <td>Vertical (Yaw)</td>
+            <td>Left or right rudder pedals on the floor.</td>
+          </tr>
+          <tr>
+            <td><strong>Flaps &amp; Slats</strong></td>
+            <td>Wing camber</td>
+            <td>Flap lever on the centre pedestal.</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </div>
 
-  <!-- ==========================================
-       PAGE 7: TABOO GAME & 15-QUESTION QUIZ
-       ========================================== -->
-  <div class="page">
-    <div class="doc-header">
-      <span class="agency">ENAC • Aeronautical Vocabulary &amp; Synthesis</span>
-      <span class="ref">REF: GSEA-S1-M2-AT-S2 • PAGE 7/7</span>
+  <h3>Your Spoken Walkaround Notes</h3>
+  <div class="write-lines">
+    <div class="write-line"></div>
+    <div class="write-line"></div>
+    <div class="write-line"></div>
+    <div class="write-line"></div>
+  </div>
+
+  <h2>4. Technical Gap-Fill Clinic</h2>
+
+  <h3>Text A: Primary vs. Secondary Flight Controls</h3>
+  <div class="meta-strip">
+    <strong>Word Bank A:</strong> ailerons · attitude · camber · differentially · longitudinal · rudder · spoilers
+  </div>
+  <p>
+    Modern airliners rely on two main groups of surfaces to fly safely. Primary controls manage the aircraft's <strong>[1]</strong><span class="blank"></span> around its three axes. To roll around the longitudinal axis, <strong>[2]</strong><span class="blank"></span> move <strong>[3]</strong><span class="blank"></span> on the outer trailing edges of the wings. Pitch is handled by the elevators on the horizontal stabilizer, keeping <strong>[4]</strong><span class="blank"></span> stability. Yaw around the vertical axis is controlled by the <strong>[5]</strong><span class="blank"></span>, hinged to the tail fin. By contrast, secondary surfaces such as slats and flaps change wing <strong>[6]</strong><span class="blank"></span> to build extra lift at low speed, while upper-wing <strong>[7]</strong><span class="blank"></span> pop up to dump lift and slow down after touchdown.
+  </p>
+  <div class="key-strip">
+    <strong>Text A Key:</strong> [1] attitude · [2] ailerons · [3] differentially · [4] longitudinal · [5] rudder · [6] camber · [7] spoilers
+  </div>
+
+  <h3>Text B: Pre-Flight Walkaround &amp; Sensor Checks</h3>
+  <div class="meta-strip">
+    <strong>Word Bank B:</strong> delamination · hydraulic · oleo-pneumatic · pitot-static · radome · static wicks
+  </div>
+  <p>
+    Before every flight, the crew or technical officer carries out a full 360-degree walkaround. The check starts at the nose, making sure the composite <strong>[1]</strong><span class="blank"></span> shows no bird-strike or hail dents and that all <strong>[2]</strong><span class="blank"></span> probes are clear of covers, ice, or insects. Moving aft, they inspect the nose gear to verify that the <strong>[3]</strong><span class="blank"></span> strut extension is within limits and has no <strong>[4]</strong><span class="blank"></span> fluid leaks. Along the wings, trailing-edge surfaces must move freely, and flexible <strong>[5]</strong><span class="blank"></span> must be intact to bleed off static charge. Finally, composite panels are checked for cracks or <strong>[6]</strong><span class="blank"></span>.
+  </p>
+  <div class="key-strip">
+    <strong>Text B Key:</strong> [1] radome · [2] pitot-static · [3] oleo-pneumatic · [4] hydraulic · [5] static wicks · [6] delamination
+  </div>
+
+  <p class="starters">
+    <strong>Read-Aloud Stress Check:</strong> Take turns reading both texts aloud. Watch the stressed syllables in differ<span class="stress">en</span>tially (/ˌdɪf.əˈren.ʃəl.i/), longit<span class="stress">u</span>dinal (/ˌlɒŋ.ɡɪˈtjuː.dɪ.nəl/), and delamin<span class="stress">a</span>tion (/diːˌlæm.ɪˈneɪ.ʃən/).
+  </p>
+
+  <h2>5. Technical Error Hunter (Fact vs. Fallacy)</h2>
+  <p><strong>Partner B: cover the page.</strong> Student A reads a statement aloud. Student B listens, spots the mistake, explains <em>why</em> it is wrong, and gives the correct version. Swap roles after each item.</p>
+
+  <div class="grid-2">
+    <div class="info-card">
+      <span class="card-tag">01 · Ailerons &amp; Lift</span>
+      <div class="card-q">"Ailerons are there to produce extra lift during takeoff."</div>
+      <div class="card-body"><strong>Fix:</strong> Ailerons control roll by moving in opposite directions; flaps and slats add lift.</div>
     </div>
-
-    <h1>Part 6: Word Games (Taboo) &amp; 15-Question Technical Mastery Challenge</h1>
-    <div class="subtitle">Vocabulary Fluency, 12-Card Taboo Challenge &amp; Comprehensive Technical Quiz</div>
-
-    <!-- Taboo Challenge (12 Cards) -->
-    <div class="card">
-      <div class="card-title">
-        <span>Aircraft Anatomy Taboo Challenge (12 Technical Terms)</span>
-        <span class="tag">Word Games</span>
-      </div>
-      <p style="font-size: 7pt; color: #475569; margin-bottom: 4px;">
-        In pairs, describe the mystery term without pronouncing any of the 3 forbidden buzzwords:
-      </p>
-
-      <div class="grid-6" style="gap: 4px;">
-        <div class="card" style="padding: 4px; font-size: 6.8pt; margin-bottom: 0;">
-          <strong>1. Aileron</strong><br>
-          <span style="font-size: 6pt; color: #be123c;"><s>Wing</s><br><s>Roll</s><br><s>Lateral</s></span>
-        </div>
-        <div class="card" style="padding: 4px; font-size: 6.8pt; margin-bottom: 0;">
-          <strong>2. Rudder</strong><br>
-          <span style="font-size: 6pt; color: #be123c;"><s>Tail</s><br><s>Yaw</s><br><s>Pedal</s></span>
-        </div>
-        <div class="card" style="padding: 4px; font-size: 6.8pt; margin-bottom: 0;">
-          <strong>3. Elevator</strong><br>
-          <span style="font-size: 6pt; color: #be123c;"><s>Pitch</s><br><s>Nose</s><br><s>Horizontal</s></span>
-        </div>
-        <div class="card" style="padding: 4px; font-size: 6.8pt; margin-bottom: 0;">
-          <strong>4. Flap</strong><br>
-          <span style="font-size: 6pt; color: #be123c;"><s>Lift</s><br><s>Trailing</s><br><s>Drag</s></span>
-        </div>
-        <div class="card" style="padding: 4px; font-size: 6.8pt; margin-bottom: 0;">
-          <strong>5. Slat</strong><br>
-          <span style="font-size: 6pt; color: #be123c;"><s>Leading</s><br><s>Stall</s><br><s>Extend</s></span>
-        </div>
-        <div class="card" style="padding: 4px; font-size: 6.8pt; margin-bottom: 0;">
-          <strong>6. Spoiler</strong><br>
-          <span style="font-size: 6pt; color: #be123c;"><s>Speedbrake</s><br><s>Descend</s><br><s>Dump</s></span>
-        </div>
-        <div class="card" style="padding: 4px; font-size: 6.8pt; margin-bottom: 0;">
-          <strong>7. Radome</strong><br>
-          <span style="font-size: 6pt; color: #be123c;"><s>Nose</s><br><s>Radar</s><br><s>Weather</s></span>
-        </div>
-        <div class="card" style="padding: 4px; font-size: 6.8pt; margin-bottom: 0;">
-          <strong>8. Pitot Tube</strong><br>
-          <span style="font-size: 6pt; color: #be123c;"><s>Airspeed</s><br><s>Heat</s><br><s>Ram</s></span>
-        </div>
-        <div class="card" style="padding: 4px; font-size: 6.8pt; margin-bottom: 0;">
-          <strong>9. Static Wick</strong><br>
-          <span style="font-size: 6pt; color: #be123c;"><s>Lightning</s><br><s>Discharge</s><br><s>Spark</s></span>
-        </div>
-        <div class="card" style="padding: 4px; font-size: 6.8pt; margin-bottom: 0;">
-          <strong>10. APU</strong><br>
-          <span style="font-size: 6pt; color: #be123c;"><s>Engine</s><br><s>Tail</s><br><s>Power</s></span>
-        </div>
-        <div class="card" style="padding: 4px; font-size: 6.8pt; margin-bottom: 0;">
-          <strong>11. Fuselage</strong><br>
-          <span style="font-size: 6pt; color: #be123c;"><s>Body</s><br><s>Cabin</s><br><s>Seats</s></span>
-        </div>
-        <div class="card" style="padding: 4px; font-size: 6.8pt; margin-bottom: 0;">
-          <strong>12. Empennage</strong><br>
-          <span style="font-size: 6pt; color: #be123c;"><s>Tail</s><br><s>Fin</s><br><s>Assembly</s></span>
-        </div>
-      </div>
+    <div class="info-card">
+      <span class="card-tag">02 · Pitot Tubes</span>
+      <div class="card-q">"Pitot tubes measure static air pressure to calculate altitude."</div>
+      <div class="card-body"><strong>Fix:</strong> Pitot tubes measure ram air pressure for airspeed; static ports measure altitude.</div>
     </div>
-
-    <!-- 15-Question Mastery Challenge -->
-    <div class="card">
-      <div class="card-title">
-        <span>15-Question Multi-Format Technical Mastery Challenge</span>
-        <span class="tag">Mastery Quiz</span>
-      </div>
-      
-      <div class="grid-3" style="font-size: 6.8pt; gap: 5px;">
-        <!-- Round 1 -->
-        <div class="prompt-box" style="margin-bottom: 0;">
-          <strong style="color: #3730a3;">Round 1: Rapid Error Buster</strong><br>
-          <strong>Q1.</strong> Flaps deployed to decrease drag in cruise? <em>[False - High-lift device]</em><br>
-          <strong>Q2.</strong> Can APU be started in flight? <em>[True - Within certified limits]</em><br>
-          <strong>Q3.</strong> Ailerons deflect symmetrically? <em>[False - Differentially]</em><br>
-          <strong>Q4.</strong> Pitot heat only turned on if ice seen? <em>[False - Mandatory before takeoff]</em><br>
-          <strong>Q5.</strong> Fin provides longitudinal stability? <em>[False - Directional / Yaw]</em>
-        </div>
-
-        <!-- Round 2 -->
-        <div class="prompt-box" style="margin-bottom: 0;">
-          <strong style="color: #3730a3;">Round 2: Motion Matcher</strong><br>
-          <strong>Q6.</strong> Surface commanded by rudder pedals? <em>[Rudder on vertical fin]</em><br>
-          <strong>Q7.</strong> Column pulled back: elevator motion? <em>[Upward deflection]</em><br>
-          <strong>Q8.</strong> Asymmetrical spoilers in flight? <em>[Assist roll &amp; bank]</em><br>
-          <strong>Q9.</strong> Devices extending from leading edge? <em>[Slats &amp; Krueger flaps]</em><br>
-          <strong>Q10.</strong> Phenomenon mitigated by winglets? <em>[Induced drag / vortices]</em>
-        </div>
-
-        <!-- Round 3 -->
-        <div class="prompt-box" style="margin-bottom: 0;">
-          <strong style="color: #3730a3;">Round 3: Pre-Flight Decisions</strong><br>
-          <strong>Q11.</strong> Pitot cover found on probe? <em>[Remove immediately &amp; log]</em><br>
-          <strong>Q12.</strong> Hydraulic fluid leak on brake line? <em>[Report to Line Maintenance]</em><br>
-          <strong>Q13.</strong> Missing static wicks dispatch? <em>[Check CDL limits]</em><br>
-          <strong>Q14.</strong> Crack on composite radome? <em>[Moisture freezing hazard]</em><br>
-          <strong>Q15.</strong> Oleo strut purpose? <em>[Absorb landing impact energy]</em>
-        </div>
-      </div>
+    <div class="info-card">
+      <span class="card-tag">03 · APU Role</span>
+      <div class="card-q">"The APU in the tail cone adds extra thrust during climb."</div>
+      <div class="card-body"><strong>Fix:</strong> The APU supplies electrical power and bleed air; it produces zero thrust.</div>
     </div>
-
-    <!-- Self-Assessment & Reflection -->
-    <div class="card">
-      <div class="card-title">
-        <span>Session 2 Self-Assessment, Formative Evaluation &amp; Independent Study</span>
-        <span class="tag">Reflection &amp; Portfolio</span>
-      </div>
-      <p style="font-size: 7.2pt; color: #334155; margin-bottom: 4px;">
-        <strong>Self-Assessment &amp; Reflection:</strong> Can you name 12 external parts, explain flight controls without jargon, and justify MEL dispatch decisions in professional B2 English?
-      </p>
-      <div class="prompt-box emerald" style="margin-bottom: 0;">
-        <strong>Independent Study Assignment:</strong> Review all 18 vocabulary flashcards in the digital Learning Deck and record your spoken walkaround summary in your digital Learning Portfolio ahead of Session 3 (Commercial Aircraft Fleets).
-      </div>
+    <div class="info-card">
+      <span class="card-tag">04 · Leading-Edge Slats</span>
+      <div class="card-q">"Slats extend from the trailing edge to increase drag."</div>
+      <div class="card-body"><strong>Fix:</strong> Slats extend from the leading edge to delay stall; flaps sit on the trailing edge.</div>
     </div>
-
-    <div class="page-footer-note">
-      <span>Part 6 • Taboo &amp; Mastery Quiz</span>
-      <span>ENAC Technical English • LV121E</span>
+    <div class="info-card">
+      <span class="card-tag">05 · Rudder in Cruise</span>
+      <div class="card-q">"Pilots use the rudder pedals to turn the aircraft in cruise."</div>
+      <div class="card-body"><strong>Fix:</strong> Turns are made by banking with the ailerons; the rudder keeps the turn coordinated.</div>
+    </div>
+    <div class="info-card">
+      <span class="card-tag">06 · Static Wicks</span>
+      <div class="card-q">"Static wicks are thick earthing cables plugged into fuel trucks."</div>
+      <div class="card-body"><strong>Fix:</strong> Static wicks bleed off air-friction electricity into the air during flight.</div>
+    </div>
+    <div class="info-card">
+      <span class="card-tag">07 · Ground Spoilers</span>
+      <div class="card-q">"Ground spoilers deploy in cruise to hold top speed."</div>
+      <div class="card-body"><strong>Fix:</strong> Ground spoilers pop up on landing to dump lift and put weight onto the brakes.</div>
+    </div>
+    <div class="info-card">
+      <span class="card-tag">08 · Radome Material</span>
+      <div class="card-q">"The radome is made of thick titanium to stop bird strikes."</div>
+      <div class="card-body"><strong>Fix:</strong> It must be fiberglass or quartz composite because metal would block the radar beam.</div>
     </div>
   </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 28%;">Peer Observer Check</th>
+        <th style="width: 44%;">What to Listen For</th>
+        <th style="width: 28%;">Rating</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Spot the Mistake</strong></td>
+        <td>Caught the wrong technical claim straight away.</td>
+        <td>[ ] Clear &nbsp;&nbsp; [ ] Needs Review</td>
+      </tr>
+      <tr>
+        <td><strong>Explain Why</strong></td>
+        <td>Gave the real physical or mechanical reason clearly.</td>
+        <td>[ ] Clear &nbsp;&nbsp; [ ] Needs Review</td>
+      </tr>
+      <tr>
+        <td><strong>Plain B2 Terms</strong></td>
+        <td>Used accurate aviation words in natural spoken English.</td>
+        <td>[ ] Clear &nbsp;&nbsp; [ ] Needs Review</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>6. Word Games (Taboo), Mastery Quiz &amp; Self-Check</h2>
+
+  <h3>A. Aircraft Anatomy Taboo (12 Cards)</h3>
+  <p>In pairs, describe the bold term without saying any of the three crossed-out words underneath it:</p>
+  <div class="grid-4">
+    <div class="taboo-card"><div class="taboo-term">1. Aileron</div><div class="taboo-ban"><s>wing</s> · <s>roll</s> · <s>lateral</s></div></div>
+    <div class="taboo-card"><div class="taboo-term">2. Rudder</div><div class="taboo-ban"><s>tail</s> · <s>yaw</s> · <s>pedal</s></div></div>
+    <div class="taboo-card"><div class="taboo-term">3. Elevator</div><div class="taboo-ban"><s>pitch</s> · <s>nose</s> · <s>horizontal</s></div></div>
+    <div class="taboo-card"><div class="taboo-term">4. Flap</div><div class="taboo-ban"><s>lift</s> · <s>trailing</s> · <s>drag</s></div></div>
+    <div class="taboo-card"><div class="taboo-term">5. Slat</div><div class="taboo-ban"><s>leading</s> · <s>stall</s> · <s>extend</s></div></div>
+    <div class="taboo-card"><div class="taboo-term">6. Spoiler</div><div class="taboo-ban"><s>speedbrake</s> · <s>descend</s> · <s>dump</s></div></div>
+    <div class="taboo-card"><div class="taboo-term">7. Radome</div><div class="taboo-ban"><s>nose</s> · <s>radar</s> · <s>weather</s></div></div>
+    <div class="taboo-card"><div class="taboo-term">8. Pitot Tube</div><div class="taboo-ban"><s>airspeed</s> · <s>heat</s> · <s>ram</s></div></div>
+    <div class="taboo-card"><div class="taboo-term">9. Static Wick</div><div class="taboo-ban"><s>lightning</s> · <s>discharge</s> · <s>spark</s></div></div>
+    <div class="taboo-card"><div class="taboo-term">10. APU</div><div class="taboo-ban"><s>engine</s> · <s>tail</s> · <s>power</s></div></div>
+    <div class="taboo-card"><div class="taboo-term">11. Fuselage</div><div class="taboo-ban"><s>body</s> · <s>cabin</s> · <s>seats</s></div></div>
+    <div class="taboo-card"><div class="taboo-term">12. Empennage</div><div class="taboo-ban"><s>tail</s> · <s>fin</s> · <s>assembly</s></div></div>
+  </div>
+
+  <h3>B. 15-Question Quick Mastery Check</h3>
+  <div class="grid-3">
+    <div class="info-card">
+      <span class="card-tag">Round 1 · True or False</span>
+      <div class="card-body">
+        <strong>Q1.</strong> Flaps cut drag in cruise. <em>(False)</em><br>
+        <strong>Q2.</strong> APU can start in flight. <em>(True)</em><br>
+        <strong>Q3.</strong> Ailerons move together. <em>(False)</em><br>
+        <strong>Q4.</strong> Pitot heat is ice-only. <em>(False)</em><br>
+        <strong>Q5.</strong> Fin keeps pitch steady. <em>(False)</em>
+      </div>
+    </div>
+    <div class="info-card">
+      <span class="card-tag">Round 2 · Motion Match</span>
+      <div class="card-body">
+        <strong>Q6.</strong> Pedals move? <em>(Rudder)</em><br>
+        <strong>Q7.</strong> Pull stick back? <em>(Elevator up)</em><br>
+        <strong>Q8.</strong> One-side spoilers? <em>(Roll assist)</em><br>
+        <strong>Q9.</strong> Front-edge lift? <em>(Slats)</em><br>
+        <strong>Q10.</strong> Winglets cut? <em>(Induced drag)</em>
+      </div>
+    </div>
+    <div class="info-card">
+      <span class="card-tag">Round 3 · Ramp Action</span>
+      <div class="card-body">
+        <strong>Q11.</strong> Pitot cover on? <em>(Remove &amp; log)</em><br>
+        <strong>Q12.</strong> Brake leak? <em>(Call Maintenance)</em><br>
+        <strong>Q13.</strong> Missing wick? <em>(Check CDL)</em><br>
+        <strong>Q14.</strong> Radome crack? <em>(Water freeze risk)</em><br>
+        <strong>Q15.</strong> Oleo strut job? <em>(Absorb impact)</em>
+      </div>
+    </div>
+  </div>
+
+  <h3>C. Session 2 Self-Check &amp; Portfolio</h3>
+  <ul class="checklist">
+    <li>[ ] I can name and locate all 12 external airframe parts on a jetliner diagram.</li>
+    <li>[ ] I can explain Roll, Pitch, Yaw, and high-lift devices in clear plain English.</li>
+    <li>[ ] I can spot common aerodynamic mistakes and explain the fix out loud.</li>
+  </ul>
+  <p><strong>Independent Study:</strong> Practise the 18 Vocabulary flashcards in the portal and record your spoken walkaround summary in your Learning Portfolio before Session 3 (Commercial Aircraft Fleets).</p>
 
 </body>
 </html>
