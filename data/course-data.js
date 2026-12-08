@@ -24368,23 +24368,23 @@ const COURSE_DATA = {
                 "questions": [
                   {
                     "id": 1,
-                    "q": "What is the primary difference between chocks-on and chocks-off?",
-                    "answer": "Chocks-on marks the official arrival time when wheels are secured. Chocks-off marks off-blocks departure when ground servicing is finished and pushback commences."
+                    "q": "Contrast chocks-on and chocks-off in a turnaround briefing using 'whereas'.",
+                    "answer": "Chocks-on marks the official arrival time when wheels are secured, whereas chocks-off marks off-blocks departure when ground servicing is finished and pushback commences."
                   },
                   {
                     "id": 2,
-                    "q": "Why must ground handlers wait for engine anti-collision beacons to stop flashing before approaching?",
-                    "answer": "Flashing red anti-collision beacons indicate engines are running or imminent start-up, creating severe intake ingestion hazards and lethal exhaust blast danger."
+                    "q": "Explain why ground handlers must wait for engine anti-collision beacons to stop flashing before approaching, using 'because of'.",
+                    "answer": "Ground handlers hold back because of flashing red anti-collision beacons, which indicate engines are running or imminent start-up, creating severe intake ingestion hazards and lethal exhaust blast danger."
                   },
                   {
                     "id": 3,
-                    "q": "Which two airside vehicles operate directly at the fuselage service doors during a turnaround?",
-                    "answer": "Catering hi-lift truck (servicing galleys) and passenger boarding stairs or ambulift (servicing main cabin doors)."
+                    "q": "Describe two airside vehicles that operate directly at the fuselage service doors during a turnaround, using 'which' or 'that'.",
+                    "answer": "A catering hi-lift truck is a vehicle that services galleys, and passenger boarding stairs or an ambulift are units which service main cabin doors."
                   },
                   {
                     "id": 4,
-                    "q": "Which connectors express cause vs. consequence in ramp safety reports?",
-                    "answer": "Cause: 'due to', 'owing to', 'because of'. Consequence: 'consequently', 'as a result', 'resulted in'."
+                    "q": "Compare connectors that express cause vs. consequence in ramp safety reports, and give one spoken example using 'due to' or 'consequently'.",
+                    "answer": "Cause: 'due to', 'owing to', 'because of'. Consequence: 'consequently', 'as a result', 'resulted in'. Example: 'Due to a late fuel truck, the flight missed its slot; consequently, pushback was delayed.'"
                   }
                 ]
               }
@@ -35295,23 +35295,23 @@ const COURSE_DATA = {
                 "questions": [
                   {
                     "id": 1,
-                    "q": "What is the primary difference between chocks-on and chocks-off?",
-                    "answer": "Chocks-on marks the official arrival time when wheels are secured. Chocks-off marks off-blocks departure when ground servicing is finished and pushback commences."
+                    "q": "Contrast chocks-on and chocks-off in a turnaround briefing using 'whereas'.",
+                    "answer": "Chocks-on marks the official arrival time when wheels are secured, whereas chocks-off marks off-blocks departure when ground servicing is finished and pushback commences."
                   },
                   {
                     "id": 2,
-                    "q": "Why must ground handlers wait for engine anti-collision beacons to stop flashing before approaching?",
-                    "answer": "Flashing red anti-collision beacons indicate engines are running or imminent start-up, creating severe intake ingestion hazards and lethal exhaust blast danger."
+                    "q": "Explain why ground handlers must wait for engine anti-collision beacons to stop flashing before approaching, using 'because of'.",
+                    "answer": "Ground handlers hold back because of flashing red anti-collision beacons, which indicate engines are running or imminent start-up, creating severe intake ingestion hazards and lethal exhaust blast danger."
                   },
                   {
                     "id": 3,
-                    "q": "Which two airside vehicles operate directly at the fuselage service doors during a turnaround?",
-                    "answer": "Catering hi-lift truck (servicing galleys) and passenger boarding stairs or ambulift (servicing main cabin doors)."
+                    "q": "Describe two airside vehicles that operate directly at the fuselage service doors during a turnaround, using 'which' or 'that'.",
+                    "answer": "A catering hi-lift truck is a vehicle that services galleys, and passenger boarding stairs or an ambulift are units which service main cabin doors."
                   },
                   {
                     "id": 4,
-                    "q": "Which connectors express cause vs. consequence in ramp safety reports?",
-                    "answer": "Cause: 'due to', 'owing to', 'because of'. Consequence: 'consequently', 'as a result', 'resulted in'."
+                    "q": "Compare connectors that express cause vs. consequence in ramp safety reports, and give one spoken example using 'due to' or 'consequently'.",
+                    "answer": "Cause: 'due to', 'owing to', 'because of'. Consequence: 'consequently', 'as a result', 'resulted in'. Example: 'Due to a late fuel truck, the flight missed its slot; consequently, pushback was delayed.'"
                   }
                 ]
               }

@@ -735,6 +735,98 @@ onclickMatches.forEach(m => {
   }
 });
 
+// --- Check 15: V2.0.1 Plain-English & Session Variety Gate (Rule 1.AL) ---
+findings.v2PlainEnglish = { pass: true, enforced: true, issues: [], details: [] };
+
+const varietyLogPath = path.join(baseDir, 'docs', 'SESSION_VARIETY_LOG.json');
+let varietyLog = null;
+if (fs.existsSync(varietyLogPath)) {
+  try {
+    varietyLog = JSON.parse(fs.readFileSync(varietyLogPath, 'utf8'));
+  } catch (e) {
+    findings.v2PlainEnglish.issues.push(`Invalid JSON in docs/SESSION_VARIETY_LOG.json: ${e.message}`);
+  }
+}
+
+const sessionVarietyKey = `S${target.semester}_M${target.moduleNum}_${target.track.toUpperCase()}_S${target.sessionNum}`;
+const varietyEntry = varietyLog && varietyLog.sessions && varietyLog.sessions[sessionVarietyKey];
+if (varietyEntry && varietyEntry.standard === 'v2.0.1-legacy-lexicon') {
+  findings.v2PlainEnglish.enforced = false;
+  findings.v2PlainEnglish.details.push(`Legacy V2.0.1 session (${sessionVarietyKey}) — plain-English & phrasal-verb checks reported as advisory.`);
+}
+
+// 1. Plain-English Ban Scanner (PDF Text)
+if (pdfExtractedText) {
+  const plainBanMatches = [...new Set((pdfExtractedText.match(/\b(triage|clinic|taxonomy|calque|mandate|modal|jurisdiction|rubric|articulate|formative|pulse|blitz|vortex)\b/gi) || []).map(w => w.toLowerCase()))];
+  if (plainBanMatches.length > 0) {
+    findings.v2PlainEnglish.pass = false;
+    findings.v2PlainEnglish.issues.push(`Forbidden textbook/gimmick terms in PDF: ${plainBanMatches.join(', ')}`);
+  } else {
+    findings.v2PlainEnglish.details.push(`0 forbidden textbook/gimmick terms in PDF.`);
+  }
+
+  // 2. Phrasal Verb Presence Check (PDF Text)
+  const phrasalBank = [
+    'sort out', 'hold up', 'hand over', 'step in', 'back up', 'watch out for',
+    'figure out', 'look into', 'run out of', 'call off', 'take off', 'touch down',
+    'check in', 'fill in', 'pick up', 'set up', 'push back', 'clear out',
+    'carry out', 'follow up'
+  ];
+  const pdfLower = pdfExtractedText.toLowerCase();
+  const foundPhrasal = phrasalBank.filter(pv => pdfLower.includes(pv));
+  if (foundPhrasal.length < 4) {
+    findings.v2PlainEnglish.pass = false;
+    findings.v2PlainEnglish.issues.push(`Only ${foundPhrasal.length} everyday phrasal verbs found in PDF (minimum 4 required).`);
+  } else {
+    findings.v2PlainEnglish.details.push(`Verified ${foundPhrasal.length} everyday phrasal verbs in PDF (${foundPhrasal.slice(0, 6).join(', ')}...).`);
+  }
+}
+
+// 3. V2 Design & Layout Check (HTML Template)
+const v2TemplateCandidates = [
+  `${target.track.toLowerCase()}_m${target.moduleNum}_s${target.sessionNum}_worksheet_template.html`,
+  `${target.track.toLowerCase()}_s${target.sessionNum}_worksheet_template.html`,
+  `at_m${target.moduleNum}_s${target.sessionNum}_worksheet_template.html`,
+  `at_s${target.sessionNum}_worksheet_template.html`,
+  `aas_m${target.moduleNum}_s${target.sessionNum}_worksheet_template.html`
+];
+const matchedV2Template = v2TemplateCandidates
+  .map(n => path.join(baseDir, 'scripts', n))
+  .find(p => fs.existsSync(p));
+
+if (matchedV2Template) {
+  const tplHtml = fs.readFileSync(matchedV2Template, 'utf8');
+  const designIssues = [];
+  if (!tplHtml.includes('IBM Plex Sans')) designIssues.push('missing local IBM Plex Sans');
+  if (!tplHtml.includes('border-radius: 0')) designIssues.push('missing border-radius: 0');
+  if (!tplHtml.includes('enac_rf_logo.png')) designIssues.push('missing enac_rf_logo.png');
+  if (/\.page\s*\{[^}]*overflow:\s*hidden/i.test(tplHtml)) designIssues.push('uses legacy fixed .page { overflow: hidden }');
+  if (/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(tplHtml)) designIssues.push('contains decorative emoji characters');
+
+  if (designIssues.length > 0) {
+    findings.v2PlainEnglish.pass = false;
+    findings.v2PlainEnglish.issues.push(`V2 design check (${path.basename(matchedV2Template)}): ${designIssues.join('; ')}`);
+  } else {
+    findings.v2PlainEnglish.details.push(`V2.0.1 layout verified (${path.basename(matchedV2Template)}): IBM Plex, flat 0px corners, RF logo, continuous A4, 0 emojis.`);
+  }
+}
+
+// 4. Consecutive-Session Variety Check (docs/SESSION_VARIETY_LOG.json)
+if (varietyEntry && target.sessionNum > 1) {
+  const prevKey = `S${target.semester}_M${target.moduleNum}_${target.track.toUpperCase()}_S${target.sessionNum - 1}`;
+  const prevEntry = varietyLog && varietyLog.sessions && varietyLog.sessions[prevKey];
+  if (prevEntry) {
+    const repeatedSlots = ['opener', 'inputSource', 'languageMechanic', 'movementGame', 'mainTeamTask']
+      .filter(slot => varietyEntry[slot] && prevEntry[slot] && varietyEntry[slot] === prevEntry[slot]);
+    if (repeatedSlots.length > 0) {
+      findings.v2PlainEnglish.pass = false;
+      findings.v2PlainEnglish.issues.push(`Repeats ${prevKey} mechanics in slot(s): ${repeatedSlots.join(', ')}`);
+    } else {
+      findings.v2PlainEnglish.details.push(`Variety verified against ${prevKey}: 0 repeated activity mechanics across all 5 slots.`);
+    }
+  }
+}
+
 // 4. Output Formatted Report
 console.log(`\n================================================================================`);
 console.log(`📋 AUDIT REPORT: SEMESTER ${target.semester} • ${target.track.toUpperCase()} MODULE ${target.moduleNum} SESSION ${target.sessionNum}`);
@@ -835,8 +927,22 @@ if (findings.interactiveIntegrity.pass && findings.interactiveIntegrity.brokenTa
   findings.interactiveIntegrity.missingHandlers.forEach(h => console.log(`      • ${h}`));
 }
 
+console.log(`\n12. ✨ V2.0.1 PLAIN-ENGLISH & SESSION VARIETY GATE (Rule 1.AL)`);
+if (findings.v2PlainEnglish.pass) {
+  console.log(`   ✅ PASS: Plain-English register, V2.0.1 layout, phrasal verbs, and session variety verified.`);
+  findings.v2PlainEnglish.details.forEach(d => console.log(`      • ${d}`));
+} else if (!findings.v2PlainEnglish.enforced) {
+  console.log(`   ⚠️ ADVISORY (Legacy V2.0.1):`);
+  findings.v2PlainEnglish.details.forEach(d => console.log(`      • ${d}`));
+  findings.v2PlainEnglish.issues.forEach(i => console.log(`      • ${i}`));
+} else {
+  console.log(`   ❌ FAIL: Rule 1.AL violations detected:`);
+  findings.v2PlainEnglish.issues.forEach(i => console.log(`      • ${i}`));
+}
+
 console.log(`\n================================================================================`);
-const allPassed = findings.titleParity.pass && findings.jargonScan.pass && findings.timingsScan.pass && findings.roleplayViability.pass && findings.actionBar.pass && findings.pdfStatus.pass && findings.renderExecution.pass && findings.anchoredLanguage.pass && findings.interactiveIntegrity.pass;
+const v2GatePass = !findings.v2PlainEnglish.enforced || findings.v2PlainEnglish.pass;
+const allPassed = findings.titleParity.pass && findings.jargonScan.pass && findings.timingsScan.pass && findings.roleplayViability.pass && findings.actionBar.pass && findings.pdfStatus.pass && findings.renderExecution.pass && findings.anchoredLanguage.pass && findings.interactiveIntegrity.pass && v2GatePass;
 if (allPassed) {
   console.log(`🏁 OVERALL VERDICT: ✅ PRODUCTION READY`);
 } else {

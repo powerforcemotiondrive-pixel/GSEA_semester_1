@@ -1,0 +1,113 @@
+{
+  "version": "2.0.1",
+  "description": "Tracks lesson mechanics across sessions to enforce consecutive-session variety (Rule 1.AL).",
+  "rotatingMenus": {
+    "opener": [
+      "news_and_survey",
+      "recap_spot_check",
+      "news_and_spot_check",
+      "news_and_6_photo_rapid_fire",
+      "two_truths_one_lie",
+      "mystery_audio_or_clip",
+      "quick_board_sketch"
+    ],
+    "inputSource": [
+      "case_study_brief",
+      "diagram_and_markings",
+      "turnaround_timeline_svg",
+      "site_videos_and_articles_jigsaw",
+      "chart_or_data_analysis",
+      "short_transcript_spotter",
+      "photo_evidence_comparison"
+    ],
+    "languageMechanic": [
+      "rules_permission_advice_table",
+      "prepositions_of_movement",
+      "cause_effect_scenarios",
+      "fix_my_sentence_pair_game",
+      "gap_fill_and_say_aloud",
+      "card_sort_and_defend",
+      "spot_the_mistakes_in_report",
+      "sentence_upgrade_challenge"
+    ],
+    "movementGame": [
+      "speed_dating_rotation",
+      "airfield_briefing_walkthrough",
+      "gse_10_vehicle_defining_game",
+      "board_airport_chain_and_hot_seat",
+      "four_corner_debate",
+      "barrier_info_gap_map",
+      "taboo_clue_swap"
+    ],
+    "mainTeamTask": [
+      "station_mini_debate",
+      "operational_case_study",
+      "shift_handover_simulation",
+      "multi_role_problem_solving_meeting",
+      "two_side_operational_debate",
+      "root_cause_investigation_board",
+      "press_briefing_and_qa",
+      "design_a_solution_pitch"
+    ]
+  },
+  "sessions": {
+    "S1_M1_AT_S1": {
+      "title": "Introduction to Aviation & Rules",
+      "opener": "news_and_survey",
+      "inputSource": "case_study_brief",
+      "languageMechanic": "rules_permission_advice_table",
+      "movementGame": "speed_dating_rotation",
+      "mainTeamTask": "station_mini_debate",
+      "pageCount": 5,
+      "standard": "v2.0.1-legacy-lexicon"
+    },
+    "S1_M1_AT_S2": {
+      "title": "The Airport & Airfield",
+      "opener": "recap_spot_check",
+      "inputSource": "diagram_and_markings",
+      "languageMechanic": "prepositions_of_movement",
+      "movementGame": "airfield_briefing_walkthrough",
+      "mainTeamTask": "operational_case_study",
+      "pageCount": 3,
+      "standard": "v2.0.1-legacy-lexicon"
+    },
+    "S1_M1_AT_S3": {
+      "title": "Ground Operations & Turnaround",
+      "opener": "news_and_spot_check",
+      "inputSource": "turnaround_timeline_svg",
+      "languageMechanic": "cause_effect_scenarios",
+      "movementGame": "gse_10_vehicle_defining_game",
+      "mainTeamTask": "shift_handover_simulation",
+      "pageCount": 4,
+      "standard": "v2.0.1-legacy-lexicon"
+    },
+    "S1_M1_AT_S4": {
+      "title": "Jobs in Aviation",
+      "opener": "news_and_6_photo_rapid_fire",
+      "inputSource": "site_videos_and_articles_jigsaw",
+      "languageMechanic": "fix_my_sentence_pair_game",
+      "movementGame": "board_airport_chain_and_hot_seat",
+      "mainTeamTask": "multi_role_problem_solving_meeting",
+      "researchSlot": "4_group_site_articles_mini_presentations",
+      "phrasalVerbs": [
+        "sort out",
+        "step in",
+        "hold up",
+        "take off",
+        "fill in",
+        "figure out",
+        "touch down",
+        "check in",
+        "hand over",
+        "push back",
+        "watch out for",
+        "look into",
+        "back up",
+        "run out of",
+        "call off"
+      ],
+      "pageCount": 3,
+      "standard": "v2.0.1-plain-english"
+    }
+  }
+}

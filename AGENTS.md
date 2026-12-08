@@ -396,6 +396,27 @@ Course administration (student lists, teacher assignments, weekly schedules, and
   - Never use `overflow: hidden; height: 100%` on flowing pages. Use `break-before: page` for Sections 2–4, `break-after: avoid` on `h3` headings, and `break-inside: avoid` on cards, tables, and charts.
 - **Rendering & Verification Gate**: Render via headless Google Chrome (`--headless --disable-gpu --run-all-compositor-stages-before-draw --no-pdf-header-footer --print-to-pdf=...`), confirm exact page count via macOS PDFKit (`osascript -l JavaScript`), and visually inspect every page of the rendered PDF for zero clipping or orphaned headings before reporting completion.
 
+### AL. V2.0.1 Plain-English Lesson Document & Session Variety Standard (Permanent Invariant)
+All new or updated lesson worksheet PDFs (`scripts/*_worksheet_template.html` → `docs/GSEA_S*_Lesson_Worksheet.pdf`) must strictly follow these four interlocking pillars:
+1. **Visual & Print Design Lock (V2.0.1):**
+   - Local `IBM Plex Sans` and `IBM Plex Mono` fonts (`../fonts/`), `border-radius: 0 !important`, `#009FE3` ENAC Sky Blue accent, flat `1px` cards (`#cbd5e1`), ENAC RF logo header (`../images/enac_rf_logo.png`), continuous A4 flow (3–5 full pages, zero `.page { height: 100%; overflow: hidden }`, zero orphan spill pages), zero decorative emojis, zero rigid minute tags in PDFs (`Rule 1.Q`), and existing authentic photos preserved untouched (`Rule 1.N`).
+   - Every generated PDF must be rendered to PNGs and visually inspected page-by-page before reporting completion.
+2. **Hard Ban List (Zero-Tolerance Words & Headings):**
+   - **Forbidden words in lesson documents:** `triage`, `clinic`, `taxonomy`, `calque`, `mandate`, `modal`, `jurisdiction`, `rubric`, `articulate`, `formative`, `scaffolding`, `discourse marker`, `faculty`, and `engineer` (for GSEA/TSEEAC roles).
+   - **Forbidden gimmicky/buzzword headings:** Never use cutesy or textbook-gimmick titles (e.g. *"Pronunciation Pulse"*, *"Real-Talk"*, *"Brainstorm Blitz"*, *"Vocab Vortex"*, *"Grammar Gym"*). All headings must be plain, direct, adult B1/B2 English.
+   - **Everyday Spoken Register:** Use natural contractions and weave at least **6 everyday phrasal verbs** into instructions, examples, and prompts (*sort out, hold up, hand over, step in, back up, watch out for, figure out, look into, run out of, call off, take off, touch down, check in, fill in, pick up, set up*).
+3. **Two Permanent Anchors (Every Class):**
+   - **Small-Group Research & Mini-Presentation + Live Q&A:** Bullet notes only (no reading scripts), anchored in class-site articles, videos, data, or short briefs.
+   - **At Least One Movement / Whiteboard Activity** per 2-hour block.
+4. **5-Slot Rotating Activity Menu & Mandatory Variety Registry (`docs/SESSION_VARIETY_LOG.json`):**
+   - Before drafting any session `S(n)`, read `docs/SESSION_VARIETY_LOG.json` for `S(n-1)` in the same module and choose **different** mechanics across the 5 rotating slots so consecutive sessions never repeat the same format:
+     - *Opener:* Photo Rapid Fire · News Reaction · 2-Truths-1-Lie Facts · Mystery Clip · Quick Board Sketch
+     - *Class-Site Input:* Video Listening Teams · Jigsaw Article Reading · Chart/Diagram/Map Analysis · Short Transcript Spotter · Photo Evidence Comparison
+     - *Language Focus:* "Fix My Sentence" Pair Game · Gap-Fill & Say Aloud · Card-Sort & Defend · Spot the Mistakes in a Report · Sentence-Upgrade Challenge
+     - *Speaking Game / Movement:* Build-the-Chain on the Board · Hot-Seat Guess · Speed-Briefing Mingle · Four-Corner Debate · Barrier Info-Gap Map · Taboo Clue Swap
+     - *Main Team Task:* Multi-Role Problem-Solving Meeting · Two-Side Operational Debate · Root-Cause Investigation Board · Press Briefing & Q&A · Shift Handover Simulation · Design-a-Solution Pitch
+   - Update `docs/SESSION_VARIETY_LOG.json` whenever a session PDF is created or updated.
+
 ---
 
 
