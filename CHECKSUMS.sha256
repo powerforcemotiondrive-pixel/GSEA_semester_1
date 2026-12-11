@@ -2,18 +2,19 @@
 # ENAC GSEA English Learning Platform — Cryptographic SHA-256 Manifest
 # Author & Pedagogical Architect: Phil PARRIS (Département LH / LAN)
 # © 2026 Phil PARRIS. All Rights Reserved.
-# Generated: 2026-12-07T09:20:13.788Z
+# Generated: 2026-12-11T10:34:09.935Z
 # ============================================================================
 
-9d8d55ce542f3b7699f3445ac504bea9a2269b7012718342498b8bd1a1558e68  imsmanifest.xml
+a1a859095ad33b2f05cf57b338f1e5d29b2b9d1e26740c647acd8ec03b7d09c5  imsmanifest.xml
 b459db82399757b7463f4f502b8f64fd4f5521e4d624d517083c6feb8f810703  COPYRIGHT.md
-8531c4d94b2d81cc250400fdf0e682e253f5762ddfe3c4946d03466a9af95ac6  index.html
-3abbc0903cca683c731b7b4ed202d80b0dd366744bea75313df27f5ce2f7bc58  admin.html
+1a04467732a82dff355ece8bd3eb8238a6cd59b61e4721cfa15ed854c86c6e53  index.html
+9823ee07cc16a54d38249dc121844207d10c8723af924ece99106dc5fa0fbd34  admin.html
 438013b62da4a37d3227a380723251ae389ee216022e88641b7374183afcfa01  presentation.html
-7fd2fb91c4c4876266f456f09acd8aeaadf72dd577c74acce4e7abdbb8201d12  portfolio.html
-445553d2fe5f015f14623d33d4a7b70a8b173edc9a6ce4cb209702be3eb4803d  immersion.html
-e4b8b13264a79935081df6b290ee6848bda7b61494dbc5fe4752cc13553f60a6  output.css
-b03656c6891691799931b9092e3b663451f8e10a855bafc5542f2b4984fca65a  data/course-data.js
+ca43ac1a9ea13f8f946264ae6f718361a7f9765c083eef94aad619ed9c86a0c3  portfolio.html
+944c950d057f612e8e1c655d005e2f81569ca6782c8ff15e5e01741f666122bc  immersion.html
+0f857a6fe8119521c03f73fbed5336d5d0378c6308e42c3d2780e054ce4383ee  output.css
+58382455e15bf0a29dc1de7874c488c12a9f9ebbfdd621a1df8d3ff12d8ec779  data/course-data.js
+f08825d3b1e4f620c1c4c3ffd6d3eca86b5390b9d490c36d90bc5af29e2991fd  data/portfolio-latest.csv
 1a479e3856c7563964b8faca653da9b49578d3f6fdc10cd4a1ff59dbf1953bef  data/portfolio-summary-s1.json
 08949f728dc52d528e69b1667d15c89a5686a4ee9a296ff90983985f99c380f7  fonts/ibm-plex-mono-latin-400-normal.woff2
 01d285447409c8a588692162439a038b8cbd7871309ee20267b0d2d91c6e8e22  fonts/ibm-plex-mono-latin-500-normal.woff2
@@ -81,9 +82,12 @@ bb1e6730a682adfec47d59997c83f83540051d50a35043c7e0ed8aed4a0aab69  images/weather
 a952c8b61d3d61318497fd5945bd4c24802f30a775dd698ca243f7da99046720  images/weather_wildfire_smoke.jpg
 c618fe246e85887aca5775cb9589cfbe4db27d865ef4d1f9456aaf82f3c8cd9b  docs/GSEA_S1_M1_AG_S3_Lesson_Worksheet.pdf
 bbaa9e0d7d0f05d587b986ba9bd89a9e424eadad4935b0db2eb087903c98ecce  docs/GSEA_S1_M1_AG_S4_Lesson_Worksheet.pdf
-c4e2c8cf54a33812821eae3c7a772cee07ade1cf2527610e1736630b30200dc2  docs/GSEA_S1_M1_AT_S3_Lesson_Worksheet.pdf
-23fad09924fe6c811f24e1b55ffd2cb8eb4aa1a56b10e4e55aa30429626ea8e4  docs/GSEA_S1_M1_AT_S4_Lesson_Worksheet.pdf
+175a0aec02017038262b126296e3ab0bb51281f0cc4f3bde628399dba925b34a  docs/GSEA_S1_M1_AT_S1_Lesson_Worksheet.pdf
+727fcb5cfbf3bc4ff5f41192cbaf82447cee8f0e977f570353a5f556c1c4a807  docs/GSEA_S1_M1_AT_S2_Lesson_Worksheet.pdf
+54a4daf215e6f994e2810abf27729290dab21208b7b265de4e72da9f070180e7  docs/GSEA_S1_M1_AT_S3_Lesson_Worksheet.pdf
+d89a75896d0aa93b3db64443e6d41d5f22f5317eae1eed8909c598478c556295  docs/GSEA_S1_M1_AT_S4_Lesson_Worksheet.pdf
 e55ef04b777976e5821633d9216d73a92c69e9855c200056af1a22479794eb0c  docs/GSEA_S1_M2_AG_S1_Lesson_Worksheet.pdf
 6947dcf3f0abd6d9f00d1724d136ee9b939ab1c8358279b6e4afe4f8ec2a71d6  docs/GSEA_S1_M2_AG_S2_Lesson_Worksheet.pdf
 e7540d7224b84b4be5aa6189d7fd7c074ee0866a0f558493831b27992f0d843f  docs/GSEA_S1_M2_AT_S1_Lesson_Worksheet.pdf
-55f9521f911fae0a75f473fe38801badef114d5acbd4c614ca7a7d9f66724860  docs/GSEA_S1_M2_AT_S2_Lesson_Worksheet.pdf
+a473b20738afc2519686d73f5787a3ae8a2c27e5d0bcabdc479fc548a25c1358  docs/GSEA_S1_M2_AT_S2_Lesson_Worksheet.pdf
+2031d2b925c1e5fcec7b764600230749dbb64ba5a326d80a3faba67bc6d7589e  docs/SESSION_VARIETY_LOG.json

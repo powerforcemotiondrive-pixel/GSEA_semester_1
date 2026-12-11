@@ -731,15 +731,15 @@
           `;
 
           const calloutsHtml = `
-            <div class="p-3.5 bg-white border border-slate-200 rounded-none flex items-start gap-2.5 h-full">
-              <span class="text-[10px] font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-200 text-slate-700 shrink-0 mt-0.5">Key Areas</span>
-              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
+            <div class="p-4 bg-white border border-slate-200 border-l-2 border-l-slate-400 rounded-none flex flex-col items-start gap-2 h-full">
+              <span class="inline-flex items-center self-start text-[10px] font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 border border-slate-200 text-slate-700">Key Areas</span>
+              <p class="text-xs sm:text-[13px] text-slate-700 leading-relaxed font-normal">
                 ${areasText}
               </p>
             </div>
-            <div class="p-3.5 bg-emerald-50/70 border border-emerald-200/80 rounded-none flex items-start gap-2.5 h-full">
-              <span class="text-[10px] font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded-none bg-emerald-200/90 text-emerald-900 shrink-0 mt-0.5">Framework</span>
-              <p class="text-xs sm:text-sm text-emerald-950 font-medium leading-relaxed">
+            <div class="p-4 bg-emerald-50/70 border border-emerald-200 border-l-2 border-l-emerald-500 rounded-none flex flex-col items-start gap-2 h-full">
+              <span class="inline-flex items-center self-start text-[10px] font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded-none bg-emerald-100 border border-emerald-200 text-emerald-800">Framework</span>
+              <p class="text-xs sm:text-[13px] text-emerald-900 font-normal leading-relaxed">
                 ${whyText}
               </p>
             </div>
@@ -777,9 +777,9 @@
         if (overviewText) {
           const focusLabel = (page && page.isImmersion) ? 'Academic Goals' : 'Focus';
           calloutsHtml += `
-            <div class="p-3.5 bg-white border border-slate-200 rounded-none flex items-start gap-2.5 h-full">
-              <span class="inline-flex items-center text-[10px] font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 border border-slate-200 text-slate-700 shrink-0 mt-0.5">${focusLabel}</span>
-              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
+            <div class="p-4 bg-white border border-slate-200 border-l-2 border-l-slate-400 rounded-none flex flex-col items-start gap-2 h-full">
+              <span class="inline-flex items-center self-start text-[10px] font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 border border-slate-200 text-slate-700">${focusLabel}</span>
+              <p class="text-xs sm:text-[13px] text-slate-700 leading-relaxed font-normal">
                 ${overviewText}
               </p>
             </div>
@@ -787,12 +787,15 @@
         }
 
         if (milestoneText) {
-          const badgeText = (page && page.isPortfolio) ? 'Portfolio Habit' : (cardIdx === 4 ? 'FE Target' : (cardIdx === 6 || (page && page.isAdmin) ? 'Admin Action' : (page && page.isImmersion ? 'Homestay' : (page && page.isObjectives ? 'Syllabus' : 'FE Tip'))));
+          const badgeText = (page && page.isPortfolio) ? 'Portfolio Habit' : (cardIdx === 4 ? 'FE Target' : (cardIdx === 6 || (page && page.isAdmin) ? 'Admin Action' : (page && page.isImmersion ? 'Homestay' : (page && page.isObjectives ? 'Syllabus' : 'APC (Approche par Compétences)'))));
+          const displayMilestone = badgeText === 'APC (Approche par Compétences)'
+            ? 'This course follows <strong>Approche par Compétences (APC)</strong>: you are assessed on real operational communication—explaining ideas, briefing clearly, and interacting in English—rather than memorizing theory.'
+            : milestoneText;
           calloutsHtml += `
-            <div class="p-3.5 bg-white border border-slate-200 rounded-none flex items-start gap-2.5 h-full">
-              <span class="inline-flex items-center text-[10px] font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded-none bg-sky-50 border border-sky-200 text-[#0284c7] shrink-0 mt-0.5">${badgeText}</span>
-              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed font-normal">
-                ${milestoneText}
+            <div class="p-4 bg-sky-50/70 border border-sky-200 border-l-2 border-l-[#009FE3] rounded-none flex flex-col items-start gap-2 h-full">
+              <span class="inline-flex items-center self-start text-[10px] font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded-none bg-white border border-sky-200 text-[#0284c7]">${badgeText}</span>
+              <p class="text-xs sm:text-[13px] text-slate-800 leading-relaxed font-normal">
+                ${displayMilestone}
               </p>
             </div>
           `;
