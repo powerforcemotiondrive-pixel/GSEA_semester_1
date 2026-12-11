@@ -302,7 +302,7 @@
       }
       const mainTitle = document.getElementById('deck-main-title');
       if (mainTitle) {
-        mainTitle.textContent = currentProgram === 'aas' ? 'GSEA Semester 1 AT' : 'GSEA Semester 1 AG';
+        mainTitle.textContent = 'GSEA Semester 1';
       }
       const courseCodeEl = document.getElementById('deck-course-code');
       if (courseCodeEl) {
@@ -548,7 +548,7 @@
       // Header Main Title & Subheader
       const mainTitle = document.getElementById('deck-main-title');
       if (mainTitle) {
-        mainTitle.textContent = currentProgram === 'aas' ? 'GSEA Semester 1 AT' : 'GSEA Semester 1 AG';
+        mainTitle.textContent = 'GSEA Semester 1';
       }
       const courseCodeEl = document.getElementById('deck-course-code');
       if (courseCodeEl) {
